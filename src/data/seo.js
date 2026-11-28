@@ -1,3 +1,4 @@
+import { caseStudies, notes } from './edition.js';
 import { businessContact } from './contact.js';
 
 export const SITE_URL = 'https://lovelace.co.in';
@@ -175,6 +176,17 @@ export const SEO_ROUTES = [
     },
   },
 ];
+
+const editionPages = [
+  ['/the-brief','The brief','Three questions to help shape a design or website project.'],
+  ['/method','Method','How Lovelace takes a project from the first conversation to a working site.'],
+  ['/notes','Studio notes','Decisions from inside Lovelace projects.'],
+  ...caseStudies.map(p => ['/work/' + p.id, p.name, p.intro]),
+  ...notes.map(n => ['/notes/' + n.id, n.title, n.body[0]]),
+];
+for (const [path, heading, description] of editionPages) {
+  SEO_ROUTES.push({path, title: heading + ' | Lovelace', description, ogTitle: heading + ' | Lovelace', imageAlt: heading, type: path.startsWith('/notes/') ? 'article' : 'website', fallback: {eyebrow: 'Lovelace studio', heading, intro: description, highlights: [], links: sharedLinks}});
+}
 
 export const NOT_FOUND_SEO = {
   path: '/404',

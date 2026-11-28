@@ -1,36 +1,26 @@
-import { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Layout from './components/Layout';
-import Loader from './components/Loader';
-import Cursor from './components/Cursor';
+import { Route, Routes, Navigate } from 'react-router-dom';
+import Shell from './components/StudioShell';
 import Home from './pages/Home';
-import Work from './pages/Work';
-import Services from './pages/Services';
-import About from './pages/About';
+import Work, { CaseStudy, Missing } from './pages/Work';
+import { About, Brief, Method, Services, Notes, Note } from './pages/Editorial';
 import Contact from './pages/Contact';
-
 export default function App() {
-  const [, setReady] = useState(false);
-
-  const handleReady = () => {
-    setReady(true);
-    document.body.classList.add('is-ready');
-  };
-
   return (
-    <>
-      <Loader onComplete={handleReady} />
-      <Cursor />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Home />} />
-        </Route>
-      </Routes>
-    </>
+    <Routes>
+      <Route element={<Shell />}>
+        <Route index element={<Home />} />
+        <Route path="work" element={<Work />} />
+        <Route path="work/:id" element={<CaseStudy />} />
+        <Route path="about" element={<About />} />
+        <Route path="start-here" element={<Navigate to="/about" replace />} />
+        <Route path="the-brief" element={<Brief />} />
+        <Route path="method" element={<Method />} />
+        <Route path="services" element={<Services />} />
+        <Route path="notes" element={<Notes />} />
+        <Route path="notes/:id" element={<Note />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<Missing />} />
+      </Route>
+    </Routes>
   );
 }

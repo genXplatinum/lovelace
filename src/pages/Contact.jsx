@@ -1,112 +1,113 @@
 import { useState } from 'react';
-import PageHeader from '../components/PageHeader';
-import BusinessAddress from '../components/BusinessAddress';
 import { site } from '../data/site';
-import './Contact.css';
-
-const projectTypes = ['Website', '3D / WebGL experience', 'Branding and identity', 'Online store', 'Something else'];
-const budgets = ['Under GBP 5k', 'GBP 5k to 15k', 'GBP 15k to 40k', 'GBP 40k+', 'Not sure yet'];
-
+const types = [
+  'Website',
+  'Web application',
+  'Brand identity',
+  '3D or motion',
+  'Online store',
+  'Something else',
+];
+const budgets = [
+  'Not sure yet',
+  'Under GBP 5k',
+  'GBP 5k to 15k',
+  'GBP 15k to 40k',
+  'GBP 40k+',
+];
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: '', email: '', type: projectTypes[0], budget: budgets[0], message: '',
-  });
-  const [sent, setSent] = useState(false);
-  const update = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
-
-  const submit = (event) => {
-    event.preventDefault();
-    const subject = encodeURIComponent(`New project enquiry: ${form.name || 'Lovelace'}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nProject type: ${form.type}\nBudget: ${form.budget}\n\n${form.message}`,
+  const [draft, setDraft] = useState('');
+  const a = site.address;
+  function prepare(e) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const body = [
+      data.get('message'),
+      '',
+      'Name: ' + data.get('name'),
+      'Email: ' + data.get('email'),
+      'Project: ' + data.get('type'),
+      'Budget: ' + data.get('budget'),
+    ].join('\n');
+    setDraft(
+      'mailto:' +
+        site.email +
+        '?subject=' +
+        encodeURIComponent('Project enquiry from ' + data.get('name')) +
+        '&body=' +
+        encodeURIComponent(body),
     );
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setSent(true);
-  };
-
+  }
   return (
-    <>
-      <PageHeader
-        index="04"
-        label="Contact"
-        title={<>Tell us about<br /><em>your project.</em></>}
-        intro="Share a few details about what you need. We normally reply within two working days."
-        meta={[
-          { k: 'Email', v: site.email },
-          { k: 'Studios', v: site.locations.join(' / ') },
-          { k: 'Response', v: 'Within two working days' },
-        ]}
-      />
-
-      <section className="contact-page section">
-        <div className="container contact-page__grid">
-          <div className="contact-page__intro">
-            <p className="eyebrow">Start here</p>
-            <h2>What are you hoping to make?</h2>
-            <p>A clear brief helps, but it is fine if the idea is still taking shape.</p>
-          </div>
-
-          <div className="contact-page__form-wrap">
-            {sent ? (
-              <div className="contact-sent">
-                <span className="mono">Message prepared</span>
-                <h2>Your email is ready to send.</h2>
-                <p>Your email app should have opened with the project details. If it did not, use the address below.</p>
-                <a href={`mailto:${site.email}`} className="link">{site.email} <span className="link__arrow">↗</span></a>
+    <section className="page content">
+      <h1 className="display">Let’s talk.</h1>
+      <div className="contact-layout">
+        <aside>
+          <h2>Tell us what you have in mind.</h2>
+          <p>Write directly or use the form to prepare an email.</p>
+          <a className="text-link" href={'mailto:' + site.email}>
+            {site.email}
+          </a>
+          <address>
+            {site.businessName}
+            <br />
+            {a.street}
+            <br />
+            {a.city}, {a.region} {a.postalCode}
+            <br />
+            {a.country}
+          </address>
+        </aside>
+        <form onSubmit={prepare} onChange={() => setDraft('')}>
+          <label>
+            Your name
+            <input name="name" autoComplete="name" required maxLength="150" />
+          </label>
+          <label>
+            Email address
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength="250"
+            />
+          </label>
+          <label>
+            Project type
+            <select name="type">
+              {types.map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Estimated budget
+            <select name="budget">
+              {budgets.map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
+          <label className="wide">
+            About the project
+            <textarea name="message" rows="4" required maxLength="2500" />
+          </label>
+          <div className="wide form-actions">
+            <button className="action" type="submit">
+              Prepare email
+            </button>
+            {draft && (
+              <div className="draft-ready" role="status">
+                Your draft is ready.{' '}
+                <a className="text-link" href={draft}>
+                  Open in your email app
+                </a>
               </div>
-            ) : (
-              <form className="contact-form" onSubmit={submit}>
-                <div className="contact-form__field">
-                  <label htmlFor="name" className="mono">Name</label>
-                  <input id="name" required value={form.name} onChange={update('name')} placeholder="Your name" />
-                </div>
-                <div className="contact-form__field">
-                  <label htmlFor="email" className="mono">Email</label>
-                  <input id="email" type="email" required value={form.email} onChange={update('email')} placeholder="you@company.com" />
-                </div>
-                <div className="contact-form__field">
-                  <label htmlFor="type" className="mono">Project type</label>
-                  <select id="type" value={form.type} onChange={update('type')}>
-                    {projectTypes.map((type) => <option key={type}>{type}</option>)}
-                  </select>
-                </div>
-                <div className="contact-form__field">
-                  <label htmlFor="budget" className="mono">Budget</label>
-                  <select id="budget" value={form.budget} onChange={update('budget')}>
-                    {budgets.map((budget) => <option key={budget}>{budget}</option>)}
-                  </select>
-                </div>
-                <div className="contact-form__field contact-form__field--full">
-                  <label htmlFor="message" className="mono">What are you building?</label>
-                  <textarea id="message" required rows="6" value={form.message} onChange={update('message')} placeholder="Tell us about the idea, the problem and what a good result would look like." />
-                </div>
-                <button type="submit" className="btn">Prepare enquiry <span className="btn__dot" /></button>
-              </form>
             )}
           </div>
-
-          <aside className="contact-page__aside" data-theme="dark">
-            <div>
-              <span className="mono">Write directly</span>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            </div>
-            <div>
-              <span className="mono">Studios</span>
-              <p>{site.locations.join(' / ')}</p>
-            </div>
-            <div>
-              <span className="mono">Business address</span>
-              <BusinessAddress id="business-address" />
-            </div>
-            <div>
-              <span className="mono">Elsewhere</span>
-              {site.social.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label} ↗</a>
-              ))}
-            </div>
-          </aside>
-        </div>
-      </section>
-    </>
+        </form>
+      </div>
+    </section>
   );
 }
