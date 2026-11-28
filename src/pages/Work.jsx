@@ -1,113 +1,111 @@
-import { Link } from 'react-router-dom';
-import PageHeader from '../components/PageHeader';
-import RangoliCard from '../components/RangoliCard';
-import { projects } from '../data/site';
-import './Work.css';
-
-function ProjectVisual({ project }) {
-  /* Purani Dhun gets a drawing rather than a headline, because a
-     drawing is what the site itself is made of. */
-  if (project.id === 'purani-dhun') {
-    return (
-      <div className="work-art work-art--purani">
-        <RangoliCard />
-      </div>
-    );
-  }
-
-  if (project.id === 'petvet') {
-    return (
-      <div className="work-art work-art--petvet" aria-hidden="true">
-        <span>Care</span>
-        <span>comes home.</span>
-        <i />
-      </div>
-    );
-  }
-
-  if (project.id === 'digithrive') {
-    return (
-      <div className="work-art work-art--digithrive" aria-hidden="true">
-        <span className="mono">One business view</span>
-        <div className="work-art__metrics">
-          <b>72%</b>
-          <b>28%</b>
-          <b>15 / 20</b>
-        </div>
-      </div>
-    );
-  }
-
+import { Link, useParams } from 'react-router-dom';
+import { caseStudies } from '../data/edition';
+import { ProjectArtwork, RichImage } from '../components/ProjectArtwork';
+import { Action } from '../components/StudioShell';
+export function WorkGrid() {
   return (
-    <div className="work-art work-art--abstract" style={{ '--accent': project.accent }} aria-hidden="true">
-      <strong>{project.index}</strong>
-      <span>{project.category}</span>
+    <div className="work-grid">
+      {caseStudies.map((p) => (
+        <Link
+          to={'/work/' + p.id}
+          key={p.id}
+          className={'project-link p-' + p.id}
+        >
+          <div className="work-cover">
+            <ProjectArtwork
+              kind={'cover-' + p.hero}
+              alt={p.name + ' project artwork'}
+            />
+          </div>
+          <div className="work-caption">
+            <h3>{p.name}</h3>
+            <span>{p.discipline}</span>
+          </div>
+        </Link>
+      ))}
     </div>
   );
 }
-
 export default function Work() {
   return (
-    <>
-      <PageHeader
-        index="02"
-        label="Selected work"
-        title={<>Selected work.<br /><em>Made with care.</em></>}
-        intro="Here are some websites, apps and brand projects we have planned, designed and built."
-        meta={[
-          { k: 'Projects', v: 'Websites, apps, identity and online stores' },
-          { k: 'Method', v: 'Planned, designed and built by our team' },
-          { k: 'Focus', v: 'Useful work that solves a real problem' },
-        ]}
-      />
-
-      <section className="work-page section">
-        <div className="container">
-          <div className="work-page__intro">
-            <p className="eyebrow">The work</p>
-            <h2>A closer look at what we made and why.</h2>
-          </div>
-
-          <div className="work-page__list">
-            {projects.map((project) => (
-              <article className="work-case" key={project.id}>
-                <ProjectVisual project={project} />
-                <div className="work-case__info">
-                  <div className="work-case__top mono">
-                    <span>{project.index} / Project</span>
-                    <span>{project.year}</span>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <p>{project.blurb}</p>
-                  <div className="work-case__tags">
-                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                  <div className="work-case__foot">
-                    <span className="work-case__category">{project.category}</span>
-                    {project.live && (
-                      <a
-                        className="work-case__live"
-                        href={project.live.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cursor
-                      >
-                        {project.live.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="work-page__close">
-            <p className="eyebrow">Your turn</p>
-            <h2>Have something in mind? Let’s make it useful.</h2>
-            <Link to="/contact" className="btn">Start a project <span className="btn__dot" /></Link>
-          </div>
+    <section className="page content">
+      <h1 className="display">Our work.</h1>
+      <div className="work-preface">
+        <p>Selected projects in web design, identity and digital products.</p>
+        <span>2026</span>
+      </div>
+      <WorkGrid />
+    </section>
+  );
+}
+export function Missing() {
+  return (
+    <section className="page content short-page">
+      <h1 className="display">Page not found.</h1>
+      <Action to="/work">Explore the work</Action>
+    </section>
+  );
+}
+export function CaseStudy() {
+  const { id } = useParams();
+  const i = caseStudies.findIndex((p) => p.id === id);
+  if (i < 0) return <Missing />;
+  const p = caseStudies[i],
+    next = caseStudies[(i + 1) % caseStudies.length];
+  return (
+    <article className="page case-page">
+      <div className="content">
+        <Link to="/work" className="backlink">
+          All projects
+        </Link>
+        <h1 className="case-name">{p.name}</h1>
+        <div className="case-intro">
+          <p>{p.headline}</p>
+          <span>{p.discipline} / 2026</span>
         </div>
-      </section>
-    </>
+      </div>
+      <div className="case-art">
+        <ProjectArtwork
+          kind={'cover-' + p.hero}
+          sizes="100vw"
+          alt={p.name + ' project cover'}
+          priority
+        />
+      </div>
+      <div className="case-brief content">
+        <div>
+          <h2>The brief</h2>
+          <p>{p.brief}</p>
+        </div>
+        <div>
+          <h2>The design</h2>
+          <p>{p.decision}</p>
+        </div>
+        <aside>
+          <h2>Scope</h2>
+          {p.facts.map((x) => (
+            <span key={x}>{x}</span>
+          ))}
+          {p.live && (
+            <a
+              className="text-link"
+              href={p.live}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit website
+            </a>
+          )}
+        </aside>
+      </div>
+      <figure className={'case-screen screen-' + p.id}>
+        <RichImage file={p.image} alt={p.imageAlt} />
+        <figcaption>{p.caption}</figcaption>
+      </figure>
+      <div className="case-next content">
+        <span>Next project</span>
+        <Link to={'/work/' + next.id}>{next.name}</Link>
+      </div>
+    </article>
   );
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 82" role="img" aria-labelledby="name"><title id="name">Lovelace</title>
+<defs><mask id="splice"><rect width="540" height="82" fill="white"/><path d="M0 58 71 46 0 62Zm205-21 55-9-55 13Zm201 18 83-14-83 18Z" fill="black"/></mask></defs>
+<g fill="#18181b" mask="url(#splice)" fill-rule="evenodd">
+<path d="M2 3h24v54h35v20H2Z"/>
+<path d="M99 1C74 1 60 18 60 40s14 39 39 39 40-17 40-39S124 1 99 1Zm0 21c10 0 15 8 15 18s-5 18-15 18-15-8-15-18 5-18 15-18Z"/>
+<path d="M129 3h26l16 47 16-47h26l-30 74h-24Z"/>
+<path d="M210 3h61v18h-37v10h31v17h-31v11h38v18h-62Z"/>
+<path d="M277 3h24v54h32l-8 20h-48Z"/>
+<path d="M352 3h27l31 74h-26l-4-12h-29l-4 12h-26Zm14 20-9 25h17Z"/>
+<path d="M446 1c17 0 30 8 36 21l-23 8c-3-5-7-8-13-8-11 0-16 8-16 18s5 18 16 18c6 0 11-3 14-9l23 8c-6 14-19 22-37 22-25 0-41-17-41-39S421 1 446 1Z"/>
+<path d="M483 3h55v18h-32v10h28v17h-28v11h33v18h-56Z"/>
+</g></svg>
