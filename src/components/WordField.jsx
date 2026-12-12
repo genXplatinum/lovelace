@@ -27,10 +27,13 @@ export default function WordField({ paused }) {
     function compose() {
       if (!alive || !source.naturalWidth) return;
       const box = canvas.getBoundingClientRect();
-      width = Math.round(box.width);
-      height = Math.round(box.height);
-      if (!width || !height) return;
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      const nextWidth = Math.round(box.width);
+      const nextHeight = Math.round(box.height);
+      const nextDpr = Math.min(devicePixelRatio || 1, 2);
+      if (!nextWidth || !nextHeight || (width === nextWidth && height === nextHeight && dpr === nextDpr)) return;
+      width = nextWidth;
+      height = nextHeight;
+      dpr = nextDpr;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       base.width = canvas.width;
@@ -58,10 +61,13 @@ export default function WordField({ paused }) {
         }
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      render();
+      requestRender();
+    }
+    function requestRender() {
+      if (!raf) raf = requestAnimationFrame(render);
     }
     function render() {
-      cancelAnimationFrame(raf);
+      raf = 0;
       ctx.clearRect(0, 0, width, height);
       ctx.drawImage(base, 0, 0, width, height);
       const target =
@@ -114,11 +120,11 @@ export default function WordField({ paused }) {
         y: e.clientY - r.top,
         inside: e.pointerType !== 'touch',
       };
-      render();
+      requestRender();
     }
     function leave() {
       if (pointer) pointer.inside = false;
-      render();
+      requestRender();
     }
     const resize = new ResizeObserver(compose);
     resize.observe(canvas);

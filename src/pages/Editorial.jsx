@@ -3,7 +3,7 @@ import { Action } from '../components/StudioShell';
 import { ProjectArtwork, RichImage } from '../components/ProjectArtwork';
 import { services, process, founder } from '../data/site';
 import { caseStudies, notes } from '../data/edition';
-import { Missing } from './Work';
+import Missing from './Missing';
 
 function ChapterEnd({ to, label }) {
   return (

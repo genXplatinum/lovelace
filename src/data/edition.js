@@ -1,5 +1,21 @@
 export const caseStudies = [
   {
+    id: 'kerbolt',
+    name: 'KERBOLT',
+    discipline: 'Sticker design',
+    hero: 'kerbolt',
+    imageAlt: 'KERBOLT lettering on glossy yellow and vermilion vinyl stickers',
+    headline: 'The city doesn’t clock out.',
+    intro: 'A two-colour sticker system for KERBOLT, an urban cycling brand built around the ride home after dark.',
+    brief: 'The ride home deserves as much thought as the ride out. KERBOLT needed a sticker that would work on a frame bag, in a rider welcome pack, or as a marker of a late-night ride.',
+    decision: 'The same sculpted lettering runs across both colourways. Sun Yellow is for the everyday ride kit; Signal Red marks night-ride events and limited drops. A glossy finish and strong black lettering give each sticker presence at small sizes.',
+    facts: ['Wordmark adaptation', 'Sticker design', 'Art direction'],
+    palette: [
+      { name: 'Sun Yellow', use: 'Frame bags and welcome packs', tone: 'yellow' },
+      { name: 'Signal Red', use: 'Night rides and limited drops', tone: 'red' },
+    ],
+  },
+  {
     id: 'purani-dhun',
     name: 'Purani Dhun',
     discipline: 'Music platform',

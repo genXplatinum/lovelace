@@ -1,25 +1,50 @@
 const base = import.meta.env.BASE_URL + 'projects/';
 
+const tiles = {
+  kerbolt: [720, 720],
+  sleeve: [720, 720],
+  field: [640, 790],
+  cohort: [660, 750],
+  disc: [710, 710],
+  'portrait-print': [680, 478],
+  courtyard: [720, 540],
+};
+const detail = {
+  'digithrive-screen.webp': [1440, 980],
+  'petvet-screen.webp': [1440, 1080],
+  'purani-screen.webp': [1440, 980],
+  'studio-portrait.webp': [1200, 1500],
+};
+
 export function ProjectArtwork({
   kind,
   alt = '',
   className = '',
   priority = false,
-  thumbnail = false,
-  sizes = '(max-width: 620px) 100vw, 55vw',
+  critical = false,
+  sizes = '(max-width: 620px) 92vw, (max-width: 950px) 46vw, 31vw',
 }) {
   const file = base + kind;
-  const srcSet = kind.startsWith('cover-')
-    ? file + '-small.webp 750w, ' + file + '.webp 1500w'
-    : undefined;
+  const tile = kind.startsWith('tile-') ? tiles[kind.slice(5)] : null;
+  const cover = kind.startsWith('cover-');
+  const [width, height] = tile ?? (cover ? [1500, 1050] : []);
+  const srcSet = tile
+    ? file + '-compact.webp 256w, ' + file + '-medium.webp 512w, ' + file + '.webp ' + width + 'w'
+    : cover
+      ? file + '-compact.webp 420w, ' + file + '-small.webp 750w, ' + file + '.webp 1500w'
+      : undefined;
+
   return (
     <img
       className={'project-art ' + className}
-      src={file + (thumbnail ? '-thumb.webp' : '.webp')}
+      src={file + (tile ? '-compact' : cover ? '-small' : '') + '.webp'}
       srcSet={srcSet}
-      sizes={srcSet ? sizes : undefined}
+      sizes={tile ? 'min(28vw, 28vh, 320px)' : srcSet ? sizes : undefined}
+      width={width}
+      height={height}
       alt={alt}
       loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={critical ? 'high' : undefined}
       draggable="false"
       decoding="async"
     />
@@ -27,11 +52,14 @@ export function ProjectArtwork({
 }
 
 export function RichImage({ file, alt, className = '' }) {
+  const [width, height] = detail[file] ?? [];
   return (
     <img
       className={className}
-      src={base + file + '.webp'}
+      src={base + file}
       alt={alt}
+      width={width}
+      height={height}
       loading="lazy"
       decoding="async"
     />

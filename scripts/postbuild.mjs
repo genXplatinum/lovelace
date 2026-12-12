@@ -1,6 +1,7 @@
 // Runs automatically after `npm run build`.
 // Emits a crawlable HTML entry for every public route and a noindex 404 fallback.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import {
   DEFAULT_SOCIAL_IMAGE,
@@ -15,6 +16,17 @@ const DIST_DIR = 'dist';
 const HEAD_PATTERN = /<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/;
 const ROOT_PATTERN = /<div id="root"><\/div>/;
 const template = readFileSync(join(DIST_DIR, 'index.html'), 'utf8');
+
+const fallbackCss = template.match(/<style id="seo-fallback-styles">([\s\S]+?)<\/style>/)?.[1];
+if (!fallbackCss) throw new Error('Missing fallback stylesheet.');
+const hash = createHash('sha256').update(fallbackCss.replace(/\r\n?/g, '\n')).digest('base64');
+const policy = [
+  "default-src 'none'", "script-src 'self'", "style-src 'self' 'sha256-" + hash + "'",
+  "img-src 'self' data:", "font-src 'self'", "connect-src 'self'",
+  "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+].join('; ');
+const securityMeta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '" />\n' +
+  '    <meta name="referrer" content="strict-origin-when-cross-origin" />';
 
 function escapeHtml(value) {
   return String(value)
@@ -61,7 +73,7 @@ ${jsonLd}
 
 function renderFallback(page) {
   const links = page.fallback.links
-    .map(({ label, href }) => `<a href="${href}">${escapeHtml(label)}</a>`)
+    .map(({ label, href }) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
     .join('');
   const highlights = page.fallback.highlights
     .map(
@@ -94,6 +106,7 @@ function renderDocument(page) {
   }
 
   return template
+    .replace('<!-- SECURITY:BUILD -->', securityMeta)
     .replace(HEAD_PATTERN, renderHead(page))
     .replace(ROOT_PATTERN, `<div id="root">${renderFallback(page)}</div>`);
 }
@@ -111,6 +124,21 @@ for (const page of SEO_ROUTES) {
 
 writeFileSync(join(DIST_DIR, '404.html'), renderDocument(NOT_FOUND_SEO));
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
+
+const sitemapImages = {
+  '/': [DEFAULT_SOCIAL_IMAGE, 'Lovelace web design and development studio'],
+  '/about': ['https://lovelace.co.in/founder.jpg', 'Lovepreet Singh, founder of Lovelace'],
+};
+const urls = SEO_ROUTES.filter(page => !page.noindex).map(({ path }) => {
+  const image = sitemapImages[path];
+  const media = image ? '<image:image><image:loc>' + escapeHtml(image[0]) +
+    '</image:loc><image:title>' + escapeHtml(image[1]) + '</image:title></image:image>' : '';
+  return '  <url><loc>' + escapeHtml(canonicalForPath(path)) + '</loc>' + media + '</url>';
+});
+writeFileSync(join(DIST_DIR, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+  urls.join('\n') + '\n</urlset>\n');
+
 
 console.log(
   `postbuild: created ${SEO_ROUTES.length} crawlable route documents, 404.html and .nojekyll`,

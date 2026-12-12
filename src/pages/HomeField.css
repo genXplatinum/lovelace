@@ -1,0 +1,148 @@
+/* One full-bleed canvas behind the wordmark, not a separate carousel row. */
+.opening .field-stage { inset: 0; }
+.sphere-space {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-style: preserve-3d;
+  perspective-origin: center;
+  touch-action: none;
+  cursor: grab;
+}
+.field-stage[data-dragging] .sphere-space,
+.field-stage[data-dragging] .field-link { cursor: grabbing; }
+.field-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--field-size, 20vmin);
+  aspect-ratio: 1;
+  will-change: transform;
+}
+.field-card:focus-within { z-index: 1; }
+.field-stage:not([data-field-ready]) .field-card { visibility: hidden; }
+.field-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  cursor: grab;
+  outline-offset: 5px;
+  background: #e3e1da;
+  transform: scale(1);
+  box-shadow: 0 1px 2px #1d1e2030, 0 12px 29px -17px #1d1e2050;
+  transition: transform 260ms cubic-bezier(.2,.65,.3,1), box-shadow 260ms ease;
+}
+.field-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  user-select: none;
+}
+.field-link-disc { background: #d9d8d1; }
+.field-link-disc img { object-fit: contain; padding: 12%; }
+.field-link-cohort img { object-position: 50% 39%; }
+.field-link-field img { object-position: 50% 38%; }
+.field-stage:not([data-dragging]) .field-link:is(:hover,:focus-visible) {
+  transform: scale(1.075);
+  box-shadow: 0 4px 18px -7px #1d1e2040;
+}
+.field-label {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  max-width: calc(100% - 14px);
+  border-radius: 2px;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 4px 6px;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.field-link:focus-visible .field-label { opacity: 1; }
+.field-stage .enter { top: 50%; z-index: 20; }
+.field-stage .word-field { top: 50%; opacity: .67; }
+.field-floor {
+  z-index: 25;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.field-floor button, .field-floor a { pointer-events: auto; }
+.field-controls {
+  display: grid;
+  grid-template-columns: 38px minmax(96px, auto) 38px;
+  align-items: center;
+}
+.field-controls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 40px;
+  background: transparent;
+  border-radius: 50%;
+}
+.field-controls button:is(:hover,:focus-visible) { background: #e4e4e6; }
+.field-controls button svg {
+  fill: none; stroke: currentColor; stroke-width: 1.35;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.field-control-text { display: grid; gap: 4px; text-align: center; padding-inline: 5px; font-size: 13px; }
+.field-hint, .field-touch-hint { font-size: 11px; color: var(--muted); letter-spacing: 0; }
+.field-touch-hint { display: none; }
+.field-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: clamp(8px, 1.6vw, 30px);
+}
+.field-meta .stage-location { display: none; }
+.field-meta .motion, .field-scroll { min-height: 40px; padding: 0; white-space: nowrap; }
+.field-scroll { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+.field-scroll:hover { text-decoration: underline; text-underline-offset: 4px; }
+#selected-work { scroll-margin-top: 64px; }
+@media (hover: none) {
+  .field-hint { display: none; }
+  .field-touch-hint { display: inline; }
+}
+@media (max-width: 720px) {
+  .opening.field-opening { min-height: 470px; }
+  .opening .field-floor { grid-template-columns: 1fr auto; inset: auto 12px 10px; gap: 6px; }
+  .field-floor .stage-description { display: none; }
+  .field-meta .motion, .field-scroll { min-height: 44px; font-size: 12px; }
+}
+@media (max-width: 400px) {
+  .field-controls { grid-template-columns: 33px minmax(60px,auto) 33px; }
+  .field-controls button { width: 33px; }
+  .field-controls .field-control-text { font-size: 11px; }
+  .field-hint, .field-touch-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-link, .field-label { transition: none; }
+}
+
+/* Keep the navigation floating above the artwork, not an opaque cutoff. */
+body:has(.field-stage[data-gallery-framed]) .mast:not(:has([aria-expanded="true"])) {
+  background: transparent;
+  pointer-events: none;
+}
+body:has(.field-stage[data-gallery-framed]) .mast :is(a, button) {
+  pointer-events: auto;
+}
+@media (max-width: 720px) {
+  .opening .field-floor { grid-template-columns: max-content 1fr; }
+}
+@media (max-width: 400px) {
+  .field-controls { grid-template-columns: 38px minmax(54px,auto) 38px; }
+  .field-controls button { width: 38px; }
+}

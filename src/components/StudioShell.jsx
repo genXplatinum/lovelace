@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import Seo from './Seo';
 import { menu } from '../data/edition';
@@ -176,7 +176,9 @@ export default function StudioShell() {
       </a>
       <SiteHeader key={pathname} />
       <main ref={main} id="main" tabIndex="-1">
-        <Outlet />
+        <Suspense fallback={<p className="page content" role="status">Loading page...</p>}>
+          <Outlet />
+        </Suspense>
       </main>
       <SiteFooter />
     </>

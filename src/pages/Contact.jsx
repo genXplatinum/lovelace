@@ -44,7 +44,7 @@ export default function Contact() {
       <div className="contact-layout">
         <aside>
           <h2>Tell us what you have in mind.</h2>
-          <p>Write directly or use the form to prepare an email.</p>
+          <p>This form prepares a draft on your device. The site does not send it.</p>
           <a className="text-link" href={'mailto:' + site.email}>
             {site.email}
           </a>
@@ -58,7 +58,7 @@ export default function Contact() {
             {a.country}
           </address>
         </aside>
-        <form onSubmit={prepare} onChange={() => setDraft('')}>
+        <form method="post" onSubmit={prepare} onChange={() => setDraft('')}>
           <label>
             Your name
             <input name="name" autoComplete="name" required maxLength="150" />

@@ -1,31 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { caseStudies } from '../data/edition';
 import { ProjectArtwork, RichImage } from '../components/ProjectArtwork';
-import { Action } from '../components/StudioShell';
-export function WorkGrid() {
-  return (
-    <div className="work-grid">
-      {caseStudies.map((p) => (
-        <Link
-          to={'/work/' + p.id}
-          key={p.id}
-          className={'project-link p-' + p.id}
-        >
-          <div className="work-cover">
-            <ProjectArtwork
-              kind={'cover-' + p.hero}
-              alt={p.name + ' project artwork'}
-            />
-          </div>
-          <div className="work-caption">
-            <h3>{p.name}</h3>
-            <span>{p.discipline}</span>
-          </div>
-        </Link>
-      ))}
-    </div>
-  );
-}
+import Missing from './Missing';
+import WorkGrid from '../components/WorkGrid';
 export default function Work() {
   return (
     <section className="page content">
@@ -34,15 +11,7 @@ export default function Work() {
         <p>Selected projects in web design, identity and digital products.</p>
         <span>2026</span>
       </div>
-      <WorkGrid />
-    </section>
-  );
-}
-export function Missing() {
-  return (
-    <section className="page content short-page">
-      <h1 className="display">Page not found.</h1>
-      <Action to="/work">Explore the work</Action>
+      <WorkGrid heading="h2" />
     </section>
   );
 }
@@ -68,8 +37,8 @@ export function CaseStudy() {
         <ProjectArtwork
           kind={'cover-' + p.hero}
           sizes="100vw"
-          alt={p.name + ' project cover'}
-          priority
+          alt={p.imageAlt || p.name + ' project cover'}
+          priority critical
         />
       </div>
       <div className="case-brief content">
@@ -98,10 +67,28 @@ export function CaseStudy() {
           )}
         </aside>
       </div>
-      <figure className={'case-screen screen-' + p.id}>
-        <RichImage file={p.image} alt={p.imageAlt} />
-        <figcaption>{p.caption}</figcaption>
-      </figure>
+        {p.palette ? (
+          <section className="case-palette content" aria-labelledby="colourways">
+            <div className="case-palette-lead">
+              <span>KERBOLT / APPLICATIONS</span>
+              <h2 id="colourways">Two colours. One signature.</h2>
+            </div>
+            <div className="case-swatches">
+              {p.palette.map(({ name, use, tone }, index) => (
+                <article key={tone} className={'case-swatch swatch-' + tone}>
+                  <span>0{index + 1} / KERBOLT</span>
+                  <h3>{name}</h3>
+                  <p>{use}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <figure className={'case-screen screen-' + p.id}>
+            <RichImage file={p.image} alt={p.imageAlt} />
+            <figcaption>{p.caption}</figcaption>
+          </figure>
+        )}
       <div className="case-next content">
         <span>Next project</span>
         <Link to={'/work/' + next.id}>{next.name}</Link>

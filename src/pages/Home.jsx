@@ -1,90 +1,55 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import WordField from '../components/WordField';
 import { Action } from '../components/StudioShell';
 import { ProjectArtwork } from '../components/ProjectArtwork';
-import { WorkGrid } from './Work';
+import WorkGrid from '../components/WorkGrid';
+import { useProjectSphere } from '../components/useProjectSphere';
+import './HomeField.css';
 const pieces = [
-  ['sleeve', 'Purani Dhun, record sleeve', '/work/purani-dhun'],
+  ['kerbolt', 'KERBOLT, sticker design', '/work/kerbolt'],
   ['field', 'Petvet Care, field notes', '/work/petvet'],
   ['cohort', 'Digithrive, product study', '/work/digithrive'],
   ['disc', 'Purani Dhun, record detail', '/work/purani-dhun'],
-  ['portrait-print', 'Meet the studio', '/about'],
+  ['sleeve', 'Purani Dhun, record sleeve', '/work/purani-dhun'],
   ['courtyard', 'Petvet Care, the courtyard', '/work/petvet'],
 ];
 export default function Home() {
   const [paused, setPaused] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
-  const scene = useRef(null);
+  const { stage, step } = useProjectSphere(paused);
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)');
     const changed = () => setPaused(query.matches);
     query.addEventListener('change', changed);
     return () => query.removeEventListener('change', changed);
   }, []);
-  useEffect(() => {
-    const stage = scene.current;
-    if (paused || !matchMedia('(hover: hover)').matches) return;
-    let x = 0,
-      y = 0,
-      targetX = 0,
-      targetY = 0,
-      tick = 0;
-    function paint() {
-      x += (targetX - x) * 0.14;
-      y += (targetY - y) * 0.14;
-      stage.style.setProperty('--mx', x.toFixed(2) + 'px');
-      stage.style.setProperty('--my', y.toFixed(2) + 'px');
-      tick =
-        Math.abs(targetX - x) + Math.abs(targetY - y) > 0.12
-          ? requestAnimationFrame(paint)
-          : 0;
-    }
-    function track(e) {
-      if (e.pointerType === 'touch') return;
-      const box = stage.getBoundingClientRect();
-      targetX = ((e.clientX - box.left) / box.width - 0.5) * 30;
-      targetY = ((e.clientY - box.top) / box.height - 0.5) * 26;
-      if (!tick) tick = requestAnimationFrame(paint);
-    }
-    function leave() {
-      targetX = targetY = 0;
-      if (!tick) tick = requestAnimationFrame(paint);
-    }
-    stage.addEventListener('pointermove', track);
-    stage.addEventListener('pointerleave', leave);
-    return () => {
-      cancelAnimationFrame(tick);
-      stage.removeEventListener('pointermove', track);
-      stage.removeEventListener('pointerleave', leave);
-      stage.style.removeProperty('--mx');
-      stage.style.removeProperty('--my');
-    };
-  }, [paused]);
   return (
     <>
       <section
-        className={'opening' + (paused ? ' still' : '')}
+        className="opening field-opening"
         aria-label="Lovelace studio and featured work"
       >
         <h1 className="visually-hidden">
           Lovelace, independent web and brand studio
         </h1>
-        <div className="stage" ref={scene}>
+        <div className="stage field-stage" id="project-field" ref={stage}>
           <WordField paused={paused} />
-          {pieces.map(([art, title, to], i) => (
-            <div className={'float float-' + i} key={art}>
+          <div className="sphere-space">
+          {pieces.map(([art, title, to]) => (
+            <div className={'field-card field-card-' + art} key={art}>
               <Link
                 to={to}
-                className={'specimen specimen-' + art}
+                className={'field-link field-link-' + art}
                 aria-label={title}
               >
-                <ProjectArtwork kind={'tile-' + art} thumbnail priority />
-                <span className="specimen-label">{title.split(',')[0]}</span>
+                <ProjectArtwork kind={'tile-' + art} priority critical={art === 'kerbolt'} />
+                <span className="field-label" aria-hidden="true">{title.split(',')[0]}</span>
               </Link>
             </div>
           ))}
+          </div>
           <Link to="/work" className="enter">
             <span>View the work</span>
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
@@ -97,29 +62,40 @@ export default function Home() {
             </svg>
           </Link>
         </div>
-        <div className="stage-floor">
+        <div className="stage-floor field-floor">
           <div className="stage-description">
-            Independent design &amp;
-            <br />
-            development studio.
+            An independent studio for brands,<br />websites and digital products.
           </div>
-          <div className="stage-location">
-            Mohali, India
-            <br />
-            <span>Working worldwide</span>
+          <div className="field-controls" role="group" aria-label="Featured project controls">
+            <button type="button" onClick={() => step(-1)} aria-label="Move projects back" aria-controls="project-field">
+              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10H4.5m0 0 4.5-4.5M4.5 10 9 14.5" /></svg>
+            </button>
+            <span className="field-control-text">
+              <span>Explore projects</span>
+              <span className="field-hint">{paused ? 'Use the arrows' : 'Scroll or drag'}</span>
+              <span className="field-touch-hint">Drag the cards to turn</span>
+            </span>
+            <button type="button" onClick={() => step(1)} aria-label="Move projects forward" aria-controls="project-field">
+              <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11m0 0L11 5.5m4.5 4.5L11 14.5" /></svg>
+            </button>
           </div>
-          <button
-            className="motion"
-            onClick={() => setPaused((v) => !v)}
-            aria-label={paused ? 'Play motion' : 'Pause motion'}
-            aria-pressed={paused}
-          >
-            <span className={paused ? 'play-icon' : 'pause-icon'} />
-            {paused ? 'Play motion' : 'Pause motion'}
-          </button>
+          <div className="field-meta">
+            <a className="field-scroll" href="#selected-work">Scroll down <span aria-hidden="true">↓</span></a>
+            <div className="stage-location">Mohali, India<br /><span>Working worldwide</span></div>
+            <button
+              type="button"
+              className="motion"
+              aria-controls="project-field"
+              onClick={() => setPaused((v) => !v)}
+
+            >
+              <span className={paused ? 'play-icon' : 'pause-icon'} aria-hidden="true" />
+              {paused ? 'Play motion' : 'Pause motion'}
+            </button>
+          </div>
         </div>
       </section>
-      <section className="home-work content">
+      <section className="home-work content" id="selected-work">
         <div className="section-lead">
           <h2>Selected work.</h2>
           <Link className="text-link" to="/work">
