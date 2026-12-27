@@ -1,0 +1,14 @@
+Lovelace portfolio design concepts. All sample studio/project names and content are fictional; replace photography with the client's licensed film stills before launching a real portfolio. No actual client work or credentials are represented.
+
+Photographic references (Pexels, free stock license https://www.pexels.com/license/):
+industrial.jpg — https://www.pexels.com/photo/industrial-engineers-operating-cnc-machinery-32845679/
+machine.jpg — https://www.pexels.com/photo/an-industrial-machine-in-a-factory-5953729/
+factory.jpg — https://www.pexels.com/photo/a-man-operating-a-machine-9242287/
+crew.jpg — https://www.pexels.com/photo/camera-crew-in-studio-8089249/
+lab.jpg — https://www.pexels.com/photo/scientists-in-a-laboratory-8442111/
+interview.jpg — https://www.pexels.com/photo/a-woman-sitting-by-the-window-6320957/
+people.jpg — https://www.pexels.com/photo/women-busy-working-in-the-office-7433932/
+architecture.jpg — https://www.pexels.com/photo/reflective-glass-facade-of-modern-office-building-19769418/
+solar.jpg — https://www.pexels.com/photo/an-aerial-shot-of-a-solar-farm-13932270/
+producer.jpg — https://www.pexels.com/photo/professional-filmmaker-operating-cinema-camera-indoors-34518947/
+Fonts: Manrope, DM Sans, Instrument Serif, Caveat, Space Grotesk. OFL licenses included with assets.

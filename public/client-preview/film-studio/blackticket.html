@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12314f">
+<meta name="description" content="Cutline, a concept portfolio for an independent corporate film studio. Film projects, studio practice and production enquiries.">
+<title>Cutline — Corporate film studio · Concept by Lovelace</title>
+<style>
+@font-face{font-family:Space;src:url("assets/cutline-space-bold.ttf") format("truetype");font-display:swap;font-weight:700}
+@font-face{font-family:DM;src:url("assets/cutline-dm-regular.ttf") format("truetype");font-display:swap;font-weight:400}
+@font-face{font-family:DM;src:url("assets/cutline-dm-bold.ttf") format("truetype");font-display:swap;font-weight:700}
+:root{color-scheme:dark;--blue:#12314f;--deep:#0c243b;--line:#526c83;--muted:#c3d5e6;--paper:#f2f5f5;--ice:#acc8e0;--ink:#12314f;--gutter:clamp(22px,4.7vw,76px);--display:Space,Arial,Helvetica,sans-serif;--sans:DM,Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--paper);background:var(--blue);font-size:16px;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+a{color:inherit;text-decoration:none}
+a,button{touch-action:manipulation}
+button{border:0;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #d2e7fa;outline-offset:5px}
+[hidden]{display:none!important}
+.wrap{max-width:1800px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.skip{position:absolute;left:16px;top:-100px;background:var(--paper);padding:14px;color:var(--ink);z-index:100}
+.skip:focus{top:16px}
+.top{height:90px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
+.identity{display:inline-flex;align-items:center;gap:15px}
+.wordmark{font:700 36px/.9 var(--display);letter-spacing:-.075em;white-space:nowrap}
+.wordmark:after{content:".";color:var(--ice)}
+.identity small{font-size:11px;line-height:1.15;letter-spacing:.04em;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:32px;font-size:15px;white-space:nowrap}
+.nav a{padding:11px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--ice)}
+.nav .concepts{font-size:12px;color:var(--muted);padding-left:25px;border-left:1px solid var(--line);line-height:1}
+.nav .concepts:hover{color:white}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,290px);align-items:end;gap:40px;padding-top:57px;padding-bottom:42px}
+.eyebrow{font-size:12px;letter-spacing:.13em;line-height:1.5;text-transform:uppercase;font-weight:700;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+.intro h1{font:700 clamp(46px,6.35vw,104px)/.94 var(--display);letter-spacing:-.058em;margin-top:16px;max-width:1000px}
+.intro p{font-size:clamp(15px,1.15vw,19px);line-height:1.55;color:#d7e2eb;padding-bottom:4px;max-width:290px}
+.projectbar{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:73px}
+.projectbar h2{font-size:15px;font-weight:700;letter-spacing:-.015em}
+.projectlabel{display:flex;gap:14px;align-items:center;white-space:nowrap}
+.projectlabel small{font-size:12px;color:var(--muted);font-weight:400}
+.filters{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.filters button{padding:9px 0 7px;border-bottom:1px solid transparent;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap;line-height:1.45}
+.filters button:hover,.filters button[aria-pressed="true"]{border-color:#e1edfa;color:white}
+.film-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;grid-auto-flow:row;grid-auto-rows:clamp(190px,19vw,310px)}
+.film{grid-column:span 4;display:block;text-align:left;padding:0;position:relative;overflow:hidden;background:var(--deep);isolation:isolate;min-width:0}
+.film.feature{grid-column:span 8;grid-row:span 2}
+.film img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .55s cubic-bezier(.2,.7,.2,1);filter:saturate(.87)}
+.film:hover img{transform:scale(1.035)}
+.film:after{content:"";position:absolute;inset:27% 0 0;background:linear-gradient(transparent,rgba(8,22,38,.75) 76%,rgba(8,22,38,.9));z-index:0;pointer-events:none}
+.film .caption{display:flex;align-items:flex-end;justify-content:space-between;position:absolute;inset:auto 23px 23px;z-index:1;gap:15px}
+.film .caption div{min-width:0}
+.film .caption small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.085em;color:#e2ebf2;margin-bottom:7px}
+.film .caption strong{display:block;font-size:clamp(20px,2.1vw,34px);font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.film.feature .caption{inset:auto 30px 29px}
+.film.feature .caption strong{font-size:clamp(27px,3.3vw,48px)}
+.open-mark{font-size:25px;font-weight:400;line-height:1.25;border:1px solid #d3e2ef;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;padding-bottom:2px}
+.film:hover .open-mark{background:#edf5fa;color:var(--deep)}
+.film-grid.is-filtered{grid-auto-rows:clamp(215px,27vw,430px)}
+.film-grid.is-filtered .film{grid-column:span 6;grid-row:span 1}
+.film-grid.is-filtered .film.feature .caption{inset:auto 23px 23px}
+.film-grid.is-filtered .film.feature .caption strong{font-size:clamp(20px,2.1vw,34px)}
+.archive-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted);font-size:12px;line-height:1.4;padding-bottom:64px}
+.studio{background:var(--paper);color:var(--ink)}
+.studio .wrap{padding-top:77px;padding-bottom:77px}
+.studio-intro{display:grid;grid-template-columns:1fr .75fr;gap:8%;align-items:end;border-bottom:1px solid #c8d2db;padding-bottom:36px}
+.studio .eyebrow{color:#4c6274}
+.studio h2,.contact h2{font:700 clamp(37px,5.2vw,77px)/.98 var(--display);letter-spacing:-.052em;margin-top:15px;max-width:760px}
+.studio-intro p{font-size:clamp(16px,1.4vw,21px);line-height:1.55;max-width:480px;padding-bottom:4px}
+.studio-details{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;margin-top:36px}
+.studio-pic{height:100%;min-height:360px;position:relative;overflow:hidden;background:#233a50}
+.studio-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.studio-pic small{position:absolute;bottom:15px;left:17px;font-size:12px;background:#0c243b;color:#fff;padding:8px 10px}
+.service-list h3{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding:0 0 17px;color:#4c6274}
+.service-list dl{margin:0;border-top:1px solid #c8d2db}
+.service-list .service{border-bottom:1px solid #c8d2db;padding:19px 0}
+.service dt{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.service dd{margin:5px 0 0;color:#4c5f70;line-height:1.5;font-size:15px}
+.contact{background:var(--ice);color:var(--ink)}
+.contact-inner{padding-top:62px;padding-bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.contact .eyebrow{color:#354f67}
+.contact h2{max-width:730px}
+.contact p{margin-top:18px;line-height:1.55;font-size:17px;max-width:600px}
+.contact button{white-space:nowrap;color:white;background:var(--blue);padding:18px 28px;font-weight:700;min-width:195px;text-align:center;transition:background .2s ease}
+.contact button:hover{background:#071d32}
+.contact button:focus-visible,.studio a:focus-visible{outline-color:var(--blue)}
+.foot{background:var(--deep)}
+.foot .wrap{padding-top:30px;padding-bottom:30px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.foot p{font-size:12px;line-height:1.5;color:#b9cbdb;text-align:center}
+.foot a.backtop{font-size:14px;border-bottom:1px solid transparent;white-space:nowrap}
+.foot a.backtop:hover{border-color:var(--paper)}
+dialog{margin:auto;background:var(--paper);color:var(--ink);border:0;padding:0;max-width:min(880px,calc(100% - 30px));width:100%;max-height:calc(100% - 32px);overflow:auto;scrollbar-gutter:stable}
+dialog::backdrop{background:rgba(4,17,31,.84);backdrop-filter:blur(4px)}
+dialog .close{position:sticky;float:right;top:12px;margin:12px 12px -52px 0;padding:6px 12px;font-size:16px;line-height:1.6;z-index:3;background:var(--deep);color:var(--paper)}
+dialog .close:focus-visible{outline-color:#9abbd9}
+#detail-image{width:100%;max-height:50vh;min-height:180px;object-fit:cover;display:block}
+.detail-inner{padding:clamp(23px,4vw,43px)}
+.detail-inner .eyebrow{color:#516c83}
+.detail-inner h2{font:700 clamp(28px,4.4vw,57px)/1.05 var(--display);letter-spacing:-.044em;margin:10px 0 15px}
+.detail-inner p{font-size:17px;line-height:1.6;max-width:670px}
+.detail-inner .spec{font-size:14px;line-height:1.6;color:#3b596f;border-top:1px solid #c3d0d9;margin-top:24px;padding-top:16px}
+#brief{max-width:min(580px,calc(100% - 30px))}
+#brief form{display:grid;gap:14px;margin-top:20px}
+#brief label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+#brief input,#brief select,#brief textarea{display:block;background:#fff;color:var(--ink);width:100%;border:1px solid #9bafc1;padding:12px;border-radius:0}
+#brief input:focus-visible,#brief select:focus-visible,#brief textarea:focus-visible{outline-color:var(--blue);outline-offset:2px}
+#brief textarea{resize:vertical;min-height:95px}
+#brief button.submit{background:var(--blue);color:white;font-weight:700;padding:14px 20px}
+#brief button.submit:hover{background:var(--deep)}
+#brief .fineprint{font-size:12px;color:#526779}
+#brief-result{background:#dbe7f1;white-space:pre-wrap;margin-top:15px;padding:16px;font-size:14px;line-height:1.6}
+#copy-brief{margin-top:10px;background:var(--blue);padding:12px;color:white}
+@media(max-width:1000px){.nav{gap:20px}.filters{gap:16px}.projectlabel small{display:none}.intro{gap:28px}.film .caption{inset:auto 14px 16px}.studio .wrap{padding-top:55px;padding-bottom:55px}.studio-pic{min-height:310px}.service .service{padding:13px 0}}
+@media(max-width:760px){
+ .top{height:auto;min-height:90px;align-items:flex-start;padding-top:17px;padding-bottom:14px;gap:10px;flex-wrap:wrap}.wordmark{font-size:32px}.identity small{font-size:10px;padding-left:10px}.identity{gap:10px}.nav{width:100%;gap:20px;justify-content:flex-start;order:2;font-size:14px;padding-top:6px}.nav .concepts{margin-left:auto;padding-left:12px;font-size:11px}.nav a{padding:4px 0}.intro{display:block;padding-top:34px;padding-bottom:30px}.intro h1{margin-top:11px;font-size:clamp(43px,9.5vw,65px);line-height:.98;max-width:550px}.intro p{margin-top:20px;max-width:410px}.projectbar{align-items:flex-start;padding:16px 0;flex-direction:column;gap:9px;min-height:0}.projectlabel small{display:inline;font-size:11px}.filters{gap:10px 20px;flex-wrap:wrap}.filters button{font-size:13px;padding:4px 0 6px}.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(175px,42vw,320px);gap:6px}.film,.film.feature{grid-column:auto;grid-row:auto}.film.feature{grid-column:1 / -1;grid-row:span 2}.film .caption,.film.feature .caption{inset:auto 12px 13px;gap:5px}.film .caption strong{font-size:clamp(17px,4vw,25px)}.film .caption small{font-size:10px;letter-spacing:.05em;margin-bottom:4px}.film.feature .caption{inset:auto 18px 18px}.film.feature .caption strong{font-size:30px}.open-mark{width:26px;height:26px;font-size:18px;flex-basis:26px}.film-grid.is-filtered{grid-auto-rows:clamp(215px,49vw,350px)}.film-grid.is-filtered .film{grid-column:1/-1;grid-row:auto}.film-grid.is-filtered .film.feature .caption strong{font-size:23px}.archive-foot{padding-bottom:38px;font-size:11px}.studio .wrap{padding-top:44px;padding-bottom:44px}.studio-intro{display:block;padding-bottom:24px}.studio-intro p{margin-top:20px}.studio-details{grid-template-columns:1fr;gap:26px;margin-top:25px}.studio-pic{min-height:0;aspect-ratio:1.5}.service dt{font-size:20px}.contact-inner{display:block;padding-top:44px;padding-bottom:46px}.contact h2{font-size:42px}.contact button{margin-top:25px}.foot .wrap{flex-wrap:wrap;justify-content:space-between;gap:12px}.foot p{order:3;text-align:left;flex-basis:100%}
+}
+@media(max-width:360px){.nav{gap:13px}.nav .concepts{padding-left:8px}.film-grid{display:block}.film{width:100%;aspect-ratio:1.35;margin-bottom:6px}.film.feature{aspect-ratio:1.15}.film .caption strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<a href="#work" class="skip">Skip to work</a>
+<div class="wrap">
+ <header class="top">
+   <a class="identity" href="#top" aria-label="Cutline home">
+     <span class="wordmark">cutline</span>
+     <small>A Lovelace<br>film studio</small>
+   </a>
+   <nav class="nav" aria-label="Main">
+    <a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+    <a href="index.html" class="concepts">All concepts</a>
+   </nav>
+ </header>
+ <main>
+  <section class="intro" aria-labelledby="page-title">
+    <div><p class="eyebrow">Corporate film &amp; documentary</p><h1 id="page-title">The working world,<br>in focus.</h1></div>
+    <p>Films about companies, their people and the ideas that move them forward.</p>
+  </section>
+  <section id="work" aria-labelledby="work-title">
+   <div class="projectbar">
+     <div class="projectlabel"><h2 id="work-title">Selected work</h2><small>Illustrative portfolio</small></div>
+     <div class="filters" role="group" aria-label="Filter project categories">
+       <button type="button" aria-pressed="true" data-filter="all">All work</button>
+       <button type="button" aria-pressed="false" data-filter="industry">Industry</button>
+       <button type="button" aria-pressed="false" data-filter="people">People</button>
+       <button type="button" aria-pressed="false" data-filter="institutions">Institutions</button>
+       <button type="button" aria-pressed="false" data-filter="impact">Impact</button>
+     </div>
+   </div>
+   <div class="film-grid" id="film-grid">
+    <button class="film feature" data-cat="industry people" data-key="made" type="button" aria-label="View Made by People, industrial film">
+      <img src="assets/factory.jpg" alt="A technician concentrating at an industrial workstation" fetchpriority="high" width="1800" height="1200" style="object-position:53% 47%">
+      <span class="caption"><span><small>Industrial film</small><strong>Made by people.</strong></span><span aria-hidden="true" class="open-mark">+</span></span>
+    </button>
+    <button class="film" data-cat="people" data-key="lead" type="button" aria-label="View A Conversation on Leadership">
+      <img src="assets/interview.jpg" alt="An executive seated beside a large window" width="1800" height="1200" style="object-position:50% 38%">
+      <span class="caption"><span><small>Leadership profile</small><strong>A conversation.</strong></span><span aria-hidden="true" class="open-mark">+</span></span>
+    </button>
+    <button class="film" data-cat="impact industry" data-key="power" type="button" aria-label="View Power at Scale, sustainability film">
+      <img src="assets/solar.jpg" alt="An aerial view of rows of solar panels" width="1800" height="1200">
+      <span class="caption"><span><small>Sustainability film</small><strong>Power at scale.</strong></span><span aria-hidden="true" class="open-mark">+</span></span>
+    </button>
+    <button class="film" data-cat="institutions" data-key="science" type="button" aria-label="View Inside the Lab, institutional film">
+      <img src="assets/lab.jpg" alt="Two laboratory scientists working at a microscope" loading="lazy" width="1800" height="1202">
+      <span class="caption"><span><small>Institutional film</small><strong>Inside the lab.</strong></span><span aria-hidden="true" class="open-mark">+</span></span>
+    </button>
+    <button class="film" data-cat="institutions" data-key="place" type="button" aria-label="View A Place to Grow, brand film">
+      <img src="assets/architecture.jpg" alt="Reflections on the blue glass facade of a contemporary building" loading="lazy" width="1800" height="1440">
+      <span class="caption"><span><small>Brand film</small><strong>A place to grow.</strong></span><span aria-hidden="true" class="open-mark">+</span></span>
+    </button>
+    <button class="film" data-cat="industry people" data-key="precision" type="button" aria-label="View Precision in Practice, process film">
+      <img src="assets/industrial.jpg" alt="Two engineers consulting an industrial machine control panel" loading="lazy" width="1600" height="1064">
+      <span class="caption"><span><small>Process film</small><strong>Precision in practice.</strong></span><span aria-hidden="true" class="open-mark">+</span></span>
+    </button>
+   </div>
+   <div class="archive-foot" aria-live="polite"><span id="work-count">Showing 6 of 6 projects</span><span>Sample titles and photography</span></div>
+  </section>
+ </main>
+</div>
+<section class="studio" id="studio" aria-labelledby="studio-title">
+ <div class="wrap">
+   <div class="studio-intro">
+     <div><p class="eyebrow">The studio</p><h2 id="studio-title">One team.<br>From script to screen.</h2></div>
+     <p>We plan the film, assemble the right crew, direct on location and finish in post-production. A single point of contact throughout.</p>
+   </div>
+   <div class="studio-details">
+     <figure class="studio-pic" style="margin:0"><img src="assets/crew.jpg" alt="A crew working with a cinema camera on set" width="1800" height="1200" loading="lazy"><small>On set · illustrative image</small></figure>
+     <div class="service-list">
+       <h3>Production capabilities</h3>
+       <dl>
+         <div class="service"><dt>Corporate &amp; brand films</dt><dd>Company profiles, product films and campaigns.</dd></div>
+         <div class="service"><dt>Industry &amp; institutions</dt><dd>Operations, facilities, research and technical subjects.</dd></div>
+         <div class="service"><dt>People &amp; documentary</dt><dd>Leadership profiles, interviews, culture and impact.</dd></div>
+         <div class="service"><dt>Post-production</dt><dd>Editing, colour grading, motion graphics and sound finishing.</dd></div>
+       </dl>
+     </div>
+   </div>
+ </div>
+</section>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+ <div class="wrap contact-inner">
+   <div><p class="eyebrow">New productions</p><h2 id="contact-title">What are you making?</h2><p>Tell us the subject, the audience and your schedule.</p></div>
+   <button type="button" id="open-brief">Start a film brief</button>
+ </div>
+</section>
+<footer class="foot">
+  <div class="wrap"><a class="identity" href="#top" aria-label="Cutline home"><span class="wordmark">cutline</span></a><p>A concept by Lovelace · Fictional projects and stock photographs</p><a class="backtop" href="#top">Back to top</a></div>
+</footer>
+<dialog id="film-detail" aria-labelledby="detail-title">
+  <button class="close" data-close type="button" aria-label="Close project detail">Close</button>
+  <img id="detail-image" src="assets/factory.jpg" alt="" width="1800" height="1200">
+  <div class="detail-inner">
+    <div class="eyebrow" id="detail-kind"></div>
+    <h2 id="detail-title"></h2>
+    <p id="detail-story"></p>
+    <div class="spec" id="detail-spec"></div>
+  </div>
+</dialog>
+<dialog id="brief" aria-labelledby="brief-title">
+  <button class="close" data-close type="button" aria-label="Close film brief">Close</button>
+  <div class="detail-inner">
+     <div class="eyebrow">New project</div><h2 id="brief-title">Tell us about your film.</h2>
+     <p class="fineprint">Prototype only. Your brief stays in this browser; nothing is submitted.</p>
+     <form id="brief-form">
+       <div><label for="subject">Company or project</label><input id="subject" name="subject" required maxlength="120" autocomplete="organization" placeholder="e.g. Company overview film"></div>
+       <div><label for="kind">Film type</label><select id="kind" name="kind"><option>Corporate film</option><option>Industrial film</option><option>Brand campaign</option><option>Documentary or interview</option><option>Other</option></select></div>
+       <div><label for="audience">Purpose and audience</label><textarea id="audience" name="audience" required maxlength="1200" placeholder="What should viewers know after watching?"></textarea></div>
+       <div><label for="schedule">Proposed schedule</label><input id="schedule" name="schedule" maxlength="100" placeholder="e.g. Release by June"></div>
+       <button class="submit" type="submit">Prepare brief</button>
+     </form>
+     <div id="brief-result" hidden role="status"></div><button id="copy-brief" hidden type="button">Download brief</button>
+  </div>
+</dialog>
+<script>
+const films={
+ made:{title:"Made by people.",kind:"Industrial film",image:"factory.jpg",alt:"A technician at an industrial workstation",story:"A close study of the people and processes behind a manufacturing operation. The film follows the work rather than presenting a catalogue of equipment.",spec:"Illustrative treatment · Factory floor, interviews and production detail"},
+ lead:{title:"A conversation.",kind:"Leadership profile",image:"interview.jpg",alt:"An executive seated beside a large window",story:"A direct, carefully lit conversation about leadership, company culture and what comes next. A personal perspective, supported by scenes from the workplace.",spec:"Illustrative treatment · Interview-led film with observational footage"},
+ power:{title:"Power at scale.",kind:"Sustainability film",image:"solar.jpg",alt:"Rows of solar panels from above",story:"A visual account of renewable energy infrastructure, showing the scale of a site and explaining how it works.",spec:"Illustrative treatment · Location film, aerial photography and interviews"},
+ science:{title:"Inside the lab.",kind:"Institutional film",image:"lab.jpg",alt:"Scientists at a laboratory microscope",story:"An introduction to a research facility through the daily work of its team: preparation, testing, measurement and the questions behind the results.",spec:"Illustrative treatment · Research facility, interviews and process close-ups"},
+ place:{title:"A place to grow.",kind:"Brand film",image:"architecture.jpg",alt:"Contemporary glass office building",story:"An architectural and human perspective on a workplace. The film considers its setting, the spaces people share and how it serves the business.",spec:"Illustrative treatment · Architecture, workplace and location photography"},
+ precision:{title:"Precision in practice.",kind:"Process film",image:"industrial.jpg",alt:"Engineers at a manufacturing control panel",story:"A clear visual explanation of a technical production process, with equipment and operators shown together to make each stage understandable.",spec:"Illustrative treatment · Industrial process, operation and quality control"}
+};
+const grid = document.getElementById('film-grid');
+const filterButtons = [...document.querySelectorAll('.filters button')];
+filterButtons.forEach(button=>button.addEventListener('click',()=>{
+ const filter=button.dataset.filter;
+ filterButtons.forEach(el=>el.setAttribute('aria-pressed', String(el===button)));
+ const all=filter==='all'; grid.classList.toggle('is-filtered',!all);
+ let visible=0;
+ [...grid.querySelectorAll('.film')].forEach(card=>{
+   const show=all || card.dataset.cat.split(' ').includes(filter);
+   card.hidden=!show; if(show) visible++;
+ });
+ document.getElementById('work-count').textContent='Showing '+visible+' of 6 projects';
+}));
+const detail = document.getElementById('film-detail');
+let lastTrigger=null;
+function openDialog(dialog, trigger){lastTrigger=trigger;dialog.showModal();document.body.style.overflow='hidden';}
+[...grid.querySelectorAll('.film')].forEach(card=>card.addEventListener('click',()=>{
+ const f=films[card.dataset.key];
+ const image=document.getElementById('detail-image'); image.src='assets/'+f.image; image.alt=f.alt;
+ document.getElementById('detail-kind').textContent=f.kind;
+ document.getElementById('detail-title').textContent=f.title;
+ document.getElementById('detail-story').textContent=f.story;
+ document.getElementById('detail-spec').textContent=f.spec;
+ openDialog(detail,card);
+}));
+const brief=document.getElementById('brief');
+document.getElementById('open-brief').addEventListener('click',e=>openDialog(brief,e.currentTarget));
+document.querySelectorAll('dialog').forEach(d=>{
+ d.querySelector('[data-close]').addEventListener('click',()=>d.close());
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+ d.addEventListener('close',()=>{document.body.style.overflow='';lastTrigger?.focus();lastTrigger=null;});
+});
+const briefForm=document.getElementById('brief-form'),result=document.getElementById('brief-result'),copy=document.getElementById('copy-brief');
+briefForm.addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(briefForm);
+ result.textContent='Film brief\n\nProject: '+d.get('subject')+'\nType: '+d.get('kind')+'\nPurpose: '+d.get('audience')+'\nSchedule: '+(d.get('schedule')||'To be discussed')+'\n\nPrepared in a prototype; not submitted.';
+ result.hidden=false;copy.hidden=false;result.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+copy.addEventListener('click',()=>{
+ const blob=new Blob([result.textContent],{type:'text/plain'}), url=URL.createObjectURL(blob), link=document.createElement('a');
+ link.href=url;link.download='cutline-film-brief.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script>
+</body>
+</html>
