@@ -143,6 +143,9 @@ function SiteFooter() {
       )}
       <div className="footer-meta">
         <span>Lovelace IT Solutions · Mohali, India</span>
+        <a className="film-portfolios" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
+          Film portfolios
+        </a>
         <div>
           {site.social.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer">

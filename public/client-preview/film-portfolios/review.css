@@ -1,0 +1,61 @@
+body{color:#0e2044;background:#f6f7fa;letter-spacing:-.018em}
+#app{width:min(89.5%,1540px);margin:auto}
+header,footer,section,.title,.identity,#choice,.send{display:flex;align-items:center;justify-content:space-between}
+header{height:clamp(92px,7.8vw,130px);border-bottom:1px solid #1023472a}
+.identity{gap:.6rem;font:700 1.55rem/.98 DM;letter-spacing:-.063em}
+.identity span{display:block;font:500 .8rem/1.24 DM;letter-spacing:.007em;margin-top:3px}
+.identity svg{width:1.97em;height:1.97em;color:#214cc0}
+#choice,.send button,.cover span{border-radius:100px;background:#122750;color:white;font:500 .95rem DM;padding:.89em 1.5em;gap:.7rem;transition:background .25s}
+#choice:hover,.send button:hover{background:#1b4ec3}
+#choice.saved svg path,.like[aria-pressed=true] svg path,.like:hover svg path{fill:currentColor}
+section{padding:3.85vw 0 3.55vw;align-items:center}
+h1{font:400 clamp(4rem,6.1vw,8.3rem)/1 Lit;letter-spacing:-.043em}
+h1 i{color:#2850b1}
+section p{width:23.4em;font-size:clamp(1rem,1.15vw,1.25rem);color:#41516c;line-height:1.5}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:3.4vw 2.4vw}
+.cover{display:block;position:relative;aspect-ratio:1.6;overflow:hidden;border-radius:4px;background:white;box-shadow:0 0 0 1px #11274c12,0 6px 22px #13254708}
+.cover img{height:100%}
+.cover span{position:absolute;left:50%;top:50%;transform:translate(-50%,-35%);opacity:0;background:white;color:#142f56;box-shadow:0 3px 12px #0e1f3c22;transition:.24s;white-space:nowrap}
+.cover:hover span,.cover:focus-visible span{opacity:1;transform:translate(-50%,-50%)}
+.title{margin-top:1.2rem;gap:.5rem}
+.title a{display:flex;align-items:baseline;gap:1.25rem}
+.title h2{font:500 clamp(1.36rem,1.81vw,2.5rem)/1.1 DM;letter-spacing:-.052em}
+.title a:hover h2{color:#1b4ec3}
+.title span{font-size:.94rem;color:#52627c}
+.like{border:1px solid #c6d1e3}
+.like:hover,.like[aria-pressed=true]{background:#e4ebff;border-color:#e4ebff;color:#1b4ec3}
+footer{padding:3.4rem 0;margin-top:6vw;border-top:1px solid #1023472a}
+footer p{text-align:right;color:#4d5e78;font-size:.93rem}
+.review{background:white;border-radius:12px;width:550px}
+.notes{padding:2.7rem}
+.notes h2{font:400 3.6rem/1 Lit;letter-spacing:-.04em}
+.notes label{display:block;margin:1.6rem 0 .55rem;font-weight:500}
+.notes label span{font-weight:400;color:#59637f}
+.notes select,.notes textarea{display:block;padding:.85em;width:100%;border:1px solid #b5c1d3;border-radius:5px;background:white}
+.notes textarea{height:118px;resize:vertical}
+.notes p{margin:1.4rem 0;color:#52627c;font-size:.96rem}
+.send{justify-content:flex-start;gap:.85rem}
+#share{background:#e9f0ff;color:#173e9b}
+.notes [role=status]{margin-top:.8rem;overflow-wrap:anywhere;color:#234fa5}
+@media(max-width:1080px){.title a{display:block}.title span{display:block;margin-top:.32rem}section p{width:39%}h1{font-size:7vw}}
+@media(max-width:760px){
+ #app{width:89%}header{height:84px}.identity{font-size:1.24rem;gap:.35rem}.identity span{font-size:.69rem}
+ #choice{font-size:.83rem;padding:.78em 1em;gap:.43rem}
+ #choice.saved span{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ section{display:block;padding:2.6rem 0 2rem}h1{font-size:12.65vw}section p{margin-top:.95rem;width:auto;max-width:26em}
+ .gallery{grid-template-columns:1fr;gap:2.2rem}.title{margin-top:1rem}
+ footer{margin-top:3rem;display:block;padding:2rem 0}footer p{text-align:left;margin-top:1.4rem;font-size:.87rem}
+ .notes{padding:2rem 1.4rem}.notes h2{font-size:2.9rem}.notes label{margin-top:1.2rem}
+}
+
+
+.identity{display:inline-flex;align-items:flex-start;flex-direction:column;gap:.18rem}
+.identity img{width:156px;height:auto}
+.identity span{font:500 .88rem DM;letter-spacing:.012em}
+#copy-link{padding:.7em 1.2em;border-radius:40px;border:1px solid #b0bace;max-width:32%;overflow-wrap:anywhere;font-size:.96rem}
+#copy-link:hover{background:white}
+@media(max-width:760px){
+ .identity img{width:31vw;max-width:138px}
+ .identity span{font-size:.78rem}
+ #copy-link{display:block;max-width:100%;margin-top:1.5rem}
+}

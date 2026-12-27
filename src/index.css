@@ -864,6 +864,7 @@ figcaption {
 }
 .footer-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
@@ -878,6 +879,27 @@ figcaption {
 }
 .footer-meta a:hover {
   text-decoration: underline;
+}
+.footer-meta .film-portfolios {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #77777e;
+  border-radius: 40px;
+  padding: 9px 15px;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: background-color 180ms, color 180ms;
+}
+.film-portfolios::before {
+  content: '';
+  border-left: 8px solid currentColor;
+  border-block: 5px solid transparent;
+}
+.footer-meta .film-portfolios:is(:hover, :focus-visible) {
+  background-color: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
 }
 .footer-brand {
   display: block;
