@@ -18,8 +18,9 @@ export default function ChromeFlow({ reduced = false }) {
   useEffect(() => {
     const setBase = () => {
       const mobile = window.innerWidth < 760;
+      const portrait = window.innerHeight > window.innerWidth;
       base.current = mobile
-        ? { scale: 0.54, x: 0.38, y: 0.5 }
+        ? { scale: portrait ? 0.34 : 0.54, x: 0.38, y: portrait ? 1.0 : 0.5 }
         : { scale: 1, x: 1.45, y: 0.1 };
     };
 

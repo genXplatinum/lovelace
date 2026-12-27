@@ -48,6 +48,9 @@ export default function About() {
             <p className="about-founder__headline">{founder.headline}</p>
             {founder.bio.slice(0, 2).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <blockquote>{founder.quote}</blockquote>
+            <a className="link" href="https://misterlove.in/" target="_blank" rel="noreferrer">
+              Founder’s personal site <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>

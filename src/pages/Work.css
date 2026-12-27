@@ -228,3 +228,8 @@
   .work-case h3 { font-size: 36px; }
   .work-page__close { margin-top: 84px; }
 }
+
+.work-case > .project-art {
+  width: 100%;
+  height: auto;
+}

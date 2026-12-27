@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
-import { Action } from '../components/StudioShell';
-import { ProjectArtwork, RichImage } from '../components/ProjectArtwork';
-import { services, process, founder } from '../data/site';
+import { ProjectArtwork } from '../components/ProjectArtwork';
+import { process } from '../data/site';
 import { caseStudies, notes } from '../data/edition';
 import Missing from './Missing';
 
@@ -11,57 +10,6 @@ function ChapterEnd({ to, label }) {
       <span>Continue</span>
       <Link to={to}>{label}</Link>
     </div>
-  );
-}
-export function About() {
-  return (
-    <article className="page content">
-      <h1 className="display">The studio.</h1>
-      <div className="studio-spread">
-        <div>
-          <p className="standfirst">
-            Design and development at the same table.
-          </p>
-          <p className="body-copy">
-            Lovelace is an independent studio founded by Lovepreet Singh in
-            Mohali, India. We work on identities, websites and digital products
-            with teams in India and abroad.
-          </p>
-          <p className="body-copy">
-            Our projects range from a listening room for old records to a
-            veterinary practice in Bihar. Each starts with a question about the
-            people who will use it.
-          </p>
-        </div>
-        <figure>
-          <RichImage
-            file="studio-portrait"
-            alt="Lovepreet Singh, founder of Lovelace"
-          />
-          <figcaption>
-            Lovepreet Singh, founder and managing director
-          </figcaption>
-        </figure>
-      </div>
-      <details className="long-detail">
-        <summary>More about the founder</summary>
-        {founder.bio.slice(0, 2).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-        <p>
-          {founder.netWorth.statement} {founder.netWorth.disclosure}
-        </p>
-        <a
-          className="text-link"
-          href="https://misterlove.in/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Founder’s personal site
-        </a>
-      </details>
-      <ChapterEnd to="/the-brief" label="The brief" />
-    </article>
   );
 }
 const questions = [
@@ -80,7 +28,7 @@ const questions = [
 ];
 export function Brief() {
   return (
-    <article className="page content">
+    <article className="studio-detail content">
       <h1 className="display">The brief.</h1>
       <div className="reading-head">
         <h2>Three questions before the first sketch.</h2>
@@ -100,7 +48,7 @@ export function Brief() {
 }
 export function Method() {
   return (
-    <article className="page content">
+    <article className="studio-detail content">
       <h1 className="display">Method.</h1>
       <div className="reading-head">
         <h2>From a conversation to a working site.</h2>
@@ -118,39 +66,9 @@ export function Method() {
     </article>
   );
 }
-export function Services() {
-  return (
-    <article className="page content">
-      <h1 className="display">Services.</h1>
-      <div className="reading-head">
-        <h2>What do you need to make?</h2>
-        <p>
-          Come to us for one part of a project, or bring us in from the first
-          sketch through launch.
-        </p>
-      </div>
-      <div className="disclosures services">
-        {services.map((s, i) => (
-          <details key={s.id} open={i === 0}>
-            <summary>{s.title}</summary>
-            <div className="service-body">
-              <p>{s.summary}</p>
-              <ul>
-                {s.deliverables.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </details>
-        ))}
-      </div>
-      <ChapterEnd to="/work" label="Our work" />
-    </article>
-  );
-}
 export function Notes() {
   return (
-    <section className="page content">
+    <section className="studio-detail content">
       <h1 className="display">Studio notes.</h1>
       <div className="work-preface">
         <p>Decisions from inside our projects.</p>
@@ -178,7 +96,7 @@ export function Note() {
   if (!note) return <Missing />;
   const p = caseStudies.find((c) => c.id === note.project);
   return (
-    <article className="page content note">
+    <article className="studio-detail content note">
       <Link className="backlink" to="/notes">
         All notes
       </Link>
@@ -189,7 +107,7 @@ export function Note() {
           {note.body.map((t) => (
             <p key={t}>{t}</p>
           ))}
-          <Action to={'/work/' + p.id}>View {p.name}</Action>
+          <Link className="btn" to={'/work/' + p.id}>View {p.name}</Link>
         </div>
         <ProjectArtwork
           kind={'tile-' + p.hero}

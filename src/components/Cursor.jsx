@@ -13,7 +13,8 @@ export default function Cursor() {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!fine) return;
 
-    document.body.classList.add('has-cursor');
+    const activate = () => document.body.classList.add('has-cursor');
+    window.addEventListener('pointermove', activate, { once: true });
 
     const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const ringPos = { ...pos };
@@ -76,6 +77,7 @@ export default function Cursor() {
       window.removeEventListener('pointerup', up);
       document.removeEventListener('mouseleave', leave);
       document.removeEventListener('mouseenter', enter);
+      window.removeEventListener('pointermove', activate);
       document.body.classList.remove('has-cursor', 'cursor-hover', 'cursor-down');
     };
   }, []);

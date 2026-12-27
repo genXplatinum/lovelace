@@ -15,6 +15,11 @@ export default function Loader({ onComplete }) {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setHidden(true);
+      cb.current?.();
+      return;
+    }
     const counter = { v: 0 };
 
     const tl = gsap.timeline({
@@ -23,12 +28,6 @@ export default function Loader({ onComplete }) {
         cb.current?.();
       },
     });
-
-    if (reduced) {
-      if (num.current) num.current.textContent = '100';
-      tl.to(root.current, { autoAlpha: 0, duration: 0.4 }, 0.3);
-      return () => tl.kill();
-    }
 
     tl.to(counter, {
       v: 100,

@@ -1,9 +1,22 @@
-import { Suspense } from 'react';
+import { Component, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import ChromeFlow from './ChromeFlow';
 
-export default function Scene() {
+// Keep the homepage usable when a device cannot initialise WebGL.
+export default class Scene extends Component {
+  state = { unavailable: false };
+
+  static getDerivedStateFromError() {
+    return { unavailable: true };
+  }
+
+  render() {
+    return this.state.unavailable ? null : <StudioCanvas />;
+  }
+}
+
+function StudioCanvas() {
   const reduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -637,13 +637,26 @@
     padding: 104px 0 42px;
   }
 
-  .hero__inner { min-height: calc(84svh - 146px); }
   .hero__rail span:last-child { display: none; }
   .hero h1 {
     font-size: 62px;
     text-shadow: 0 4px 24px rgba(17, 18, 23, 0.82);
   }
-  .hero__eyebrow { font-size: 12px; }
+  .hero__inner {
+    min-height: calc(84svh - 146px);
+    z-index: 1;
+  }
+  .hero::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(transparent 29%, var(--ink) 60%);
+    pointer-events: none;
+  }
+  .hero__eyebrow {
+    font-size: 12px;
+    text-shadow: 0 1px 5px var(--ink), 0 0 14px var(--ink);
+  }
   .hero__intro {
     font-size: 20px;
     text-shadow: 0 2px 16px rgba(17, 18, 23, 0.9);
@@ -681,4 +694,28 @@
 
 @media (prefers-reduced-motion: reduce) {
   .signal-strip__track { animation: none; }
+}
+
+.project-tile--kerbolt .project-tile__surface {
+  background: #111217;
+}
+.project-tile--kerbolt .project-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-tile--kerbolt .project-tile__meta {
+  color: white;
+  text-shadow: 0 1px 4px #000;
+  z-index: 1;
+}
+
+@media (min-width: 921px) {
+  .home-work__grid .project-tile:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
 }

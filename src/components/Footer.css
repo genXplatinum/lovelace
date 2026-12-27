@@ -173,3 +173,11 @@
     justify-self: start;
   }
 }
+
+.footer__films {
+  width: fit-content;
+  margin-top: 5px;
+  padding: 9px 13px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}

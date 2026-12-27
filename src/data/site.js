@@ -1,3 +1,4 @@
+import { caseStudies } from './edition';
 /* ============================================================
    Single source of truth for all Lovelace content.
    Edit copy, services, work and founder details here.
@@ -89,10 +90,22 @@ export const services = [
 ];
 
 /* ---------- Selected work (Purani Dhun, Petvet Care & Digithrive are real, shipped builds; the rest are samples) ---------- */
+const stickerProject = caseStudies.find((study) => study.id === 'kerbolt');
 export const projects = [
   {
-    id: 'purani-dhun',
+    id: stickerProject.id,
     index: '01',
+    title: stickerProject.name,
+    year: '2026',
+    category: stickerProject.discipline,
+    blurb: stickerProject.intro,
+    tags: stickerProject.facts,
+    imageAlt: stickerProject.imageAlt,
+    note: 'Featured project · 2026',
+  },
+  {
+    id: 'purani-dhun',
+    index: '02',
     title: 'Purani Dhun',
     category: 'Web · Generative',
     year: '2026',
@@ -106,7 +119,7 @@ export const projects = [
   },
   {
     id: 'petvet',
-    index: '02',
+    index: '03',
     title: 'Petvet Care',
     category: 'Web · 3D',
     year: '2026',
@@ -119,7 +132,7 @@ export const projects = [
   },
   {
     id: 'digithrive',
-    index: '03',
+    index: '04',
     title: 'Digithrive Institute',
     category: 'Web App · CRM',
     year: '2026',
@@ -132,7 +145,7 @@ export const projects = [
   },
   {
     id: 'meridian',
-    index: '04',
+    index: '05',
     title: 'Meridian Capital',
     category: 'Web · Brand',
     year: '2025',
@@ -142,7 +155,7 @@ export const projects = [
   },
   {
     id: 'kintsugi',
-    index: '05',
+    index: '06',
     title: 'Kintsugi Studio',
     category: '3D · WebGL',
     year: '2025',
@@ -152,7 +165,7 @@ export const projects = [
   },
   {
     id: 'aster',
-    index: '06',
+    index: '07',
     title: 'Aster Botanics',
     category: 'Online store',
     year: '2024',
@@ -162,7 +175,7 @@ export const projects = [
   },
   {
     id: 'halcyon',
-    index: '07',
+    index: '08',
     title: 'Halcyon Festival',
     category: 'Web · Identity',
     year: '2024',
@@ -172,7 +185,7 @@ export const projects = [
   },
   {
     id: 'volt',
-    index: '08',
+    index: '09',
     title: 'Volt Mobility',
     category: 'Web · Product',
     year: '2025',
@@ -182,7 +195,7 @@ export const projects = [
   },
   {
     id: 'atlas',
-    index: '09',
+    index: '10',
     title: 'Atlas Labs',
     category: 'Web · 3D',
     year: '2024',

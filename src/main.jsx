@@ -1,14 +1,22 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import SmoothScroll from './components/SmoothScroll';
+import './fonts.css';
 import './index.css';
-import App from './App';
+import App from './App.jsx';
 
+// Vite sets BASE_URL from `base` in vite.config. Strip the trailing slash so React
+// Router gets e.g. "/lovelace" (or undefined → root) as its basename, which
+// keeps routing correct when the site is served from a GitHub Pages subfolder.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename={basename}>
-      <App />
+      <SmoothScroll>
+        <App />
+      </SmoothScroll>
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );

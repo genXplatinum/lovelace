@@ -49,6 +49,12 @@ export default function Footer() {
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className="footer__link">{n.label}</Link>
             ))}
+            <Link to="/the-brief" className="footer__link">The brief</Link>
+            <Link to="/method" className="footer__link">Method</Link>
+            <Link to="/notes" className="footer__link">Studio notes</Link>
+            <a className="footer__link footer__films" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
+              Film portfolios
+            </a>
           </nav>
 
           <nav className="footer__col" aria-label="Services">
