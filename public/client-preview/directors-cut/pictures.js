@@ -78,7 +78,7 @@ function watch(key){
  const title=film?film.title:'Studio showreel';
  const extra=film?'<button class="more" data-project="'+key+'">About the film '+svg('upRight')+'</button>':'';
  present('cinema',title,`<div class="cinemabar"><p>${title} &nbsp; <span>Silent preview</span></p>${extra}</div>
- <video controls autoplay muted playsinline aria-label="${title} — silent preview" src="assets/${key}.mp4"></video>`);
+ <video controls autoplay muted playsinline aria-label="${title}, silent preview" src="assets/${key}.mp4"></video>`);
 }
 function project(f) {
  const next=films[(films.indexOf(f)+1)%films.length];
@@ -86,9 +86,9 @@ function project(f) {
  ${f.duration?'<button class="explore" data-watch="'+f.id+'" aria-label="Watch preview"><span class="circle">'+svg('play')+'</span></button>':''}</div>
  <article class="story"><p class="label">${f.client} &nbsp; / &nbsp; ${f.city}</p><h2>${f.title}</h2>
  <div class="notes"><p>${f.story}</p><div><small>Director’s note</small>${f.note}</div></div>
- <dl><dt>Deliverables</dt><dd>${f.deliver}</dd></dl></article>
+ <dl><dt>What we made</dt><dd>${f.deliver}</dd></dl></article>
  <div class="strip">${f.stills.map(k=>'<img src="'+asset(k)+'" alt="Production still from '+f.title+'">').join('')}</div>
- <div class="nextline"><button data-enquire class="more">Discuss a film ${svg('upRight')}</button>
+ <div class="nextline"><button data-enquire class="more">Plan a film ${svg('upRight')}</button>
  <button data-project="${next.id}">Next film &nbsp; / &nbsp; ${next.title}</button></div>`);
 }
 function openProject(id) {
@@ -102,14 +102,14 @@ function brief() {
  <label>Company<input name="Company" autocomplete="organization" placeholder="Company name" required maxlength="95"></label>
  <label>Film type<select name="Film type"><option>Corporate film</option><option>Brand film</option><option>Documentary</option><option>Not sure yet</option></select></label>
  <label>Location and dates<input name="Location and dates" placeholder="Where and when?" maxlength="140"></label>
- <label>About the film<textarea required maxlength="1800" name="Brief" placeholder="Who will see the film? What should they take away?"></textarea></label>
+ <label>About the film<textarea required maxlength="1800" name="Brief" placeholder="Who will watch it? What should they know by the end?"></textarea></label>
  <div class="submit"><button class="cta">Save brief</button><button class="more" value="copy">Copy text</button></div>
- <p>This is a sample form. Save the brief on your device or copy it to share. Nothing is sent.</p>
+ <p>This demo lets you save or copy your brief. It stays on your device.</p>
  <p role="status" class="notice"></p></form>`);
  const form=$('.brief form');
  form.onsubmit=async e=>{
   e.preventDefault();
-  const lines=[...new FormData(form)].filter(([,v])=>v.trim()).map(([k,v])=>k+' — '+v.trim());
+  const lines=[...new FormData(form)].filter(([,v])=>v.trim()).map(([k,v])=>k+'\n'+v.trim());
   const text=['Film brief for Lovelace Pictures','',...lines].join('\n');
   const msg=form.querySelector('.notice');
   if(e.submitter?.value==='copy') {
@@ -118,9 +118,9 @@ function brief() {
     msg.textContent='Select and copy your brief below.';msg.append(manual);manual.select();
    }
   }else{
-   const link=document.createElement('a');link.download='Lovelace-Pictures-Brief.txt';
+   const link=document.createElement('a');link.download='Lovelace Pictures Brief.txt';
    link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));link.click();
-   setTimeout(()=>URL.revokeObjectURL(link.href),8000);msg.textContent='Your brief is ready to download.';
+   setTimeout(()=>URL.revokeObjectURL(link.href),8000);msg.textContent='Your download has started.';
   }
  };
 }

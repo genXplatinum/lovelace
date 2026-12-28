@@ -45,7 +45,7 @@ nav button:hover,nav a:hover,.credits a:hover,.credits button:hover{color:var(--
 #feature{animation:enter .48s var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}}
 .client{gap:1em;line-height:1.3;font-size:clamp(15px,1.18vw,22px)}
-.client span{width:2.2em;height:1px;background:currentColor;opacity:.7}
+.client span{width:.24em;height:.24em;border-radius:50%;background:currentColor;opacity:.7}
 h1{font-size:clamp(75px,7.15vw,161px);line-height:.992;letter-spacing:-.056em;word-spacing:.035em;margin:.24em 0 .39em -.056em;text-wrap:balance}
 .listen{gap:1em;font-weight:500;line-height:1.2}
 .circle,.transport>button,.exit,.playtip{display:grid;place-items:center;border-radius:50%;border:1px solid #fffc;transition:background .3s,color .3s,transform .3s}

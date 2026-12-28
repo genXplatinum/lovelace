@@ -1,9 +1,7 @@
 Lovelace Pictures
 A fictional studio concept by Lovelace Design Studio.
 
-The films are silent sample edits built from illustrative stills and stock footage. All clients, production stories, identities and credits in the portfolio are fictional. The imagery does not document work commissioned by these companies.
-
-Original concept stills created for Lovelace Design Studio with image generation. The site and edits were made for this pitch.
+These sample films combine stock footage with stills we created using AI. The clients and projects are fictional. We made the edits for this website preview.
 
 Footage used in the sample edits and frame details under the Mixkit Stock Video Free License
 https://mixkit.co/license/
