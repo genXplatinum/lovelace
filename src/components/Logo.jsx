@@ -11,5 +11,5 @@ export function Mark({ size = 42, className = '' }) {
   );
 }
 export default function Logo() {
-  return <span className="logo"><Mark /><span>Lovelace</span></span>;
+  return <span className="logo"><Mark /><span>Lovelace<br />Design Studio</span></span>;
 }

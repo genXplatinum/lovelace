@@ -10,13 +10,11 @@ export default function Footer() {
   return (
     <footer className="footer" data-theme="dark">
       <div className="container">
-        {!pathname.startsWith('/contact') && <img alt="" className="footer__art" loading="lazy"
-          src="/projects/iris-800.webp" width="800" height="800" />}
         {!pathname.startsWith('/contact') && (
           <div className="footer__hello">
             <p>Project enquiries</p>
             <a href={'mailto:' + site.email}>{site.email} <Arrow /></a>
-            <Link className="footer__brief" to="/contact">Start a brief <Arrow direction="right" /></Link>
+            <Link className="footer__brief" to="/contact">Start a project <Arrow direction="right" /></Link>
           </div>
         )}
         <div className="footer__columns">
@@ -41,7 +39,7 @@ export default function Footer() {
         <div className="footer__base small">
           <span suppressHydrationWarning>© {new Date().getFullYear()} Lovelace Design Studio</span>
           <a className="footer__films" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
-            Film portfolios <Arrow />
+            Client previews <Arrow />
           </a>
           <button onClick={() => {
             document.getElementById('main')?.focus({ preventScroll: true });

@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import Arrow from '../components/Icon';
-import RangoliCard from '../components/RangoliCard';
 import { Link, useParams } from 'react-router-dom';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { process } from '../data/site';
@@ -75,7 +73,7 @@ export function Notes() {
           const p = caseStudies.find((c) => c.id === n.project);
           return (
             <Link to={'/notes/' + n.id} key={n.id}>
-              <ProjectArtwork kind={'tile-' + p.hero} />
+              <ProjectArtwork kind={'cover-' + p.hero} sizes="(max-width: 620px) 25vw, 220px" />
               <div>
                 <span>{n.subject}</span>
                 <h2>{n.title}</h2>
@@ -90,7 +88,6 @@ export function Notes() {
 }
 export function Note() {
   const { id } = useParams();
-  const [turning, setTurning] = useState(false);
   const note = notes.find((n) => n.id === id);
   if (!note) return <Missing />;
   const p = caseStudies.find((c) => c.id === note.project);
@@ -108,19 +105,10 @@ export function Note() {
           ))}
           <Link className="btn" to={'/work/' + p.id}>View {p.name}</Link>
         </div>
-        {p.id === 'purani-dhun' ? (
-          <figure className="note-rangoli">
-            <div className={turning ? 'pattern turning' : 'pattern'}><RangoliCard /></div>
-            <figcaption className="small">
-              <span>One pattern from the collection</span>
-              <button className="link" onClick={() => setTurning(!turning)}>
-                {turning ? 'Pause' : 'Turn the rings'}
-              </button>
-            </figcaption>
-          </figure>
-        ) : (
-          <ProjectArtwork kind="tile-courtyard" alt="Illustrated courtyard on Petvet Care’s website" priority />
-        )}
+        <figure className="note-art">
+          <ProjectArtwork kind={'cover-' + p.hero} alt={p.coverAlt} priority sizes="(max-width: 850px) 95vw, 44vw" />
+          <img src={'/projects/' + p.image + '-small.webp'} alt={p.imageAlt} loading="lazy" />
+        </figure>
       </div>
     </article>
   );

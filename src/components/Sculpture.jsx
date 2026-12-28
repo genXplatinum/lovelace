@@ -6,6 +6,7 @@ const finishes = ['Iris', 'Solar', 'Jade'];
 
 export default function Sculpture({ finish, onFinish, suspended }) {
   const stage = useRef(null);
+  const selectedFinish = useRef(null);
   const pose = useRef({ x: 0, y: 0, gripped: false, pitch: 0, yaw: 0, velocity: 0 });
   const [active, setActive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -70,6 +71,9 @@ export default function Sculpture({ finish, onFinish, suspended }) {
     <>
       <div className="sculpture" ref={stage} data-ready={ready && !unavailable}
         title={ready && !unavailable ? 'Drag to rotate' : undefined}
+        onClick={() => {
+          if (matchMedia('(hover: none)').matches) selectedFinish.current?.focus({ preventScroll: true });
+        }}
         onPointerDown={drag} onPointerMove={move} onPointerLeave={reset}
         onLostPointerCapture={reset} aria-hidden="true">
         <img className="sculpture__still" {...artwork(finishes[finish].toLowerCase())}
@@ -84,7 +88,7 @@ export default function Sculpture({ finish, onFinish, suspended }) {
       <div className="art-controls">
         <div className="finishes" role="group" aria-label="Sculpture finish">
           {finishes.map((name,i) => (
-            <button type="button" key={name} title={name} aria-label={name + ' finish'}
+            <button type="button" ref={finish === i ? selectedFinish : null} key={name} title={name} aria-label={name + ' finish'}
               aria-pressed={finish === i} onClick={() => onFinish(i)}><span /></button>
           ))}
         </div>

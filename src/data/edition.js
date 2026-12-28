@@ -1,92 +1,85 @@
 export const caseStudies = [
   {
-    id: 'kerbolt',
-    name: 'KERBOLT',
-    discipline: 'Sticker design',
-    hero: 'kerbolt',
-    imageAlt: 'KERBOLT lettering on glossy yellow and vermilion vinyl stickers',
-    headline: 'A sticker for the ride home.',
-    intro: 'Two vinyl stickers for a cycling brand. One goes into every rider’s welcome pack. The other marks a night ride.',
-    brief: 'A KERBOLT sticker has to be recognisable on a moving bike. We had the width of a frame bag to work with, and two different rides to distinguish.',
-    decision: 'We drew the letters wide and kept the gaps tight. Black ink holds the word together on both colours of glossy vinyl. The yellow goes into the kit, the red goes out at night.',
-    facts: ['Wordmark adaptation', 'Sticker design', 'Art direction'],
-    palette: [
-      { name: 'Sun Yellow', use: 'Frame bags and welcome packs', tone: 'yellow' },
-      { name: 'Signal Red', use: 'Night rides and limited drops', tone: 'red' },
-    ],
-  },
-  {
     id: 'purani-dhun',
     name: 'Purani Dhun',
-    discipline: 'Music platform',
-    hero: 'sleeve',
-    coverAlt: 'A terracotta record sleeve and a black vinyl record for Purani Dhun',
-    image: 'purani-screen',
-    imageAlt:
-      'The Purani Dhun music player with its rangoli and cassette controls',
-    caption:
-      'The listening room, with a rangoli drawn for the record on the deck.',
-    headline: 'Every record draws a rangoli.',
-    intro:
-      '369 Hindi and Punjabi records, arranged into nine listening rooms. Each song sets a different pattern in motion.',
-    brief:
-      'The collection begins in familiar places. A barber’s shop, the back of a bus, a wedding. We wanted finding a song to feel like walking into one of those rooms.',
-    decision:
-      'Each recording supplies the seed for its own rangoli. The rings turn as the song plays. Cassette-style keys keep the controls familiar, and Devanagari and Roman titles sit together on the deck.',
-    facts: ['Generative identity', 'Interaction design', 'Web development'],
+    discipline: 'Music archive',
+    hero: 'tape',
+    coverAlt: 'Cassette artwork for the Purani Dhun listening rooms',
+    image: 'tape-screen',
+    imageAlt: 'Purani Dhun’s dark player with two tape reels and the Saloon Classics room selected',
+    mobile: 'tape-mobile',
+    caption: 'Saloon Classics on the desktop and phone.',
+    headline: 'Nine rooms for Hindi and Punjabi music.',
+    intro: 'A cassette player for a collection of old Hindi and Punjabi songs.',
+    brief: 'You might remember a song from the barber’s shop and still have no idea who sang it. We organised the collection around places like that, so you can start with a room instead of a name.',
+    decision: 'Choose a room and the light changes. Press play and the tape starts moving. As the spool on the left empties, the one on the right fills up. You can see how much of the song is left without reading the time.',
+    facts: ['Art direction', 'Interaction design', 'Web development'],
     live: 'https://puranidhun.in/',
   },
   {
     id: 'petvet',
     name: 'Petvet Care',
     discipline: '3D website',
-    hero: 'field',
-    coverAlt: 'Petvet Care booklet and an illustration of the courtyard',
-    image: 'petvet-screen',
-    imageAlt:
-      'Petvet Care’s website with its illustrated Mithila courtyard and home-visit information',
-    caption:
-      'The courtyard scene and the booking route share the first screen.',
+    hero: 'courtyard',
+    coverAlt: 'An illustration of a spotted cow, a puppy and a blue bird for Petvet Care',
+    image: 'courtyard-screen',
+    imageAlt: 'The courtyard on Dr Rajpal Singh’s veterinary website',
+    mobile: 'courtyard-mobile',
+    caption: 'The courtyard and the WhatsApp booking button on desktop and mobile.',
     headline: 'A vet who comes to your courtyard.',
-    intro:
-      'A home-visit veterinary practice in Darbhanga, Bihar. A scene from a Mithila courtyard leads to a WhatsApp booking.',
-    brief:
-      'Dr Rajpal Singh travels to the animals he treats. A conventional clinic website would have missed the most important thing about his practice. We started in the courtyard.',
-    decision:
-      'A low-poly scene introduces the practice. Local language sits beside English, and the visitor can move directly from the introduction to booking a visit on WhatsApp.',
+    intro: 'Home visits for pets and farm animals in Darbhanga, Bihar.',
+    brief: 'Dr Rajpal Singh travels to the animals he treats. A photograph of a clinic would have given families in Darbhanga the wrong idea about how to see him.',
+    decision: 'We put a cow, a dog and a blue bird in a sunny courtyard. The introduction appears in Maithili and English, with a button to arrange a visit on WhatsApp.',
     facts: ['Art direction', '3D web design', 'Development'],
     live: 'https://drpetvet.in/',
   },
   {
     id: 'digithrive',
     name: 'Digithrive Institute',
-    discipline: 'Digital product',
+    discipline: 'Web application',
     hero: 'cohort',
-    coverAlt: 'Cohort’s blue cover beside a student dashboard',
+    coverAlt: 'Cohort, a student dashboard for Digithrive Institute',
     image: 'digithrive-screen',
     imageAlt:
       'The Cohort student-management dashboard shown with demonstration data',
     caption: 'Cohort, shown with demonstration records.',
-    headline: 'One student, one record.',
+    headline: 'Where the institute keeps track of fees and attendance.',
     intro:
       'Cohort lets the institute track attendance and reconcile payments against the same student record.',
     brief:
       'An enrolment changes more than the class list. It affects fees, payment plans and attendance. The team needed to see the same student across these daily tasks.',
     decision:
-      'The dashboard gives an overview, then leads into individual records. Bank-statement reconciliation links incoming payments to enrolments so staff can follow a payment through the system.',
+      'The dashboard gives an overview, then leads into individual records. Staff can match a payment on a bank statement to an enrolment and check what the student still owes.',
     facts: ['Product design', 'Interface design', 'Web application'],
+  },
+  {
+    id: 'kerbolt',
+    name: 'KERBOLT',
+    discipline: 'Studio study',
+    study: true,
+    hero: 'kerbolt',
+    imageAlt: 'KERBOLT lettering on glossy yellow and vermilion vinyl stickers',
+    headline: 'A sticker for the ride home.',
+    intro: 'A study in lettering for two cycling stickers.',
+    brief: 'How wide can the letters get before a name stops being legible? For this study, we gave ourselves the width of a bicycle frame bag and two colours of vinyl.',
+    decision: 'We drew the letters wide and kept the gaps tight. Black ink holds the word together on both colours of glossy vinyl. We imagined the yellow sticker in a welcome pack and the red one on a night ride.',
+    facts: ['Wordmark adaptation', 'Sticker design', 'Art direction'],
+    palette: [
+      { name: 'Sun Yellow', use: 'Frame bags and welcome packs', tone: 'yellow' },
+      { name: 'Signal Red', use: 'Night rides and limited drops', tone: 'red' },
+    ],
   },
 ];
 export const notes = [
   {
     id: 'a-pattern-for-every-record',
-    title: 'A pattern for every record',
-    subject: 'On generative design',
+    title: 'How much tape is left?',
+    subject: 'Inside Purani Dhun',
     project: 'purani-dhun',
     body: [
-      'The archive had 369 records. Looking for a suitable photograph for every song would have made a second archive, with a different set of choices and permissions. We chose to draw the covers in the browser.',
-      'Each recording has an identifier. The drawing uses it to choose a fold, a set of motifs and the direction in which the rings turn. Return to the same song and you see the same arrangement. Change the record and the pattern changes with it.',
-      'That small rule keeps the collection recognisable while giving every recording a face of its own.',
+      'With a cassette, you could tell roughly how much music was left just by holding it up to the light. That little window in the plastic did the job of a progress bar.',
+      'There was another clue. The two reels turned at different speeds. Each turn of a full reel carried more tape past the head, so the smaller reel had to turn faster to keep up.',
+      'We wanted to keep that sense of time in Purani Dhun. Watch the two spools as a song plays. The tape gathers on the right, and the empty space moves to the left.',
     ],
   },
   {
@@ -96,7 +89,7 @@ export const notes = [
     project: 'petvet',
     body: [
       'The first question for a visitor to Petvet Care is a practical one. Will this vet come to my home? The opening scene needed to answer it before anyone read a services list.',
-      'We placed the animals in a courtyard and kept the booking action within reach. The setting explains the home visit. The contact route lets someone arrange one, even if they have no interest in exploring the scene.',
+      'A cow standing at someone’s front door does much of the explaining. The button beside the scene opens WhatsApp. A family can get in touch with Dr Singh without having to learn a new booking system.',
     ],
   },
 ];

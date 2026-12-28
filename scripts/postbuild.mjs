@@ -74,12 +74,13 @@ function renderHead(page) {
     <meta property="og:description" content="${escapeHtml(page.description)}" />
     <meta property="og:type" content="${page.type}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:image" content="${DEFAULT_SOCIAL_IMAGE}" />
+    <meta property="og:image" content="${page.socialImage || DEFAULT_SOCIAL_IMAGE}" />
+    <meta property="og:image:secure_url" content="${page.socialImage || DEFAULT_SOCIAL_IMAGE}" />
     <meta property="og:image:alt" content="${escapeHtml(page.imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(page.ogTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
-    <meta name="twitter:image" content="${DEFAULT_SOCIAL_IMAGE}" />
+    <meta name="twitter:image" content="${page.socialImage || DEFAULT_SOCIAL_IMAGE}" />
     <meta name="twitter:image:alt" content="${escapeHtml(page.imageAlt)}" />
     <script id="seo-structured-data" type="application/ld+json">
 ${jsonLd}
@@ -90,7 +91,7 @@ ${jsonLd}
 const hero = artwork('iris');
 const preload = '<link rel="preload" href="' + hero.src + '" as="image" imagesrcset="' + hero.srcSet +
   '" imagesizes="' + hero.sizes + '" fetchpriority="high" />\n    ' +
-  '<link rel="preload" href="/fonts/allison-studio.woff2" as="font" type="font/woff2" crossorigin />\n    ' +
+  '<link rel="preload" href="/studio-type.svg" as="image" />\n    ' +
   '<link rel="modulepreload" href="/assets/' + homeScript + '" crossorigin />';
 
 async function renderDocument(page) {
@@ -125,6 +126,7 @@ writeFileSync(join(DIST_DIR, '404.html'), await renderDocument(NOT_FOUND_SEO));
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
 
 const sitemapImages = {
+  ...Object.fromEntries(SEO_ROUTES.filter(page => page.socialImage).map(page => [page.path, [page.socialImage, page.imageAlt]])),
   '/': [DEFAULT_SOCIAL_IMAGE, 'Lovelace web design and development studio'],
   '/about': ['https://lovelace.co.in/founder.jpg', 'Lovepreet Singh, founder of Lovelace'],
 };

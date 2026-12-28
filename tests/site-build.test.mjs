@@ -41,8 +41,8 @@ test('homepage startup JavaScript and 1x artwork stay within budget', () => {
   assert.ok(direct.length > 0);
   const scriptBytes = [...new Set(direct)].reduce((total, url) => total + gzipSync(readFileSync(join('dist', url.replace(/^\//, '')))).length, 0);
   assert.ok(scriptBytes <= 86500, 'startup gzip bytes: ' + scriptBytes);
-  const hero = ['sleeve', 'field', 'cohort', 'disc', 'kerbolt', 'courtyard'];
-  const artworkBytes = hero.reduce((total, id) => total + statSync(join('dist', 'projects', 'tile-' + id + '-compact.webp')).size, 0);
+  const artwork = ['cover-tape-compact', 'cover-courtyard-compact', 'iris-480'];
+  const artworkBytes = artwork.reduce((total, id) => total + statSync(join('dist', 'projects', id + '.webp')).size, 0);
   assert.ok(artworkBytes <= 76000, 'compact artwork bytes: ' + artworkBytes);
 });
 
@@ -74,7 +74,8 @@ test('the live scene stays small and out of the startup bundle', () => {
   assert.match(page, /imagesrcset="[^"]*iris-480\.webp 480w[^"]*iris-800\.webp 800w/);
   assert.ok(statSync('dist/projects/iris-800.webp').size < 90000);
   assert.ok(statSync('dist/projects/reel-thumb.webp').size < 15000);
-  assert.ok(statSync('dist/fonts/allison-studio.woff2').size < 8000);
+  assert.ok(statSync('dist/studio-type.svg').size < 18000);
+  assert.ok(statSync('dist/fonts/fraunces.woff2').size + statSync('dist/fonts/hanken.woff2').size < 110000);
 });
 
 test('KERBOLT ships a real project page and an optimized card image', () => {
@@ -83,4 +84,27 @@ test('KERBOLT ships a real project page and an optimized card image', () => {
   assert.match(page, /https:\/\/lovelace\.co\.in\/work\/kerbolt\//);
   assert.ok(statSync('dist/projects/cover-kerbolt.webp').size > 1000);
   assert.ok(statSync('dist/projects/tile-kerbolt-medium.webp').size < 100000);
+});
+
+test('client options stay out of the portfolio, the client shortcut stays in the footer', () => {
+  for (const path of ['index.html', 'work/index.html']) {
+    const page = html(path);
+    const main = page.split('<footer')[0];
+    assert.doesNotMatch(main, /client-preview|film studio|film concepts|film portfolios|film-picture/i);
+    assert.match(page, /<footer[\s\S]*href="\/client-preview\/film-portfolios\/"/);
+    for (const id of ['purani-dhun','petvet','digithrive']) assert.ok(main.includes('href="/work/' + id + '"'));
+  }
+  assert.match(html('work/index.html'), /Studio studies[\s\S]*KERBOLT/);
+  assert.doesNotMatch(html('index.html'), /href="\/work\/kerbolt"/);
+});
+
+test('Purani Dhun shows the current tape player in the gallery, notes and project', () => {
+  const project = html('work/purani-dhun/index.html');
+  assert.match(project, /tape-screen\.webp/);
+  assert.match(project, /tape-mobile\.webp/);
+  assert.match(project, /share-purani-dhun\.jpg/);
+  for (const path of ['index.html','work/index.html','work/purani-dhun/index.html','notes/index.html','notes/a-pattern-for-every-record/index.html']) {
+    assert.match(html(path), /cover-tape/);
+    assert.doesNotMatch(html(path), /rangoli|cover-sleeve|tile-sleeve|purani-screen|369 records/i);
+  }
 });

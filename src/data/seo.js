@@ -3,7 +3,7 @@ import { businessContact } from './contact.js';
 
 export const SITE_URL = 'https://lovelace.co.in';
 export const SITE_NAME = 'Lovelace';
-export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/og.png`;
+export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/projects/share-studio.jpg`;
 export const LAST_SIGNIFICANT_UPDATE = '2026-12-28';
 
 const sharedLinks = [
@@ -20,7 +20,7 @@ export const SEO_ROUTES = [
     description:
       'Lovelace is an independent design studio in Punjab, India. Explore websites, brand identities and 3D projects by Lovepreet Singh and his team.',
     ogTitle: 'Lovelace Design Studio',
-    imageAlt: 'Lovelace Design Studio beside a chrome knot reflecting pink, blue and violet light.',
+    imageAlt: 'Lovelace Design Studio with a chrome knot in the lettering.',
     type: 'website',
     fallback: {
       eyebrow: 'Independent web and brand studio',
@@ -48,7 +48,7 @@ export const SEO_ROUTES = [
     path: '/work',
     title: 'Selected Web, Brand and 3D Work | Lovelace',
     description:
-      'Explore four film studio website concepts, Purani Dhun, KERBOLT, Petvet Care and the Cohort app for Digithrive Institute.',
+      'Explore the Purani Dhun music archive, Petvet Care’s 3D website and Cohort, a web application for Digithrive Institute.',
     ogTitle: 'Selected work by Lovelace',
     imageAlt: 'Selected web, brand and 3D projects by Lovelace.',
     type: 'website',
@@ -56,11 +56,11 @@ export const SEO_ROUTES = [
       eyebrow: 'Selected work',
       heading: 'Our work',
       intro:
-        'From a collection of 369 records to four working film studio concepts.',
+        'Selected websites and digital products designed and built in Mohali.',
       highlights: [
         {
           heading: 'Purani Dhun',
-          text: 'A music site for 369 old Hindi and Punjabi records, where every song draws its own rangoli.',
+          text: 'An online cassette player for nine rooms of Hindi and Punjabi music.',
         },
         {
           heading: 'Petvet Care',
@@ -72,11 +72,7 @@ export const SEO_ROUTES = [
         },
         {
           heading: 'KERBOLT',
-          text: 'Two vinyl stickers for a cycling brand.',
-        },
-        {
-          heading: 'Film studio websites',
-          text: 'Four working portfolio concepts for fictional film studios.',
+          text: 'A studio study in lettering for cycling stickers.',
         },
       ],
       links: sharedLinks,
@@ -190,6 +186,21 @@ const editionPages = [
 ];
 for (const [path, heading, description] of editionPages) {
   SEO_ROUTES.push({path, title: heading + ' | Lovelace', description, ogTitle: heading + ' | Lovelace', imageAlt: heading, type: path.startsWith('/notes/') ? 'article' : 'website', fallback: {eyebrow: 'Lovelace studio', heading, intro: description, highlights: [], links: sharedLinks}});
+}
+
+const socialCard = id => SITE_URL + '/projects/share-' + id + '.jpg';
+for (const page of SEO_ROUTES) {
+  const note = notes.find(item => page.path === '/notes/' + item.id);
+  const project = caseStudies.find(item => page.path === '/work/' + item.id || item.id === note?.project);
+  if (project) {
+    page.socialImage = socialCard(project.id);
+    page.imageAlt = project.id === 'digithrive' ? project.imageAlt : project.coverAlt || project.imageAlt;
+  } else if (page.path === '/work' || page.path === '/notes') {
+    page.socialImage = socialCard('work');
+    page.imageAlt = 'Purani Dhun and Petvet Care by Lovelace Design Studio.';
+  } else {
+    page.imageAlt = 'Lovelace Design Studio with a chrome knot in the lettering.';
+  }
 }
 
 export const NOT_FOUND_SEO = {
@@ -339,7 +350,7 @@ export function structuredDataForPath(pathname) {
       about: { '@id': `${SITE_URL}/#organization` },
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: DEFAULT_SOCIAL_IMAGE,
+        url: page.socialImage || DEFAULT_SOCIAL_IMAGE,
       },
     });
     graph.push(founder);
@@ -407,10 +418,7 @@ export function structuredDataForPath(pathname) {
       breadcrumb: { '@id': `${canonical}#breadcrumb` },
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: [
-          ...caseStudies.map(p => [p.name, p.intro]),
-          ['Film studio websites', 'Four working portfolio concepts for fictional film studios.'],
-        ].map(([name, description], index) => ({
+        itemListElement: caseStudies.map(({ name, intro: description }, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           item: {

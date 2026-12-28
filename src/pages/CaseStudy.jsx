@@ -1,39 +1,42 @@
 import { Link, useParams } from 'react-router-dom';
 import { caseStudies, notes } from '../data/edition';
-import { ProjectArtwork, RichImage } from '../components/ProjectArtwork';
+import { RichImage } from '../components/ProjectArtwork';
+import { ProjectCover } from '../components/Gallery';
 import Arrow from '../components/Icon';
 import Missing from './Missing';
 
 export function CaseStudy() {
   const { id } = useParams();
-  const i = caseStudies.findIndex((p) => p.id === id);
+  const i = caseStudies.findIndex(p => p.id === id);
   if (i < 0) return <Missing />;
   const note = notes.find(n => n.project === id);
-  const p = caseStudies[i],
-    next = caseStudies[(i + 1) % caseStudies.length];
+  const p = caseStudies[i];
+  const next = caseStudies.slice(i + 1).find(item => !item.study) || caseStudies[0];
   return (
     <article className="studio-detail case-page">
       <div className="content">
-        <Link to="/work" className="backlink">
-          <Arrow direction="left" /> All projects
-        </Link>
+        <div className="case-links">
+          <Link to="/work" className="backlink">
+            <Arrow direction="left" /> All projects
+          </Link>
+          {p.live && (
+            <a href={p.live} className="link" target="_blank" rel="noreferrer">
+              {new URL(p.live).hostname} <Arrow />
+            </a>
+          )}
+        </div>
         <h1 className="case-name">{p.name}</h1>
         <div className="case-intro">
           <p className="lead">{p.headline}</p>
           <span>{p.discipline} / 2026</span>
         </div>
       </div>
-      <div className="case-art">
-        <ProjectArtwork
-          kind={'cover-' + p.hero}
-          sizes="100vw"
-          alt={p.coverAlt || p.imageAlt || p.name + ' project cover'}
-          priority critical
-        />
+      <div className={'case-art content art-' + p.id}>
+        <ProjectCover project={p} priority />
       </div>
       <div className="case-brief content">
         <div>
-          <h2>The brief</h2>
+          <h2>{p.study ? 'The question' : 'The brief'}</h2>
           <p>{p.brief}</p>
         </div>
         <div>
@@ -60,7 +63,7 @@ export function CaseStudy() {
       {p.palette ? (
         <section className="case-palette content" aria-labelledby="colourways">
           <div className="case-palette-lead">
-            <h2 id="colourways">The two print runs</h2>
+            <h2 id="colourways">Two colour studies</h2>
           </div>
           <div className="case-swatches">
             {p.palette.map(({ name, use, tone }) => (
@@ -73,7 +76,16 @@ export function CaseStudy() {
         </section>
       ) : (
         <figure className={'case-screen screen-' + p.id}>
-          <RichImage file={p.image + '.webp'} alt={p.imageAlt} />
+          {p.mobile ? (
+            <div className="screens">
+              <img src={'/projects/' + p.image + '.webp'}
+                srcSet={[['-compact',540],['-small',1000],['',1800]].map(([suffix,w]) => '/projects/' + p.image + suffix + '.webp ' + w + 'w').join(',')}
+                sizes="(max-width: 680px) 92vw, 62vw" width="1800" height="1224" loading="lazy" alt={p.imageAlt} />
+              <img src={'/projects/' + p.mobile + '.webp'}
+                srcSet={'/projects/' + p.mobile + '-small.webp 420w, /projects/' + p.mobile + '.webp 659w'}
+                sizes="(max-width: 680px) 55vw, 19vw" width="659" height="1392" loading="lazy" alt={p.name + ' on a phone'} />
+            </div>
+          ) : <RichImage file={p.image + '.webp'} alt={p.imageAlt} />}
           <figcaption>{p.caption}</figcaption>
         </figure>
       )}

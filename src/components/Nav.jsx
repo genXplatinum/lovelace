@@ -5,21 +5,6 @@ import Logo from './Logo';
 import { nav, site } from '../data/site';
 import './Nav.css';
 
-const localTime = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata',
-});
-
-function StudioClock() {
-  const [time, setTime] = useState(null);
-  useEffect(() => {
-    const update = () => setTime(localTime.format(new Date()));
-    update();
-    const clock = setInterval(update, 30000);
-    return () => clearInterval(clock);
-  }, []);
-  return <span className="studio-clock">Mohali, IN <time>{time}</time></span>;
-}
-
 export default function Nav() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
@@ -70,9 +55,8 @@ export default function Nav() {
       data-clear={clear} onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
       <div className="container nav__inner">
         <Link to="/" aria-label="Lovelace home"><Logo /></Link>
-        <StudioClock />
         <nav className="nav__links" aria-label="Primary">{links}</nav>
-        <Link to="/contact" className="btn nav__cta">Start a project <Arrow /></Link>
+        <Link to="/contact" className="nav__cta">Get in touch <Arrow /></Link>
         <button type="button" ref={toggle} className="nav__burger"
           aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
           aria-controls="menu" onClick={() => setOpen(!open)}>

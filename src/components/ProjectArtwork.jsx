@@ -12,7 +12,8 @@ const tiles = {
 const detail = {
   'digithrive-screen.webp': [1440, 980],
   'petvet-screen.webp': [1440, 1080],
-  'purani-screen.webp': [1440, 980],
+  'tape-screen.webp': [1800, 1224],
+  'courtyard-screen.webp': [1800, 1224],
   'studio-portrait.webp': [1200, 1500],
 };
 
@@ -24,14 +25,19 @@ export function ProjectArtwork({
   critical = false,
   sizes = '(max-width: 620px) 92vw, (max-width: 950px) 46vw, 31vw',
 }) {
+  if (kind === 'cover-cohort') {
+    return <img className={'project-art ' + className} src={base + 'cohort-card.webp'} width="560" height="294"
+      alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" />;
+  }
   const file = base + kind;
   const tile = kind.startsWith('tile-') ? tiles[kind.slice(5)] : null;
   const cover = kind.startsWith('cover-');
-  const [width, height] = tile ?? (cover ? [1500, 1050] : []);
+  const modernCover = ['cover-tape','cover-courtyard'].includes(kind);
+  const [width, height] = modernCover ? [1536,1024] : tile ?? (cover ? [1500, 1050] : []);
   const srcSet = tile
     ? file + '-compact.webp 256w, ' + file + '-medium.webp 512w, ' + file + '.webp ' + width + 'w'
     : cover
-      ? file + '-compact.webp 420w, ' + file + '-small.webp 750w, ' + file + '.webp 1500w'
+      ? file + '-compact.webp 420w, ' + file + '-small.webp ' + (modernCover ? 768 : 750) + 'w, ' + file + '.webp ' + width + 'w'
       : undefined;
 
   return (

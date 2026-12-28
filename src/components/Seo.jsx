@@ -56,12 +56,13 @@ export default function Seo({ pathname }) {
       upsertMeta('property', 'og:description', page.description);
       upsertMeta('property', 'og:type', page.type);
       upsertMeta('property', 'og:url', canonical);
-      upsertMeta('property', 'og:image', DEFAULT_SOCIAL_IMAGE);
+      upsertMeta('property', 'og:image', page.socialImage || DEFAULT_SOCIAL_IMAGE);
+      upsertMeta('property', 'og:image:secure_url', page.socialImage || DEFAULT_SOCIAL_IMAGE);
       upsertMeta('property', 'og:image:alt', page.imageAlt);
       upsertMeta('name', 'twitter:card', 'summary_large_image');
       upsertMeta('name', 'twitter:title', page.ogTitle);
       upsertMeta('name', 'twitter:description', page.description);
-      upsertMeta('name', 'twitter:image', DEFAULT_SOCIAL_IMAGE);
+      upsertMeta('name', 'twitter:image', page.socialImage || DEFAULT_SOCIAL_IMAGE);
       upsertMeta('name', 'twitter:image:alt', page.imageAlt);
       upsertCanonical(canonical);
 

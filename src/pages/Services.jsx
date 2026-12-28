@@ -20,7 +20,7 @@ export default function Services() {
           </div>
           {example ? (
             <Link className="service__example" to={example[1]}>
-              <ProjectArtwork kind={'tile-' + example[2]} />
+              <ProjectArtwork kind={'cover-' + example[2]} sizes="(max-width: 680px) 260px, 24vw" />
               <span className="small">{example[0]} <Arrow direction="right" /></span>
             </Link>
           ) : (
