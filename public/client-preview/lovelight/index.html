@@ -6,13 +6,13 @@
 <title>Lovelight Films | Corporate films and documentaries, Mumbai</title>
 <meta name="description" content="We make corporate films, commercials and short documentaries across India. See nine sample projects.">
 <meta property="og:title" content="Lovelight Films"><meta property="og:description" content="A film studio portfolio concept by Lovelace Design Studio.">
-<meta property="og:image" content="https://lovelace.co.in/client-preview/lovelight/cover.jpg">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../directors-cut/assets/lit.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../directors-cut/assets/ink.woff2">
-<link rel="stylesheet" href="style.css">
+<meta property="og:image" content="https://lovelace.co.in/client-preview/lovelight/cover.jpg?v=4">
+<link rel="icon" href="mark.svg?v=4" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="antonio.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="hanken-grotesk.woff2">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="../directors-cut/projects.js?v=2"></script>
-<script defer src="projection.js"></script><script defer src="studio.js"></script>
+<script defer src="projection.js"></script><script defer src="studio.js?v=4"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true"><defs>
@@ -25,19 +25,25 @@
 <symbol id="plus" viewBox="0 0 24 24"><path d="M0 12h24M12 0v24"/></symbol>
 </defs></svg>
 <main>
+<section id="opening" aria-label="Lovelight Films studio reel">
+ <div class="backdrop"><video poster="../directors-cut/assets/lens.webp" data-src="lens.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+ <header>
+  <a class="brand" href="#opening" aria-label="Lovelight Films"><img src="mark.svg?v=4" alt="">Lovelight <small>Films</small></a>
+  <nav id="menu"><a href="#top">Films</a><a href="#studio">Studio</a><button data-brief>Contact <svg><use href="#ne"/></svg></button></nav>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+ </header>
+ <div class="openframe">
+  <h1><button data-play="reel" aria-label="Play the studio reel"><span>Studio</span><span>reel <svg><use href="#play"/></svg></span></button></h1>
+  <button data-play="reel" class="take">Play film <span>00:29</span></button>
+ </div>
+ <div class="openbase">
+  <button id="pauseIntro" aria-label="Pause motion"><svg><use href="#pause"/></svg></button><p>Corporate films &amp; documentaries <small>Mumbai, India</small></p>
+  <a href="#top" class="collection"><span class="sheets" aria-hidden="true"><img alt="" src="../directors-cut/assets/runner-small.webp"><img alt="" src="../directors-cut/assets/steel-small.webp"><img alt="" src="../directors-cut/assets/palace-small.webp"></span>Explore films <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
 <section id="top" aria-label="Featured films">
-<div class="sky"><video poster="sky.webp" data-src="sky.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
-<header>
- <a class="brand" href="#top" aria-label="Lovelight Films"><img src="mark.svg" alt=""></a>
- <nav id="menu"><a href="#work">Film index</a><a href="#studio">Studio</a><button data-play="reel"><svg><use href="#play"/></svg>Showreel</button></nav>
- <button data-brief class="enquire">Start a project <svg><use href="#ne"/></svg></button>
- <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-</header>
-<div class="intro">
- <p class="caps">Corporate &amp; brand films <i></i> Mumbai, India</p>
- <h1>Lovelight <em>Films<svg viewBox="0 0 270 39" aria-hidden="true"><path d="M2 36 Q115 2 266 3 Q188 10 122 29"/></svg></em></h1>
-</div>
-<div id="projection" role="group" aria-label="Filmstrip. Drag to browse or use the previous and next film buttons.">
+ <div class="intro"><h2>Films</h2><div class="switch"><span>Filmstrip</span><a href="#work">Index <svg><use href="#arrow"/></svg></a></div></div>
+ <div id="projection" role="group" aria-label="Filmstrip. Drag to browse or use the previous and next film buttons.">
  <div class="backup"><img alt="" src="../directors-cut/assets/monsoon-small.webp"><img alt="" src="../directors-cut/assets/palace-small.webp"><img alt="" src="../directors-cut/assets/steel-small.webp"></div>
  <canvas aria-hidden="true"></canvas>
 </div>
@@ -48,7 +54,7 @@
 </div>
 </section>
 <section id="work">
- <div class="sectionhead"><h2>Film index<sup>09</sup></h2><label class="finder"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="Find a film, client or place" aria-label="Search films by name, client, industry or place"></label></div>
+ <div class="sectionhead"><h2>Index<sup>09</sup></h2><label class="finder"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="Find a film, client or place" aria-label="Search films by name, client, industry or place"></label></div>
  <div class="sort"><div id="types" role="group" aria-label="Film format"><button aria-pressed="true">All films</button><button>Corporate</button><button>Brand</button><button>Documentary</button></div><select aria-label="Subject" id="subject"><option value="">All subjects</option></select></div>
  <div id="grid"></div>
  <p id="results" role="status" class="sr"></p>
@@ -57,14 +63,14 @@
 <section id="studio">
  <div class="story">
   <p class="caps">The studio <i></i> Mumbai</p>
-  <h2>Eighteen minutes<br>to get the shot.</h2>
-  <p>That’s how long the two shifts overlap at the steel plant in Jamshedpur. We walked the floor with the foreman the day before so we knew where to put the camera.</p>
+  <h2>On location</h2>
+  <p>The crews at the steel plant in Jamshedpur share the floor for eighteen minutes each morning. We had one shift change to get the shot. The day before, I walked the line with the foreman to find the right spot.</p>
   <p>I direct the film. My producer handles the crew, the schedule and the budget. You work with both of us from the first call to the final cut.</p>
   <p class="signature">Arun Rai <small>Director, Lovelight Films</small></p>
  </div>
- <div class="lens"><video poster="glass.webp" data-src="glass.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><button class="movie" data-play="reel"><span class="round"><svg><use href="#play"/></svg></span>Play showreel <small>00:29</small></button><button class="round" id="lensMotion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button></div>
+ <div class="lens"><img src="../directors-cut/assets/crew.webp" loading="lazy" alt="The camera crew working under a tungsten lamp"><button class="movie" data-play="steel"><span class="round"><svg><use href="#play"/></svg></span>Made of Steel <small>00:12</small></button></div>
  <div class="services">
- <h3>Working together</h3>
+ <h3>Production</h3>
  <div>
  <details open><summary>Research &amp; direction<svg><use href="#plus"/></svg></summary><p>Tell us who will watch the film and where they’ll see it. We’ll meet the people you want to film, then send you our idea, a budget and a schedule.</p></details>
  <details><summary>Production across India<svg><use href="#plus"/></svg></summary><p>We hire the crew, arrange permits and book interpreters if we need them. Before we shoot, we agree with your team on where we can film and when.</p></details>
@@ -73,8 +79,8 @@
 </section>
 </main>
 <footer>
- <div class="contact"><h2>What’s the brief?</h2><button class="enquire" data-brief>Start a project <svg><use href="#ne"/></svg></button></div>
- <div class="end"><a class="brand" href="#top" aria-label="Back to top"><img src="mark.svg" alt=""></a><span>Fictional studio and projects by <a href="/">Lovelace Design Studio</a></span><a href="credits.txt">Film credits</a><a href="../film-portfolios/">All six designs</a><a href="../film-portfolios/#choose6">Choose this design</a><a href="#top">Back to top ↑</a></div>
+ <div class="contact"><h2>Get in touch</h2><button class="enquire" data-brief>Start a project <svg><use href="#ne"/></svg></button></div>
+ <div class="end"><a class="brand" href="#opening" aria-label="Back to top"><img src="mark.svg?v=4" alt=""></a><span>Fictional studio and projects by <a href="/">Lovelace Design Studio</a></span><a href="credits.txt?v=4">Film credits</a><a href="../film-portfolios/">Compare designs</a><a href="../film-portfolios/#choose6">Choose this design</a><a href="#opening">Back to top ↑</a></div>
 </footer>
 <dialog id="view"></dialog>
 </body></html>

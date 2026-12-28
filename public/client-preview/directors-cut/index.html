@@ -9,14 +9,14 @@
 <meta name="description" content="Nine sample films set across India. A fictional studio by Lovelace Design Studio.">
 <meta property="og:title" content="Lovelace Pictures">
 <meta property="og:description" content="Corporate films, brand films and documentaries. A sample site by Lovelace Design Studio.">
-<meta property="og:image" content="https://lovelace.co.in/client-preview/directors-cut/assets/monsoon.webp">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lovelace.co.in/client-preview/directors-cut/cover.jpg?v=4">
+<link rel="icon" href="mark.svg?v=4" type="image/svg+xml">
 <link rel="preload" href="assets/monsoon.webp" as="image" fetchpriority="high">
-<link rel="preload" href="assets/man.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/ink.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="pictures.css?v=3">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pictures.css?v=4">
 <script defer src="projects.js?v=2"></script>
-<script defer src="pictures.js?v=2"></script>
+<script defer src="pictures.js?v=4"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -27,30 +27,34 @@
 <symbol id="stroke" viewBox="0 0 249 17"><path d="M3 13Q99 -1 245 5C196 7 160 10 136 15" fill="none" stroke-width="1.9" stroke-linecap="round"/></symbol>
 </svg>
 <a class="skip" href="#films">Skip to films</a>
-<header>
- <div class="wrap mast">
- <a class="wordmark" href="#top" aria-label="Lovelace Pictures home"><img src="mark.svg" width="44" height="39" alt="">Lovelace Pictures</a>
- <nav id="navigation"><a href="#films">Films</a><a href="#studio">Studio</a><button data-watch="reel"><svg><use href="#play"/></svg>Showreel</button></nav>
- <button class="cta" data-enquire><span>Start a project</span><span class="mini">Enquire</span> <svg><use href="#upRight"/></svg></button>
+<header class="wrap">
+ <div class="mast">
+ <a href="#top" class="stamp"><img src="mark.svg?v=4" alt="">Mumbai, India</a>
+ <nav id="navigation"><a href="#films">Films</a><a href="#studio">Studio</a><button data-watch="reel">Showreel <svg><use href="#play"/></svg></button></nav>
+ <button data-enquire class="contact">Contact <svg><use href="#upRight"/></svg></button>
  <button id="toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
  </div>
+ <a class="mastname" href="#top" aria-label="Lovelace Pictures">
+  <svg viewBox="0 0 1400 124" aria-hidden="true"><text y="119" textLength="633" lengthAdjust="spacingAndGlyphs">LOVELACE</text><image href="mark.svg?v=4" x="647" y="-2" width="137" height="126"/><text y="119" x="782" textLength="612" lengthAdjust="spacingAndGlyphs">PICTURES</text></svg>
+ </a>
 </header>
 <main>
-<section class="screen" aria-roledescription="carousel" aria-label="Featured films">
- <div class="scenery"><img id="still" src="assets/monsoon.webp" fetchpriority="high" alt="Two engineers walking towards a wind turbine at sunrise"></div>
- <div class="wrap frame">
-  <div id="feature" aria-live="polite">
-   <p class="client">Aira Power <span></span> Corporate film</p>
-   <h1>Before the<br>Monsoon</h1>
-   <button id="watch" class="listen" data-watch="monsoon"><span class="circle"><svg><use href="#play"/></svg></span>Watch preview <small>00:15</small></button>
-  </div>
-  <div class="transport"><button aria-label="Previous film" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Next film" id="next"><svg><use href="#arrow"/></svg></button><div id="steps" role="group" aria-label="Choose featured film"></div></div>
-  <div class="location hand"><span>Kutch, Gujarat</span><svg><use href="#stroke"/></svg></div>
+<section class="screen wrap" aria-roledescription="carousel" aria-label="Featured films" data-id="monsoon">
+ <div class="screening">
+  <div class="scenery"><img id="still" src="assets/monsoon.webp" fetchpriority="high" alt="Two engineers on their way to a wind turbine at sunrise"></div>
+  <video id="loop" muted loop playsinline aria-hidden="true" preload="none"></video>
+  <button id="watch" data-watch="monsoon" aria-label="Watch Before the Monsoon"><span class="circle"><svg><use href="#play"/></svg></span></button>
+  <button id="run" aria-label="Pause motion"><span></span></button>
+ </div>
+ <div class="frame">
+  <div id="feature" aria-live="polite"><h1>Before the Monsoon</h1><p class="client">Aira Power &nbsp; / &nbsp; Corporate film</p></div>
+  <div class="location"><span>Kutch, Gujarat</span></div>
+  <div class="transport"><button aria-label="Previous film" id="prev"><svg><use href="#arrow"/></svg></button><div id="steps" aria-live="polite">01 / 03</div><button aria-label="Next film" id="next"><svg><use href="#arrow"/></svg></button></div>
  </div>
 </section>
 <section id="films" class="wrap selection">
  <div class="filterline">
- <h2>Selected films</h2>
+ <h2>Our films</h2>
  <div id="filters" role="group" aria-label="Filter films"><button aria-pressed="true">All films</button><button aria-pressed="false">Corporate</button><button aria-pressed="false">Brand films</button><button aria-pressed="false">Documentaries</button></div>
  </div>
  <div class="films"></div><p id="count" role="status" class="sr-only"></p>
@@ -58,19 +62,19 @@
 <section class="studio" id="studio">
  <div class="wrap inside">
  <figure><img src="assets/director.webp" width="609" height="609" alt="A director setting a shot on a cinema camera" loading="lazy"></figure>
- <div><p class="label">The studio</p><h2>We left the camera in Mumbai.</h2>
- <p>On our first visit to Kutch, I asked an engineer how he got to work when the road flooded. He took me up to the last bend before the ridge. We went back there for the opening shot.</p>
- <p>We’re based in Mumbai. We make corporate films, brand films and documentaries across India.</p>
- <p class="hand signature">Arun Mehra</p><p class="role">Director, Lovelace Pictures</p>
+ <div><p class="label">Director, Lovelace Pictures</p><h2>Arun Mehra</h2>
+ <p>In Kutch, I asked an engineer how he got to work once the road flooded. He took me up to the last bend before the ridge. That’s where we shot the opening of <i>Before the Monsoon.</i></p>
+ <p>I run Lovelace Pictures in Mumbai. We make films for companies across India. If you’ve seen something here that fits your brief, tell me which film and what caught your eye.</p>
+ <p class="hand signature" aria-hidden="true">Arun Mehra</p>
  </div>
  </div>
 </section>
 </main>
 <footer>
  <div class="wrap">
- <div class="invitation"><h2>What do you want to film?</h2><button class="cta" data-enquire>Start a project <svg><use href="#upRight"/></svg></button></div>
- <div class="credits"><a class="wordmark" href="#top"><img src="mark.svg" alt="">Lovelace Pictures</a><button data-watch="reel">Showreel</button><a href="#films">Films</a><a href="#studio">Studio</a><a class="backtop" href="#top">Back to top <svg><use href="#arrow"/></svg></a></div>
- <div class="colophon"><span>A sample site by <a href="https://lovelace.co.in/" target="_blank" rel="noopener">Lovelace Design Studio</a>. The studio, clients and projects are fictional.</span><a href="credits.txt" target="_blank">Footage credits</a><a href="../film-portfolios/">All six designs</a><a href="../film-portfolios/#choose5">Choose this design</a></div>
+ <div class="invitation"><h2>Tell us about your film.</h2><button class="cta" data-enquire>Write a brief <svg><use href="#upRight"/></svg></button></div>
+ <div class="credits"><a class="wordmark" href="#top"><img src="mark.svg?v=4" alt="">Lovelace Pictures</a><button data-watch="reel">Showreel</button><a href="#films">Films</a><a href="#studio">Studio</a><a class="backtop" href="#top">Back to top <svg><use href="#arrow"/></svg></a></div>
+ <div class="colophon"><span>A sample site by <a href="https://lovelace.co.in/" target="_blank" rel="noopener">Lovelace Design Studio</a>. The studio, clients and projects are fictional.</span><a href="credits.txt?v=4" target="_blank">Footage credits</a><a href="../film-portfolios/">Compare designs</a><a href="../film-portfolios/#choose5">Choose this design</a></div>
  </div>
 </footer>
 <dialog id="viewer" aria-label="Project"></dialog>

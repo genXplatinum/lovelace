@@ -4,7 +4,7 @@ const styles=['','Cinematic','Handwritten','Director’s portfolio','White & blu
 const word='<a class="identity" href="https://lovelace.co.in/" aria-label="Lovelace home"><img src="assets/lovelace.svg" alt="Lovelace"><span>Design Studio</span></a>'
 app.innerHTML=`<header id="top">${word}<button id="choice">${heart}<span>Your choice</span></button></header>
 <main><section><h1>Film studio <i>websites</i></h1><p>Try all six sites. Pick the one you like and tell us what you’d change.</p></section>
-<div class="gallery">${[5,6,1,2,3,4].map(n=>`<article><a class="cover" href="${paths[n]}" aria-label="Open ${names[n]} website">${img('site'+n,names[n]+' website preview')}<span>Open website</span></a>
+<div class="gallery">${[5,6,1,2,3,4].map(n=>`<article><a class="cover" href="${paths[n]}" aria-label="Open ${names[n]} website"><img src="assets/site${n}.webp?v=2" alt="${names[n]} website preview"><span>Open website</span></a>
 <div class="title"><a href="${paths[n]}"><h2>${names[n]}</h2><span>${styles[n]}</span></a><button class="like icon" data-pick="${n}" aria-label="Choose ${names[n]}">${heart}</button></div></article>`).join('')}</div></main>
 <footer>${word}<button id="copy-link">Copy gallery link</button><p>The studios, clients and films are fictional.<br>Designed by Lovelace Design Studio.</p></footer>`
 let pick=+read('pick')

@@ -5,10 +5,35 @@ const byId = id => films.find(f=>f.id===id);
 const portfolio = $('.films'), dialog = $('#viewer');
 const featured=films.slice(0,3);
 let current=0, sequence=0;
-function dots() {
- $('#steps').innerHTML=featured.map((f,i)=>'<button data-pick="'+i+'" aria-label="Show '+f.title+'" aria-pressed="'+(i===current)+'"></button>').join('');
+const loop=$('#loop');
+const motion=matchMedia('(prefers-reduced-motion:reduce)');
+let enabled=!motion.matches&&!navigator.connection?.saveData, visible=true, timer;
+function sync(){
+ const active=enabled&&visible&&!dialog.open&&!document.hidden;
+ $('#run').setAttribute('aria-label',enabled?'Pause motion':'Play motion');
+ if(!active){clearTimeout(timer);loop.pause();return}
+ if(!loop.hasAttribute('src')){loop.src=current===0?'kutch.mp4':('assets/'+featured[current].id+'.mp4');}
+ if(loop.paused){
+   clearTimeout(timer);loop.muted=true;
+   loop.play().then(()=>{if(enabled)loop.classList.add('rolling')}).catch(()=>{});
+ }
 }
-dots();
+loop.addEventListener('timeupdate',()=>{
+ if(current!==0&&loop.currentTime>8.85)loop.currentTime=.05;
+ if(current===0&&loop.currentTime>=9.68&&enabled){
+  loop.classList.remove('rolling');loop.pause();loop.currentTime=0;clearTimeout(timer);timer=setTimeout(sync,4900);
+ }
+});
+function cue(){
+ clearTimeout(timer);loop.pause();loop.removeAttribute('src');loop.load();loop.classList.remove('rolling');
+ if(enabled)timer=setTimeout(sync,5200);
+}
+$('#run').onclick=()=>{enabled=!enabled;sync()};
+motion.onchange=()=>{enabled=!motion.matches;sync()};
+document.addEventListener('visibilitychange',sync);
+new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
+new IntersectionObserver(([e])=>{if(visible===e.isIntersecting)return;visible=e.isIntersecting;sync()}).observe($('.screening'));
+$('#run').setAttribute('aria-label',enabled?'Pause motion':'Play motion');cue();
 async function feature(index) {
  const ticket=++sequence;
  current=(index+featured.length)%featured.length;
@@ -25,17 +50,18 @@ async function feature(index) {
  next.classList.remove('arriving');
  setTimeout(()=>previous.forEach(el=>el.remove()),700);
  $('.screen').dataset.id=f.id;
- const parts=f.title.split(' '),last=parts.pop();
- $('#feature h1').innerHTML=parts.join(' ')+'<br>'+last;
- $('.client').innerHTML=f.client+' <span></span> '+f.kind;
+ $('#feature h1').textContent=f.title;
+ $('.client').textContent=f.client+'   /   '+f.kind;
  $('#watch').dataset.watch=f.id;
- $('#watch small').textContent=f.duration;
+ $('#watch').setAttribute('aria-label','Watch '+f.title);
+ $('#steps').textContent='0'+(current+1)+' / 03';
+ cue();
  $('.location span').textContent=f.city;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   $('#feature').animate([{opacity:.15,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:435,easing:'ease-out'});
   $('.location').animate([{opacity:0},{opacity:1}],{duration:550});
  }
- [...$('#steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+
 }
 $('#next').onclick=()=>feature(current+1);
 $('#prev').onclick=()=>feature(current-1);
@@ -98,7 +124,7 @@ function openProject(id) {
  project(f);
 }
 function brief() {
- present('brief','Project brief',`<form><h2>Start a project</h2>
+ present('brief','Project brief',`<form><h2>Write a brief</h2>
  <label>Company<input name="Company" autocomplete="organization" placeholder="Company name" required maxlength="95"></label>
  <label>Film type<select name="Film type"><option>Corporate film</option><option>Brand film</option><option>Documentary</option><option>Not sure yet</option></select></label>
  <label>Location and dates<input name="Location and dates" placeholder="Where and when?" maxlength="140"></label>

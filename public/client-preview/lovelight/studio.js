@@ -38,14 +38,14 @@ function motion(){
  strip.show(active&&visible.has($('#top')));
  strip.pause(still);
  document.body.classList.toggle('still',still);
- for(const button of [$('#motion'),$('#lensMotion')]){
+ for(const button of [$('#motion'),$('#pauseIntro')]){
   button.innerHTML=icon(still?'play':'pause');
   button.setAttribute('aria-label',still?'Resume motion':'Pause motion');
  }
  for(const video of document.querySelectorAll('[data-src]')){
   if(active&&!still&&visible.has(video.closest('section'))){
    if(!video.hasAttribute('src'))video.src=video.dataset.src;
-   video.muted=true;video.play().catch(()=>{});
+   video.muted=true;video.play().then(()=>video.classList.add('running')).catch(()=>{});
   }else video.pause();
  }
 }
@@ -53,13 +53,13 @@ const observer=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);
  motion();
 });
-observer.observe($('#top'));observer.observe($('#studio'));
-$('#lensMotion').onclick=$('#motion').onclick=()=>{still=!still;motion()};
+observer.observe($('#opening'));observer.observe($('#top'));
+$('#pauseIntro').onclick=$('#motion').onclick=()=>{still=!still;motion()};
 reduce.addEventListener('change',()=>{still=reduce.matches;motion()});
 document.addEventListener('visibilitychange',motion);
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')setMenu(false);
- if(dialog.open||scrollY>innerHeight*.55||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(dialog.open||!visible.has($('#top'))||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='ArrowLeft')strip.step(-1);
  if(e.key==='ArrowRight')strip.step(1);
 });
@@ -72,7 +72,7 @@ function render(){
   &&[f.title,f.client,f.kind,f.subject,f.city].join(' ').toLowerCase().includes(term));
  grid.innerHTML=results.map(f=>`<a class="tile" href="#film/${f.id}">
   <figure><img src="${f.thumb}" alt="${f.alt}" loading="lazy" decoding="async">${f.duration?'<span>'+icon('play')+f.duration+'</span>':''}</figure>
-  <h3>${f.title}${icon('ne')}</h3><p>${f.client} &nbsp; / &nbsp; ${f.kind}</p>
+  <h3>${f.title}</h3><p>${f.client}</p><p>${f.kind}</p>${icon('ne')}
  </a>`).join('');
  $('#empty').hidden=!!results.length;
  $('#results').textContent=results.length+(results.length===1?' film':' films');
@@ -159,7 +159,7 @@ document.addEventListener('click',e=>{
 });
 dialog.addEventListener('close',()=>{
  dialog.replaceChildren();
- if(location.hash.startsWith('#film/'))history.replaceState(null,'',location.pathname+location.search+(scrollY>innerHeight*.55?'#work':''));
+ if(location.hash.startsWith('#film/'))history.replaceState(null,'',location.pathname+location.search+(scrollY>=$('#work').offsetTop-innerHeight*.4?'#work':scrollY>innerHeight*.4?'#top':''));
  motion();
 });
 dialog.addEventListener('click',e=>{
