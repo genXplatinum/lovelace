@@ -1,5 +1,5 @@
 .page { min-height: 82svh; }
-.page--home > .loading { height: 100svh; background: var(--ink); }
+.page--home > .loading { height: 100svh; background: #e0e4ff; }
 .loading { height: 82svh; }
 .page:not(.page--home) { padding-top: var(--nav-height); }
 .page:not(.page--home) > :first-child {
@@ -18,3 +18,14 @@
 @media(max-width:760px) {
   .page-head { flex-direction: column; align-items: flex-start; }
 }
+
+.page:not(.page--home) {
+  background:
+    radial-gradient(ellipse 54% 420px at 85% 0%, var(--tint,#c5c2ff), transparent 100%),
+    radial-gradient(ellipse 50% 390px at 50% -85px, #ffe5db, transparent 98%),
+    linear-gradient(#ebeefa,transparent min(470px, 70svh));
+}
+.page:has(.about) { --tint: #b4e7ff; }
+.page:has(.services) { --tint: #c2f3be; }
+.page:has(.contact) { --tint: #ffbd9f; }
+.page:has(.notes-list), .page:has(.note) { --tint: #ffaecd; }

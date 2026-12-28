@@ -22,7 +22,7 @@ if (!fallbackCss) throw new Error('Missing fallback stylesheet.');
 const hash = createHash('sha256').update(fallbackCss.replace(/\r\n?/g, '\n')).digest('base64');
 const policy = [
   "default-src 'none'", "script-src 'self'", "style-src 'self' 'sha256-" + hash + "'",
-  "img-src 'self' data:", "font-src 'self'", "connect-src 'self'",
+  "img-src 'self' data:", "media-src 'self'", "font-src 'self'", "connect-src 'self'",
   "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 const securityMeta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '" />\n' +
@@ -108,7 +108,7 @@ function renderDocument(page) {
   return template
     .replace('<!-- SECURITY:BUILD -->', securityMeta)
     .replace(HEAD_PATTERN, renderHead(page))
-    .replace('<!-- HOME:PRELOAD -->', page.path === '/' ? '<link rel="preload" href="/projects/chrome.webp" as="image" fetchpriority="high" />\n    <link rel="preload" href="/fonts/allison.woff2" as="font" type="font/woff2" crossorigin />' : '')
+    .replace('<!-- HOME:PRELOAD -->', page.path === '/' ? '<link rel="preload" href="/projects/iris.webp" as="image" fetchpriority="high" />\n    <link rel="preload" href="/fonts/allison.woff2" as="font" type="font/woff2" crossorigin />' : '')
     .replace(ROOT_PATTERN, `<div id="root">${renderFallback(page)}</div>`);
 }
 

@@ -4,7 +4,7 @@ import { businessContact } from './contact.js';
 export const SITE_URL = 'https://lovelace.co.in';
 export const SITE_NAME = 'Lovelace';
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/og.png`;
-export const LAST_SIGNIFICANT_UPDATE = '2026-12-27';
+export const LAST_SIGNIFICANT_UPDATE = '2026-12-28';
 
 const sharedLinks = [
   { label: 'Studio and founder', href: '/about/' },
@@ -20,7 +20,7 @@ export const SEO_ROUTES = [
     description:
       'Lovelace is an independent design studio in Punjab, India. Explore websites, brand identities and 3D projects by Lovepreet Singh and his team.',
     ogTitle: 'Lovelace Design Studio',
-    imageAlt: 'Lovelace web design and development studio.',
+    imageAlt: 'Lovelace Design Studio beside a chrome knot reflecting pink, blue and violet light.',
     type: 'website',
     fallback: {
       eyebrow: 'Independent web and brand studio',

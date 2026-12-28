@@ -1,76 +1,92 @@
-import { useEffect, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { MathUtils } from 'three';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { MathUtils, Vector3 } from 'three';
+import { castKnot } from './castKnot';
+import { vertex, fragment } from './metal';
 
-// The first frame is also the still used when motion or WebGL is unavailable.
-export default function ChromeFlow({ playing, onReady }) {
-  const rig = useRef();
-  const sculpture = useRef();
-  const ring = useRef();
-  const satellite = useRef();
-  const pointer = useRef({ x: 0, y: 0 });
-  const time = useRef(0);
+const lights = [
+  [[.18,.08,.96], [.54,.52,1], [1,.47,.72], [.23,.87,1]],
+  [[.57,.048,.17], [1,.28,.04], [1,.76,.18], [1,.86,.75]],
+  [[.01,.18,.24], [.02,.61,.56], [.81,1,.26], [.34,.98,.88]],
+];
+const keys = ['deep', 'sky', 'hot', 'ice'];
+const palettes = lights.map(values => values.map(tuple => new Vector3(...tuple)));
+const pearls = [
+  [-1.43, 1.26, .12, .19],
+  [1.25, 1.45, -.38, .088],
+  [1.31, -1.08, .28, .23],
+  [-1.46, -.94, .23, .085],
+];
+function metal(bead) {
+  return {
+    vertexShader: vertex,
+    fragmentShader: fragment,
+    uniforms: {
+      bead: { value: bead }, time: { value: 0 },
+      ...Object.fromEntries(keys.map((key,i) => [key,{value:palettes[0][i].clone()}])),
+    },
+  };
+}
+
+export default function ChromeFlow({ playing, onReady, pose, finish }) {
+  const geo = useMemo(castKnot, []);
+  const rig = useRef(), knot = useRef(), beads = useRef();
+  const surface = useMemo(() => metal(false), []);
+  const drop = useMemo(() => metal(true), []);
+  const tick = useRef(0);
   const ready = useRef(false);
-
+  const invalidate = useThree(s => s.invalidate);
   useEffect(() => {
-    if (!playing) return;
-    const onMove = (event) => {
-      if (event.pointerType !== 'mouse') return;
-      pointer.current.x = 2 * event.clientX / window.innerWidth - 1;
-      pointer.current.y = 1 - 2 * event.clientY / window.innerHeight;
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, [playing]);
+    const control = pose.current;
+    control.render = invalidate;
+    invalidate();
+    return () => { control.render = null; };
+  }, [pose, invalidate, finish, playing]);
 
   useFrame((_, delta) => {
-    if (!ready.current) {
+    const first = !ready.current;
+    const dt = Math.min(delta, .08);
+    const state = pose.current;
+    if (playing && !state.gripped) {
+      tick.current += dt;
+      state.yaw += state.velocity * dt;
+      state.velocity *= Math.exp(-dt*4);
+    }
+    const t = tick.current;
+    const f = first || !playing || state.gripped ? 1 : 1 - Math.exp(-dt*4);
+    for (const material of [surface,drop]) {
+      material.uniforms.time.value = t;
+      keys.forEach((key,i) => material.uniforms[key].value.lerp(palettes[finish][i],f));
+    }
+    rig.current.position.y = .04*Math.sin(t*.95);
+    rig.current.rotation.y = MathUtils.lerp(rig.current.rotation.y, state.yaw + state.x*.28, f);
+    rig.current.rotation.x = MathUtils.lerp(rig.current.rotation.x, state.pitch + state.y*.19, f);
+    knot.current.rotation.set(.29 + .24*Math.sin(t*.43), -.28 + .24*Math.sin(t*.29), .34 + .13*t);
+    beads.current.children.forEach((sphere,i) => {
+      sphere.position.y = pearls[i][1] + .11 * Math.sin(t*.75 + i*1.8);
+      sphere.position.x = pearls[i][0] + .065 * Math.cos(t*.95 + i*1.2);
+    });
+    if (first) {
       ready.current = true;
       requestAnimationFrame(onReady);
     }
-    if (!playing) return;
-    const dt = Math.min(delta, 1 / 24);
-    time.current += dt;
-    const t = time.current;
-    const { x, y } = pointer.current;
-    rig.current.rotation.y = MathUtils.damp(rig.current.rotation.y, x * .25, 3, dt);
-    rig.current.rotation.x = MathUtils.damp(rig.current.rotation.x, -y * .16, 3, dt);
-    rig.current.position.y = Math.sin(t * .46) * .055;
-    sculpture.current.rotation.z = t * .095;
-    sculpture.current.rotation.x = t * .062;
-    ring.current.rotation.z = -t * .18;
-    satellite.current.position.x = Math.cos(t * .5) * 1.8;
-    satellite.current.position.y = Math.sin(t * .5) * 1.1;
-    satellite.current.rotation.x = t * .36;
-    satellite.current.rotation.y = t * .2;
   });
 
   return (
-    <group ref={rig} scale={0.91}>
-      <group ref={sculpture}>
-        <mesh rotation={[0.5, -0.3, 0.1]} castShadow>
-          <torusKnotGeometry args={[1.02, 0.3, 240, 32, 2, 3]} />
-          <meshPhysicalMaterial
-            color="#f2f3f7"
-            metalness={0.92}
-            roughness={0.14}
-            clearcoat={0.8}
-            clearcoatRoughness={0.12}
-          />
-        </mesh>
-        <mesh rotation={[-0.85, 0.55, 0.32]} scale={0.68}>
-          <torusGeometry args={[1.35, 0.045, 16, 128]} />
-          <meshStandardMaterial color="#b8c4ff" emissive="#4559c6" emissiveIntensity={1.15} />
+    <>
+      <group ref={rig} scale={.89}>
+        <mesh ref={knot} geometry={geo}>
+          <shaderMaterial {...surface} />
         </mesh>
       </group>
-      <mesh ref={ring} rotation={[1.08, 0.22, 0]} scale={1.34}>
-        <torusGeometry args={[1.6, 0.035, 12, 128]} />
-        <meshStandardMaterial color="#ff6b4a" emissive="#a93420" emissiveIntensity={0.8} />
-      </mesh>
-      <mesh ref={satellite} position={[1.8, 0, -0.45]}>
-        <octahedronGeometry args={[0.18, 2]} />
-        <meshStandardMaterial color="#3f51d7" emissive="#2334a8" emissiveIntensity={1.1} metalness={0.5} roughness={0.2} />
-      </mesh>
-    </group>
+      <group ref={beads}>
+        {pearls.map(([x,y,z,r]) => (
+          <mesh key={x} position={[x,y,z]}>
+            <sphereGeometry args={[r,48,32]} />
+            <shaderMaterial {...drop} />
+          </mesh>
+        ))}
+      </group>
+    </>
   );
 }

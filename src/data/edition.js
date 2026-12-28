@@ -6,7 +6,7 @@ export const caseStudies = [
     hero: 'kerbolt',
     imageAlt: 'KERBOLT lettering on glossy yellow and vermilion vinyl stickers',
     headline: 'A sticker for the ride home.',
-    intro: 'Two vinyl stickers for a cycling brand. One goes into every rider’s welcome pack, the other marks a night ride.',
+    intro: 'Two vinyl stickers for a cycling brand. One goes into every rider’s welcome pack. The other marks a night ride.',
     brief: 'A KERBOLT sticker has to be recognisable on a moving bike. We had the width of a frame bag to work with, and two different rides to distinguish.',
     decision: 'We drew the letters wide and kept the gaps tight. Black ink holds the word together on both colours of glossy vinyl. The yellow goes into the kit, the red goes out at night.',
     facts: ['Wordmark adaptation', 'Sticker design', 'Art direction'],

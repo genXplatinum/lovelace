@@ -43,6 +43,21 @@ test('homepage startup JavaScript and 1x artwork stay within budget', () => {
   assert.ok(artworkBytes <= 76000, 'compact artwork bytes: ' + artworkBytes);
 });
 
+test('the homepage preloads only the first finish and ships the reel on demand', () => {
+  const page = html('index.html');
+  assert.match(page, /rel="preload" href="\/projects\/iris\.webp" as="image"/);
+  assert.doesNotMatch(page, /projects\/(?:jade|solar)\.webp|studio-reel\.mp4/);
+  assert.doesNotMatch(html('work/index.html'), /rel="preload" href="\/projects\/iris\.webp"/);
+  for (const finish of ['iris', 'solar', 'jade']) {
+    const bytes = statSync(join('dist', 'projects', finish + '.webp')).size;
+    assert.ok(bytes > 1000 && bytes < 200000, finish + ' bytes: ' + bytes);
+  }
+  assert.match(page, /media-src 'self';/);
+  const reel = readFileSync('dist/projects/studio-reel.mp4');
+  assert.equal(reel.toString('ascii', 4, 8), 'ftyp');
+  assert.ok(reel.length < 5000000);
+});
+
 test('KERBOLT ships a real project page and an optimized card image', () => {
   const page = html('work/kerbolt/index.html');
   assert.match(page, /<h1>KERBOLT<\/h1>/);

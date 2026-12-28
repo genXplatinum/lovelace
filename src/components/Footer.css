@@ -1,10 +1,29 @@
-.footer { background: var(--ink); color: var(--paper); }
-.footer__hello { padding-block: clamp(55px, 7vw, 144px); border-bottom: 1px solid #ffffff35; }
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #111019;
+  color: var(--paper);
+}
+.footer:has(.footer__hello)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: -17%;
+  top: -10%;
+  width: min(41vw,800px);
+  aspect-ratio: 1;
+  background: url('/projects/iris.webp') no-repeat center/contain;
+  transform: rotate(-52deg);
+}
+.footer__hello { display: grid; justify-items: start; padding-block: clamp(55px, 7vw, 144px); border-bottom: 1px solid #ffffff35; }
 .footer__hello p { margin-bottom: .85em; font-size: clamp(18px, 1.7vw, 30px); color: var(--silver); }
 .footer :is(a,button) { display: inline-flex; align-items: center; gap: .36em; transition: color .2s; }
-.footer :is(a,button):hover { color: var(--signal); }
-.footer__hello a { font: 400 min(8.4vw, 162px)/1.08 var(--font-display); letter-spacing: -.053em; }
-.footer__hello .icon { width: 1.1em; height: 1.1em; color: var(--signal); }
+.footer :is(a,button):hover { color: var(--wash); }
+.footer__hello a:not(.footer__brief) { font: 400 min(7.3vw, 140px)/1.08 var(--font-display); letter-spacing: -.053em; }
+.footer__hello .icon { width: 1.05em; height: 1.05em; color: var(--wash); }
+.footer__hello .footer__brief { margin-top: 2em; border-bottom: 1px solid; padding-bottom: 3px; gap: 20px; }
 .footer__columns {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr .62fr;
@@ -24,7 +43,8 @@
 .footer__base button { margin-left: auto; }
 .footer__films { border: 1px solid #ffffff50; border-radius: 30px; padding: 6px 14px; }
 @media(max-width:760px) {
-  .footer__hello a { font-size: 9.55vw; }
+  .footer:has(.footer__hello)::before { top: -9vw; right: -19vw; width: 43vw; }
+  .footer__hello a:not(.footer__brief) { font-size: 8.3vw; }
   .footer__columns { grid-template-columns: 1fr 1fr; row-gap: 38px; }
   .footer__columns > div:first-child { grid-column: 1/-1; }
   .footer__columns > div:last-child { flex-direction: row; grid-column: 1/-1; gap: 28px; }

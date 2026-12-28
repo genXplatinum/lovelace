@@ -5,6 +5,19 @@ import Logo from './Logo';
 import { nav, site } from '../data/site';
 import './Nav.css';
 
+const localTime = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata',
+});
+
+function StudioClock() {
+  const [time, setTime] = useState(() => localTime.format(new Date()));
+  useEffect(() => {
+    const clock = setInterval(() => setTime(localTime.format(new Date())), 10000);
+    return () => clearInterval(clock);
+  }, []);
+  return <span className="studio-clock">Mohali, IN <time>{time}</time></span>;
+}
+
 export default function Nav() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
@@ -48,13 +61,14 @@ export default function Nav() {
     };
   }, [open]);
 
-  const dark = pathname === '/' && !scrolled && !open;
+  const clear = !scrolled && !open;
   const links = nav.map(({ to, label }) => <NavLink to={to} key={to}>{label}</NavLink>);
   return (
     <header ref={header} className={'nav' + (scrolled ? ' nav--fixed' : '')}
-      data-theme={dark ? 'dark' : 'light'} onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
+      data-clear={clear} onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
       <div className="container nav__inner">
         <Link to="/" aria-label="Lovelace home"><Logo /></Link>
+        <StudioClock />
         <nav className="nav__links" aria-label="Primary">{links}</nav>
         <Link to="/contact" className="btn nav__cta">Start a project <Arrow /></Link>
         <button type="button" ref={toggle} className="nav__burger"

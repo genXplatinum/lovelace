@@ -1,6 +1,7 @@
 :root {
-  --ink: #111217;
-  --paper: #f8f8f6;
+  --ink: #111019;
+  --cobalt: #3b24f2;
+  --paper: #fafaf7;
   --signal: #ff785b;
   --wash: #c7ceff;
   --silver: #bfc0c9;
@@ -10,9 +11,9 @@
   --font-body: Inter, Arial, sans-serif;
   --nav-height: clamp(80px, 7vw, 108px);
   --section-space: clamp(76px, 9.2vw, 165px);
-  --gutter: clamp(24px, 5.2vw, 100px);
+  --gutter: clamp(24px, 4.5vw, 86px);
   --content-max: 1920px;
-  --grid-gap: clamp(24px, 3vw, 58px);
+  --grid-gap: clamp(24px, 2.15vw, 44px);
   --ease: cubic-bezier(.22,1,.36,1);
 }
 
@@ -37,7 +38,7 @@ ul, ol { list-style: none; padding: 0; }
 h1,h2,h3,h4,p,ul,ol,figure,blockquote { margin: 0; }
 h1,h2,h3,h4,.display {
   font: 400 var(--size, 1em)/1.02 var(--font-display);
-  letter-spacing: -.047em;
+  letter-spacing: -.04em;
   text-wrap: balance;
 }
 h1, .display { --size: clamp(62px, 8.6vw, 158px); }
