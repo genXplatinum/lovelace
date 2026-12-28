@@ -17,8 +17,10 @@
 <link rel="stylesheet" href="pictures.css?v=4">
 <script defer src="projects.js?v=2"></script>
 <script defer src="pictures.js?v=4"></script>
+<link rel="stylesheet" href="../chapters/story.css">
+<script defer src="../chapters/profiles.js"></script><script defer src="../chapters/story.js"></script>
 </head>
-<body id="top">
+<body id="top" data-profile="5">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
@@ -30,7 +32,7 @@
 <header class="wrap">
  <div class="mast">
  <a href="#top" class="stamp"><img src="mark.svg?v=4" alt="">Mumbai, India</a>
- <nav id="navigation"><a href="#films">Films</a><a href="#studio">Studio</a><button data-watch="reel">Showreel <svg><use href="#play"/></svg></button></nav>
+ <nav id="navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="services.html">Services</a><button data-watch="reel">Showreel <svg><use href="#play"/></svg></button></nav>
  <button data-enquire class="contact">Contact <svg><use href="#upRight"/></svg></button>
  <button id="toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
  </div>
@@ -69,12 +71,13 @@
  </div>
  </div>
 </section>
+<div id="journey"></div>
 </main>
 <footer>
  <div class="wrap">
  <div class="invitation"><h2>Tell us about your film.</h2><button class="cta" data-enquire>Write a brief <svg><use href="#upRight"/></svg></button></div>
- <div class="credits"><a class="wordmark" href="#top"><img src="mark.svg?v=4" alt="">Lovelace Pictures</a><button data-watch="reel">Showreel</button><a href="#films">Films</a><a href="#studio">Studio</a><a class="backtop" href="#top">Back to top <svg><use href="#arrow"/></svg></a></div>
- <div class="colophon"><span>A sample site by <a href="https://lovelace.co.in/" target="_blank" rel="noopener">Lovelace Design Studio</a>. The studio, clients and projects are fictional.</span><a href="credits.txt?v=4" target="_blank">Footage credits</a><a href="../film-portfolios/">Compare designs</a><a href="../film-portfolios/#choose5">Choose this design</a></div>
+ <div class="credits"><a class="wordmark" href="#top"><img src="mark.svg?v=4" alt="">Lovelace Pictures</a><button data-watch="reel">Showreel</button><a href="work.html">Work</a><a href="about.html">About</a><a href="services.html">Services</a><a class="backtop" href="#top">Back to top <svg><use href="#arrow"/></svg></a></div>
+ <div class="colophon"><span>A sample site by <a href="https://lovelace.co.in/" target="_blank" rel="noopener">Lovelace Design Studio</a>. The studio, projects and timeline are fictional.</span><a href="credits.txt?v=4" target="_blank">Footage credits</a><a href="../film-portfolios/">Compare designs</a><a href="../film-portfolios/#choose5">Choose this design</a></div>
  </div>
 </footer>
 <dialog id="viewer" aria-label="Project"></dialog>

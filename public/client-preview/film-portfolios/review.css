@@ -59,3 +59,28 @@ footer p{text-align:right;color:#4d5e78;font-size:.93rem}
  .identity span{font-size:.78rem}
  #copy-link{display:block;max-width:100%;margin-top:1.5rem}
 }
+
+@font-face{font-family:Archive;src:url(../directors-cut/assets/newsreader.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Body;src:url(../lovelight/hanken-grotesk.woff2);font-weight:100 900;font-display:swap}
+body{font-family:Body,Arial,sans-serif;letter-spacing:-.007em}
+h1,.notes h2{font-family:Archive,Georgia,serif;font-weight:440;letter-spacing:-.033em}
+h1{font-size:clamp(55px,5.7vw,125px);padding-top:.14em}
+section{gap:30px}
+section p{max-width:35ch}
+.title h2{font-family:Body,sans-serif;display:flex;align-items:center;gap:.6em;letter-spacing:-.026em;font-weight:580}
+.title b{font-weight:450;font-size:.63em;letter-spacing:.012em;color:#596985}
+article nav{display:flex;gap:clamp(18px,2.1vw,50px);font-size:clamp(15px,1.04vw,23px);border-top:1px solid #10234728;padding-top:13px;margin-top:15px}
+article nav a{display:block;padding:4px 0;color:#1b4c9b}
+article nav a:hover{text-decoration:underline;text-underline-offset:.28em}
+#copy-link:disabled:hover{background:none}
+@media(max-width:1080px){
+ .title a{display:block}.title span{display:block;margin-top:6px}
+ .title h2{font-size:clamp(20px,2.25vw,25px)}.title .like{flex:none}
+ section p{flex:1}section h1{max-width:58%}
+}
+@media(max-width:760px){
+ .title a{display:block}
+ section h1{font-size:clamp(35px,9.1vw,67px);max-width:none}
+ article nav{gap:0;justify-content:space-between;font-size:15px}
+ .gallery{gap:40px}
+}
