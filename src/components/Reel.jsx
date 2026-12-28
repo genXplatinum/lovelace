@@ -15,7 +15,7 @@ export default function Reel({ active, setActive }) {
     <>
       <button className="reel-trigger" onClick={() => setActive(true)} aria-haspopup="dialog">
         <span className="reel-sample">
-          <img src="/client-preview/film-portfolios/assets/runner.webp" alt="" />
+          <img src="/projects/reel-thumb.webp" width="448" height="191" alt="" />
           <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true">
             <path d="M7 4l13 8-13 8z"/>
           </svg>

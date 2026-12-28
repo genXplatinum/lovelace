@@ -73,6 +73,12 @@
   will-change: transform;
 }
 
+.rg-ring:nth-child(1) { --spin: 26s; }
+.rg-ring:nth-child(2) { --spin: 35s; }
+.rg-ring:nth-child(3) { --spin: 44s; }
+.rg-ring:nth-child(4) { --spin: 53s; }
+.rg-ring:nth-child(5) { --spin: 62s; }
+
 .rangoli-card .rg-ring--rev {
   animation-direction: reverse;
 }

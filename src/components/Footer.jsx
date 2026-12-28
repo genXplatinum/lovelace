@@ -10,6 +10,8 @@ export default function Footer() {
   return (
     <footer className="footer" data-theme="dark">
       <div className="container">
+        {!pathname.startsWith('/contact') && <img alt="" className="footer__art" loading="lazy"
+          src="/projects/iris-800.webp" width="800" height="800" />}
         {!pathname.startsWith('/contact') && (
           <div className="footer__hello">
             <p>Project enquiries</p>
@@ -37,7 +39,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer__base small">
-          <span>© {new Date().getFullYear()} Lovelace Design Studio</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Lovelace Design Studio</span>
           <a className="footer__films" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
             Film portfolios <Arrow />
           </a>

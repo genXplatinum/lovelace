@@ -10,9 +10,11 @@ const localTime = new Intl.DateTimeFormat('en-GB', {
 });
 
 function StudioClock() {
-  const [time, setTime] = useState(() => localTime.format(new Date()));
+  const [time, setTime] = useState(null);
   useEffect(() => {
-    const clock = setInterval(() => setTime(localTime.format(new Date())), 10000);
+    const update = () => setTime(localTime.format(new Date()));
+    update();
+    const clock = setInterval(update, 30000);
     return () => clearInterval(clock);
   }, []);
   return <span className="studio-clock">Mohali, IN <time>{time}</time></span>;

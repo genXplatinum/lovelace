@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { canonicalForPath, SEO_ROUTES } from '../src/data/seo.js';
@@ -15,7 +15,10 @@ test('each indexable route has static content, one canonical, and a sitemap entr
     const page = html(join(path.slice(1), 'index.html'));
     assert.equal(page.match(/rel="canonical"/g)?.length, 1, path);
     assert.ok(page.includes('href="' + canonicalForPath(path) + '"'), path);
-    assert.match(page, /<h1>[^<]+<\/h1>/);
+    assert.equal(page.match(/<h1(?:\s|>)/g)?.length, 1, path);
+    assert.match(page, /<main[^>]*>[\s\S]*<h1[^>]*>[^<]+[\s\S]*<\/h1>/);
+    assert.match(page, /<footer class="footer"/);
+    assert.doesNotMatch(page, /<script>| style="|<template data-msg=/, path);
   }
   assert.match(html('404.html'), /name="robots" content="noindex, nofollow"/);
 });
@@ -58,9 +61,25 @@ test('the homepage preloads only the first finish and ships the reel on demand',
   assert.ok(reel.length < 5000000);
 });
 
+test('the live scene stays small and out of the startup bundle', () => {
+  const page = html('index.html');
+  const assets = readdirSync('dist/assets');
+  for (const prefix of ['scene.worker-', 'ChromeFlow-']) {
+    const script = assets.find(name => name.startsWith(prefix) && name.endsWith('.js'));
+    assert.ok(script, prefix);
+    assert.ok(!page.includes(script));
+    assert.ok(gzipSync(readFileSync(join('dist/assets', script))).length < 45000);
+  }
+  assert.match(page, /worker-src 'self';/);
+  assert.match(page, /imagesrcset="[^"]*iris-480\.webp 480w[^"]*iris-800\.webp 800w/);
+  assert.ok(statSync('dist/projects/iris-800.webp').size < 90000);
+  assert.ok(statSync('dist/projects/reel-thumb.webp').size < 15000);
+  assert.ok(statSync('dist/fonts/allison-studio.woff2').size < 8000);
+});
+
 test('KERBOLT ships a real project page and an optimized card image', () => {
   const page = html('work/kerbolt/index.html');
-  assert.match(page, /<h1>KERBOLT<\/h1>/);
+  assert.match(page, /<h1[^>]*>KERBOLT<\/h1>/);
   assert.match(page, /https:\/\/lovelace\.co\.in\/work\/kerbolt\//);
   assert.ok(statSync('dist/projects/cover-kerbolt.webp').size > 1000);
   assert.ok(statSync('dist/projects/tile-kerbolt-medium.webp').size < 100000);

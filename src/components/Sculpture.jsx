@@ -1,18 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Scene from './three/Scene';
+import { artwork } from '../data/sculpture';
 
-const Scene = lazy(() => import('./three/Scene'));
 const finishes = ['Iris', 'Solar', 'Jade'];
-
-let hasWebGL;
-function canRender() {
-  if (hasWebGL !== undefined) return hasWebGL;
-  try {
-    const probe = document.createElement('canvas').getContext('webgl2');
-    hasWebGL = Boolean(probe);
-    probe?.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch { hasWebGL = false; }
-  return hasWebGL;
-}
 
 export default function Sculpture({ finish, onFinish, suspended }) {
   const stage = useRef(null);
@@ -20,32 +10,39 @@ export default function Sculpture({ finish, onFinish, suspended }) {
   const [active, setActive] = useState(false);
   const [ready, setReady] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [paused, setPaused] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
+  const onUnavailable = useCallback(() => setUnavailable(true), []);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const onChange = () => setPaused(motion.matches);
     const observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting));
+    const visibility = () => setHidden(document.hidden);
+    visibility();
+    onChange();
+    document.addEventListener('visibilitychange', visibility);
     observer.observe(stage.current);
     motion.addEventListener('change', onChange);
     return () => {
       observer.disconnect();
+      document.removeEventListener('visibilitychange', visibility);
       motion.removeEventListener('change', onChange);
     };
   }, []);
 
   useEffect(() => {
-    if (!active || paused) return;
-    if (canRender()) setStarted(true);
-    else setUnavailable(true);
-  }, [active, paused]);
+    if (active && !hidden && !paused) setStarted(true);
+  }, [active, hidden, paused]);
 
   const control = pose.current;
   const drag = event => {
     if (!ready || !event.isPrimary || event.button !== 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     Object.assign(control, { gripped: true, last: event.timeStamp, px: event.clientX, py: event.clientY, velocity: 0 });
+    control.render?.();
   };
   const reset = () => {
     control.gripped = false;
@@ -66,6 +63,7 @@ export default function Sculpture({ finish, onFinish, suspended }) {
     } else if (!paused && event.pointerType === 'mouse') {
       control.x = (event.clientX-rect.left)/rect.width*2-1;
       control.y = (event.clientY-rect.top)/rect.height*2-1;
+      control.render?.();
     }
   };
   return (
@@ -74,14 +72,12 @@ export default function Sculpture({ finish, onFinish, suspended }) {
         title={ready && !unavailable ? 'Drag to rotate' : undefined}
         onPointerDown={drag} onPointerMove={move} onPointerLeave={reset}
         onLostPointerCapture={reset} aria-hidden="true">
-        <img className="sculpture__still" src={import.meta.env.BASE_URL + 'projects/' + ['iris','solar','jade'][finish] + '.webp'}
+        <img className="sculpture__still" {...artwork(finishes[finish].toLowerCase())}
           alt="" fetchPriority="high" draggable="false" />
         {started && !unavailable && (
           <div className={'sculpture__live' + (ready ? ' is-ready' : '')}>
-            <Suspense fallback={null}>
-              <Scene playing={active && !paused && !suspended} pose={pose} finish={finish}
-                onReady={() => setReady(true)} onUnavailable={() => setUnavailable(true)} />
-            </Suspense>
+            <Scene playing={active && !paused && !suspended && !hidden} pose={pose} finish={finish}
+              onReady={onReady} onUnavailable={onUnavailable} />
           </div>
         )}
       </div>

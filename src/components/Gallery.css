@@ -48,7 +48,7 @@
   display: grid;
   place-items: center;
 }
-.work-grid .project-picture { grid-column: 1/-1; aspect-ratio: 1.43; }
+.work-grid .project-picture { grid-column: 1/-1; aspect-ratio: 1.43; content-visibility: auto; }
 .project-picture img, .project-picture video {
   height: 100%;
   width: 100%;

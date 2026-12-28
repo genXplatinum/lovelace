@@ -1,13 +1,15 @@
 // Runs automatically after `npm run build`.
 // Emits a crawlable HTML entry for every public route and a noindex 404 fallback.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { build } from 'vite';
 import { createHash } from 'node:crypto';
-import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { artwork } from '../src/data/sculpture.js';
+import { dirname, join, resolve } from 'node:path';
 import {
   DEFAULT_SOCIAL_IMAGE,
   NOT_FOUND_SEO,
   SEO_ROUTES,
-  SITE_NAME,
   canonicalForPath,
   structuredDataForPath,
 } from '../src/data/seo.js';
@@ -17,12 +19,26 @@ const HEAD_PATTERN = /<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/;
 const ROOT_PATTERN = /<div id="root"><\/div>/;
 const template = readFileSync(join(DIST_DIR, 'index.html'), 'utf8');
 
-const fallbackCss = template.match(/<style id="seo-fallback-styles">([\s\S]+?)<\/style>/)?.[1];
-if (!fallbackCss) throw new Error('Missing fallback stylesheet.');
-const hash = createHash('sha256').update(fallbackCss.replace(/\r\n?/g, '\n')).digest('base64');
+// Reuse the real components at build time. The server bundle stays outside dist.
+const outDir = resolve('node_modules/.lovelace-render');
+await build({
+  logLevel: 'error', publicDir: false,
+  build: {
+    ssr: 'scripts/prerender.jsx', outDir, copyPublicDir: false, emptyOutDir: true,
+    rolldownOptions: { output: { entryFileNames: 'render.mjs', chunkFileNames: '[name]-[hash].mjs' } },
+  },
+});
+const { renderRoute } = await import(pathToFileURL(join(outDir, 'render.mjs')).href);
+// Inline the small shared stylesheet on the landing page only. Other routes
+// reuse the cacheable CSS file. Keep CSP limited to this exact stylesheet.
+const cssTag = /<link rel="stylesheet" crossorigin href="\/([^"]+)">/;
+const css = readFileSync(join(DIST_DIR, template.match(cssTag)[1]), 'utf8').replace(/\r\n?/g, '\n');
+const cssHash = createHash('sha256').update(css).digest('base64');
+const homeScript = readdirSync(join(DIST_DIR, 'assets')).find(file => /^Home-.*\.js$/.test(file));
+if (!homeScript) throw new Error('Missing homepage module.');
 const policy = [
-  "default-src 'none'", "script-src 'self'", "style-src 'self' 'sha256-" + hash + "'",
-  "img-src 'self' data:", "media-src 'self'", "font-src 'self'", "connect-src 'self'",
+  "default-src 'none'", "script-src 'self'", `style-src 'self' 'sha256-${cssHash}'`,
+  "img-src 'self' data:", "media-src 'self'", "worker-src 'self'", "font-src 'self'", "connect-src 'self'",
   "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 const securityMeta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '" />\n' +
@@ -71,33 +87,13 @@ ${jsonLd}
     <!-- SEO:END -->`;
 }
 
-function renderFallback(page) {
-  const links = page.fallback.links
-    .map(({ label, href }) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
-    .join('');
-  const highlights = page.fallback.highlights
-    .map(
-      ({ heading, text }) => `<article>
-          <h2>${escapeHtml(heading)}</h2>
-          <p>${escapeHtml(text)}</p>
-        </article>`,
-    )
-    .join('');
+const hero = artwork('iris');
+const preload = '<link rel="preload" href="' + hero.src + '" as="image" imagesrcset="' + hero.srcSet +
+  '" imagesizes="' + hero.sizes + '" fetchpriority="high" />\n    ' +
+  '<link rel="preload" href="/fonts/allison-studio.woff2" as="font" type="font/woff2" crossorigin />\n    ' +
+  '<link rel="modulepreload" href="/assets/' + homeScript + '" crossorigin />';
 
-  return `<div class="seo-fallback"${page.path === '/' ? ' data-home' : ''}>
-      <a class="seo-fallback__brand" href="/">${SITE_NAME}</a>
-      <nav class="seo-fallback__nav" aria-label="Primary">${links}</nav>
-      <main>
-        <p class="seo-fallback__eyebrow">${escapeHtml(page.fallback.eyebrow)}</p>
-        <h1>${escapeHtml(page.fallback.heading)}</h1>
-        <p class="seo-fallback__intro">${escapeHtml(page.fallback.intro)}</p>
-        ${highlights ? `<section class="seo-fallback__highlights">${highlights}</section>` : ''}
-        <nav class="seo-fallback__links" aria-label="Continue browsing">${links}</nav>
-      </main>
-    </div>`;
-}
-
-function renderDocument(page) {
+async function renderDocument(page) {
   if (!HEAD_PATTERN.test(template)) {
     throw new Error('SEO head markers were not found in the Vite output.');
   }
@@ -105,11 +101,13 @@ function renderDocument(page) {
     throw new Error('The empty React root was not found in the Vite output.');
   }
 
-  return template
+  const markup = await renderRoute(page.path);
+  const document = page.path === '/' ? template.replace(cssTag, () => '<style>' + css + '</style>') : template;
+  return document
     .replace('<!-- SECURITY:BUILD -->', securityMeta)
     .replace(HEAD_PATTERN, renderHead(page))
-    .replace('<!-- HOME:PRELOAD -->', page.path === '/' ? '<link rel="preload" href="/projects/iris.webp" as="image" fetchpriority="high" />\n    <link rel="preload" href="/fonts/allison.woff2" as="font" type="font/woff2" crossorigin />' : '')
-    .replace(ROOT_PATTERN, `<div id="root">${renderFallback(page)}</div>`);
+    .replace('<!-- HOME:PRELOAD -->', page.path === '/' ? preload : '')
+    .replace(ROOT_PATTERN, () => `<div id="root">${markup}</div>`);
 }
 
 function outputPathFor(page) {
@@ -120,10 +118,10 @@ function outputPathFor(page) {
 for (const page of SEO_ROUTES) {
   const outputPath = outputPathFor(page);
   mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, renderDocument(page));
+  writeFileSync(outputPath, await renderDocument(page));
 }
 
-writeFileSync(join(DIST_DIR, '404.html'), renderDocument(NOT_FOUND_SEO));
+writeFileSync(join(DIST_DIR, '404.html'), await renderDocument(NOT_FOUND_SEO));
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
 
 const sitemapImages = {

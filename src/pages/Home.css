@@ -112,6 +112,7 @@
 }
 .sculpture__still, .sculpture__live { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sculpture__live { opacity: 0; }
+.sculpture__surface, .sculpture__live canvas { width: 100%; height: 100%; }
 .sculpture__live.is-ready { opacity: 1; }
 .sculpture[data-ready=true] .sculpture__still { opacity: 0; }
 .art-controls,.hero__scroll {

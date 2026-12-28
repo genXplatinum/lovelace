@@ -248,7 +248,6 @@ function build(key, pigments) {
     rings.push({
       key: `${name}-${i}`,
       reverse: i % 2 === 1,
-      spin: 26 + i * 9,
       body: MOTIF[name](Math.max(3, Math.round(n)), radius, {
         color,
         fill: solid ? color : 'none',
@@ -284,7 +283,6 @@ export default function RangoliCard() {
             <g
               key={ring.key}
               className={`rg-ring${ring.reverse ? ' rg-ring--rev' : ''}`}
-              style={{ '--spin': `${ring.spin}s` }}
             >
               {ring.body}
             </g>

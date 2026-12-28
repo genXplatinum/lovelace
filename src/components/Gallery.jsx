@@ -12,7 +12,8 @@ const projects = caseStudies.map(p => ({
 }));
 const films = filmConcepts.map((p,i) => ({
   ...p, id: p.slug, tags: [3], discipline: 'Film website concept',
-  still: filmRoot + 'assets/' + ['steel','palace','runner','cargo'][i] + '.webp',
+  backdrop: [null, 'palace', null, 'cargo'][i],
+  thumbnails: [280,720,1000].map(w => import.meta.env.BASE_URL + 'projects/film-' + (i + 1) + '-' + w + '.webp ' + w + 'w').concat(p.cover + ' 1440w').join(', '),
   video: filmRoot + 'assets/reel' + i + '.mp4',
 }));
 const featured = [projects[1], films[2], projects[0], films[1], projects[2], projects[3], films[0], films[3]];
@@ -29,8 +30,10 @@ function Artwork({ project: p, priority, preview, list }) {
   const clip = preview && !list;
   if (p.href) return (
     <div className={'project-picture film-picture film-picture--' + p.slug}>
-      <img src={p.still} className="film-scene" loading={priority ? 'eager' : 'lazy'} alt="" />
-      <img src={p.cover} className="film-web" loading={priority ? 'eager' : 'lazy'} alt={p.name + ' website'} />
+      {p.backdrop && <img src={import.meta.env.BASE_URL + 'projects/backdrop-' + p.backdrop + '.webp'} className="film-scene" fetchPriority="low" loading={priority ? 'eager' : 'lazy'} alt="" />}
+      <img src={p.cover} srcSet={p.thumbnails} className="film-web"
+        sizes={list ? '(max-width:760px) 20vw, min(10vw, 158px)' : p.backdrop ? '(max-width:760px) 73vw, min(36vw, 691px)' : '(max-width:760px) 90vw, min(45vw, 860px)'}
+        fetchPriority={priority ? 'auto' : 'low'} loading={priority ? 'eager' : 'lazy'} alt={p.name + ' website'} />
       {clip && <video src={p.video} muted autoPlay playsInline loop aria-hidden="true"
         onPlaying={e => e.currentTarget.classList.add('visible')} />}
     </div>

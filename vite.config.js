@@ -17,4 +17,5 @@ const base = hasCustomDomain
 export default defineConfig({
   base,
   plugins: [react()],
+  build: { cssCodeSplit: false },
 })
