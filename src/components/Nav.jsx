@@ -1,99 +1,73 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import Arrow from './Icon';
 import Logo from './Logo';
-import { useLenis } from './SmoothScroll';
 import { nav, site } from '../data/site';
 import './Nav.css';
 
 export default function Nav() {
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const lenis = useLenis();
-  const location = useLocation();
+  const toggle = useRef(null);
+  const header = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menu on route change
-  useEffect(() => setOpen(false), [location.pathname]);
-
-  // Lock scroll while the mobile menu is open
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    if (!lenis) return;
-    if (open) lenis.stop();
-    else lenis.start();
-  }, [open, lenis]);
+    if (!open) return;
+    const wide = matchMedia('(min-width: 761px)');
+    const close = () => setOpen(false);
+    const trap = event => {
+      if (event.key === 'Escape') {
+        close();
+        toggle.current.focus();
+      }
+      if (event.key !== 'Tab') return;
+      const links = header.current.querySelectorAll('a,button');
+      const start = links[0];
+      const end = links[links.length - 1];
+      if (document.activeElement === (event.shiftKey ? start : end)) {
+        event.preventDefault();
+        (event.shiftKey ? end : start).focus();
+      }
+    };
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', trap);
+    wide.addEventListener('change', close);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', trap);
+      wide.removeEventListener('change', close);
+    };
+  }, [open]);
 
-  const isHome = location.pathname === '/';
-
+  const dark = pathname === '/' && !scrolled && !open;
+  const links = nav.map(({ to, label }) => <NavLink to={to} key={to}>{label}</NavLink>);
   return (
-    <header className={`nav ${isHome ? 'nav--home' : ''} ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <div className="nav__inner container">
-        <Link to="/" className="nav__logo" aria-label="Lovelace home">
-          <Logo />
-        </Link>
-
-        <nav className="nav__links" aria-label="Primary">
-          {nav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => `nav__link ${isActive ? 'is-active' : ''}`}
-            >
-              <span className="nav__link-idx mono">{item.index}</span>
-              <span className="nav__link-label">{item.label}</span>
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="nav__actions">
-          <Link to="/contact" className="btn nav__cta">
-            Start a project
-            <span className="btn__dot" />
-          </Link>
-          <button
-            className="nav__burger"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span />
-            <span />
-          </button>
-        </div>
+    <header ref={header} className={'nav' + (scrolled ? ' nav--fixed' : '')}
+      data-theme={dark ? 'dark' : 'light'} onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
+      <div className="container nav__inner">
+        <Link to="/" aria-label="Lovelace home"><Logo /></Link>
+        <nav className="nav__links" aria-label="Primary">{links}</nav>
+        <Link to="/contact" className="btn nav__cta">Start a project <Arrow /></Link>
+        <button type="button" ref={toggle} className="nav__burger"
+          aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
+          aria-controls="menu" onClick={() => setOpen(!open)}>
+          <span /><span />
+        </button>
       </div>
-
-      {/* Mobile / overlay menu */}
-      <div className="nav__overlay" aria-hidden={!open}>
-        <div className="nav__overlay-inner container">
-          <ul className="nav__overlay-list">
-            {nav.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} className="nav__overlay-link">
-                  <span className="mono">{item.index}</span>
-                  <span>{item.label}</span>
-                </NavLink>
-              </li>
-            ))}
-            <li>
-              <NavLink to="/" className="nav__overlay-link">
-                <span className="mono">00</span>
-                <span>Home</span>
-              </NavLink>
-            </li>
-          </ul>
-          <div className="nav__overlay-foot">
-            <span className="mono">Start a project</span>
-            <a href={`mailto:${site.email}`} className="nav__overlay-mail">
-              {site.email}
-            </a>
-          </div>
-        </div>
-      </div>
+      <nav id="menu" className="nav__menu container" aria-label="Mobile" hidden={!open}>
+        {links}
+        <NavLink to="/contact">Contact</NavLink>
+        <a className="link" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
+      </nav>
     </header>
   );
 }

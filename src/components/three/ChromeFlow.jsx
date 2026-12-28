@@ -2,78 +2,51 @@ import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils } from 'three';
 
-/**
- * The home-page object is deliberately a product-like sculpture rather than
- * decoration. Cursor movement changes its attitude, while scrolling moves it
- * out of the way as the story enters the page.
- */
-export default function ChromeFlow({ reduced = false }) {
+// The first frame is also the still used when motion or WebGL is unavailable.
+export default function ChromeFlow({ playing, onReady }) {
   const rig = useRef();
   const sculpture = useRef();
   const ring = useRef();
   const satellite = useRef();
   const pointer = useRef({ x: 0, y: 0 });
-  const base = useRef({ scale: 1, x: 1.45, y: 0.1 });
+  const time = useRef(0);
+  const ready = useRef(false);
 
   useEffect(() => {
-    const setBase = () => {
-      const mobile = window.innerWidth < 760;
-      const portrait = window.innerHeight > window.innerWidth;
-      base.current = mobile
-        ? { scale: portrait ? 0.34 : 0.54, x: 0.38, y: portrait ? 1.0 : 0.5 }
-        : { scale: 1, x: 1.45, y: 0.1 };
-    };
-
+    if (!playing) return;
     const onMove = (event) => {
-      pointer.current.x = (event.clientX / window.innerWidth) * 2 - 1;
-      pointer.current.y = -(event.clientY / window.innerHeight) * 2 + 1;
+      if (event.pointerType !== 'mouse') return;
+      pointer.current.x = 2 * event.clientX / window.innerWidth - 1;
+      pointer.current.y = 1 - 2 * event.clientY / window.innerHeight;
     };
-
-    setBase();
-    window.addEventListener('resize', setBase);
     window.addEventListener('pointermove', onMove, { passive: true });
-    return () => {
-      window.removeEventListener('resize', setBase);
-      window.removeEventListener('pointermove', onMove);
-    };
-  }, []);
+    return () => window.removeEventListener('pointermove', onMove);
+  }, [playing]);
 
-  useFrame((state) => {
-    const elapsed = state.clock.elapsedTime;
-    const heroProgress = Math.min(window.scrollY / (window.innerHeight * 0.92), 1);
-    const drift = reduced ? 0 : Math.sin(elapsed * 0.42) * 0.08;
-
-    if (rig.current) {
-      const targetX = base.current.x + pointer.current.x * 0.28 + heroProgress * 1.2;
-      const targetY = base.current.y + pointer.current.y * 0.2 + drift + heroProgress * 0.56;
-      rig.current.position.x = MathUtils.lerp(rig.current.position.x, targetX, 0.052);
-      rig.current.position.y = MathUtils.lerp(rig.current.position.y, targetY, 0.052);
-
-      const scale = base.current.scale * MathUtils.lerp(1, 0.62, heroProgress);
-      rig.current.scale.setScalar(MathUtils.lerp(rig.current.scale.x, scale, 0.06));
-      rig.current.rotation.y = MathUtils.lerp(
-        rig.current.rotation.y,
-        pointer.current.x * 0.34 + heroProgress * 0.72,
-        0.05,
-      );
-      rig.current.rotation.x = MathUtils.lerp(rig.current.rotation.x, -pointer.current.y * 0.18, 0.05);
+  useFrame((_, delta) => {
+    if (!ready.current) {
+      ready.current = true;
+      requestAnimationFrame(onReady);
     }
-
-    if (sculpture.current) {
-      sculpture.current.rotation.z = elapsed * 0.11;
-      sculpture.current.rotation.x = elapsed * 0.07;
-    }
-    if (ring.current) ring.current.rotation.z = -elapsed * 0.18;
-    if (satellite.current) {
-      satellite.current.position.x = Math.cos(elapsed * 0.5) * 1.8;
-      satellite.current.position.y = Math.sin(elapsed * 0.5) * 1.1;
-      satellite.current.rotation.x = elapsed * 0.36;
-      satellite.current.rotation.y = elapsed * 0.2;
-    }
+    if (!playing) return;
+    const dt = Math.min(delta, 1 / 24);
+    time.current += dt;
+    const t = time.current;
+    const { x, y } = pointer.current;
+    rig.current.rotation.y = MathUtils.damp(rig.current.rotation.y, x * .25, 3, dt);
+    rig.current.rotation.x = MathUtils.damp(rig.current.rotation.x, -y * .16, 3, dt);
+    rig.current.position.y = Math.sin(t * .46) * .055;
+    sculpture.current.rotation.z = t * .095;
+    sculpture.current.rotation.x = t * .062;
+    ring.current.rotation.z = -t * .18;
+    satellite.current.position.x = Math.cos(t * .5) * 1.8;
+    satellite.current.position.y = Math.sin(t * .5) * 1.1;
+    satellite.current.rotation.x = t * .36;
+    satellite.current.rotation.y = t * .2;
   });
 
   return (
-    <group ref={rig} position={[1.45, 0.1, 0]}>
+    <group ref={rig} scale={0.91}>
       <group ref={sculpture}>
         <mesh rotation={[0.5, -0.3, 0.1]} castShadow>
           <torusKnotGeometry args={[1.02, 0.3, 240, 32, 2, 3]} />

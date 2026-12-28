@@ -183,7 +183,7 @@
   padding-bottom: 3px;
   border-bottom: 1px solid var(--pd-line);
   color: var(--pd-ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -250,8 +250,6 @@
 
 /* The rings hold still the moment the record is paused, like a
    lifted needle. Same answer for anyone who asked for less motion. */
-@media (prefers-reduced-motion: reduce) {
-  .rangoli-card .rg-ring {
-    animation: none !important;
-  }
-}
+.pattern:not(.turning) .rg-ring { animation-play-state: paused; }
+.pattern.turning .rg-ring { animation-name: rangoli-turn !important; animation-duration: var(--spin,40s) !important; animation-iteration-count: infinite !important; animation-timing-function: linear !important; }
+.pattern.turning .rg-ring--rev { animation-direction: reverse !important; }

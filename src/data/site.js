@@ -12,80 +12,43 @@ export const site = {
   est: '2024',
   locations: ['London', 'Dubai', 'India'],
   ...businessContact,
-  phone: '+44 00 0000 0000', // TODO: replace with real number
-  tagline: 'Design that works.',
-  manifesto:
-    'We design websites, brands and digital products. Design and development happen under one roof, so the work looks good, loads quickly and is easy to use.',
 };
 
 export const nav = [
-  { label: 'Studio', to: '/about', index: '01' },
-  { label: 'Work', to: '/work', index: '02' },
-  { label: 'Services', to: '/services', index: '03' },
-  { label: 'Contact', to: '/contact', index: '04' },
+  { label: 'Work', to: '/work' },
+  { label: 'Studio', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Notes', to: '/notes' },
 ];
 
 /* ---------- Services ---------- */
 export const services = [
   {
     id: 'web',
-    index: '01',
-    title: 'Web Design & Development',
-    short: 'Sites & web apps',
-    summary:
-      'We design and build custom websites and web apps. Each project is planned, designed, coded and tested by our own team.',
-    points: [
-      'Website strategy and UI/UX',
-      'Headless and full stack development',
-      'Speed and Core Web Vitals',
-      'Accessibility and WCAG',
-    ],
-    deliverables: ['Marketing sites', 'Web apps', 'Dashboards', 'CMS integration'],
-  },
-  {
-    id: '3d',
-    index: '02',
-    title: '3D / WebGL & Animation',
-    short: '3D web & motion',
-    summary:
-      'We use 3D, WebGL and motion when they help tell the story. The experience stays clear and fast on everyday devices.',
-    points: [
-      'Three.js / React Three Fiber',
-      'Animation tied to scrolling and cursor movement',
-      'Product & brand configurators',
-      'GSAP motion systems',
-    ],
-    deliverables: ['3D landing pages', 'Interactive stories', 'WebGL effects', 'Configurators'],
+    title: 'Websites & digital products',
+    summary: 'A customer looking for a vet and a registrar checking a fee payment need very different screens. We start with the task, then draw the shortest route through it.',
+    scope: 'Website design, development, content management and web apps',
+    example: ['Digithrive Institute', '/work/digithrive', 'cohort'],
   },
   {
     id: 'brand',
-    index: '03',
-    title: 'Branding, Logo & Identity',
-    short: 'Brand systems',
-    summary:
-      'We create names, logos and visual identities that work across websites, social media, print and everything in between.',
-    points: [
-      'Logo & visual identity',
-      'Type & colour systems',
-      'Brand guidelines',
-      'Art direction',
-    ],
-    deliverables: ['Logo suites', 'Identity systems', 'Guidelines', 'Collateral'],
+    title: 'Visual identity',
+    summary: 'We try the lettering where it will live. For a cycling brand, that meant finding a wordmark you could still read on a sticker stuck to a frame bag.',
+    scope: 'Naming, logos, typography, colour and brand guidelines',
+    example: ['KERBOLT', '/work/kerbolt', 'kerbolt'],
+  },
+  {
+    id: '3d',
+    title: '3D & motion',
+    summary: 'We build scenes you can explore in a browser. For Petvet Care, we put the animals in a courtyard so you could see at a glance that the vet makes house calls.',
+    scope: '3D websites, WebGL, product configurators and animation',
+    example: ['Petvet Care', '/work/petvet', 'courtyard'],
   },
   {
     id: 'grow',
-    index: '04',
-    title: 'SEO, Marketing & Online Stores',
-    short: 'Growth & stores',
-    summary:
-      'We build online stores, improve search visibility and use clear reporting to see what is working.',
-    points: [
-      'Technical and on page SEO',
-      'Shopify and online stores',
-      'Analytics and conversion reviews',
-      'Content and campaigns',
-    ],
-    deliverables: ['Online stores', 'SEO programs', 'Landing pages', 'Audits'],
+    title: 'Online shops & search',
+    summary: 'We plan how people find a product, compare options and check out on a phone. If you already have a shop, we can review where orders fall through.',
+    scope: 'Shopify, technical SEO, analytics and campaign pages',
   },
 ];
 
@@ -209,23 +172,23 @@ export const projects = [
 export const process = [
   {
     step: '01',
-    title: 'Learn',
-    body: 'We start by learning about your business, your customers and the problem you want to solve.',
+    title: 'The conversation',
+    body: 'Show us how someone uses your site today, or how you handle an enquiry without one. We’ll agree on what needs to change and send you a scope, a fee and a timetable.',
   },
   {
     step: '02',
-    title: 'Plan',
-    body: 'We agree on the content, page structure, visual direction and technical approach before production begins.',
+    title: 'The first sketch',
+    body: 'We put your words and images on a few key screens. You can see what comes first, try the navigation and tell us what feels wrong before we build the rest.',
   },
   {
     step: '03',
-    title: 'Build',
-    body: 'Our designers and developers work together, so important decisions do not get lost between teams.',
+    title: 'A working version',
+    body: 'We send you a private preview. Try it on your phone. Ask a colleague to find a product or book a visit. We use what you both notice to refine the build.',
   },
   {
     step: '04',
-    title: 'Test',
-    body: 'Before launch, we check speed, accessibility, security and the small details across phones and computers.',
+    title: 'Launch',
+    body: 'We check forms, links, keyboard navigation and load times across devices. Once you approve the site, we publish it and walk you through making updates.',
   },
 ];
 
@@ -244,11 +207,9 @@ export const founder = {
   short: 'Founder',
   photo: import.meta.env.BASE_URL + 'founder.jpg', // resolves at any base (GitHub Pages subfolder or root); place file at public/founder.jpg
   // Pulled from public profiles. Verify or edit before launch.
-  headline: 'A designer and engineer who still likes to get into the details.',
   bio: [
-    'Lovepreet Singh is a technology entrepreneur and the Founder and Managing Director of Five Rivers Inc. The group works across cybersecurity, AI and IoT, with offices in India, London and Dubai. He started Lovelace to bring design and development together in one studio.',
-    'He wrote his first code at six, made his first website at ten and started his first company at fifteen. His work has since included cybersecurity research and support for public agencies on more than 15 digital forensics cases. His profile also lists recognition from Microsoft and Guinness World Records.',
-    'According to the founder profile published by Lovelace, Lovepreet Singh’s estimated net worth is ₹30 crore as of July 2026.',
+    'Lovepreet made his first website at ten. His early work in cybersecurity taught him to look closely at what happens behind a screen.',
+    'In 2024 he founded Lovelace, a studio where the people drawing the pages also have a hand in how they work. He is also the founder and managing director of Five Rivers Inc.',
   ],
   netWorth: {
     value: '₹30 crore',

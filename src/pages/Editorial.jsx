@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import Arrow from '../components/Icon';
+import RangoliCard from '../components/RangoliCard';
 import { Link, useParams } from 'react-router-dom';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { process } from '../data/site';
@@ -7,8 +10,8 @@ import Missing from './Missing';
 function ChapterEnd({ to, label }) {
   return (
     <div className="chapter-end">
-      <span>Continue</span>
-      <Link to={to}>{label}</Link>
+      <span>Up next</span>
+      <Link to={to}>{label} <Arrow direction="right" /></Link>
     </div>
   );
 }
@@ -29,10 +32,10 @@ const questions = [
 export function Brief() {
   return (
     <article className="studio-detail content">
-      <h1 className="display">The brief.</h1>
+      <h1 className="display">The brief</h1>
       <div className="reading-head">
-        <h2>Three questions before the first sketch.</h2>
-        <p>These are the questions we would bring to our first conversation.</p>
+        <p className="lead">A few rough answers will give us enough to start a conversation.</p>
+        <Link className="link" to="/contact">Send your brief <Arrow direction="right" /></Link>
       </div>
       <div className="disclosures">
         {questions.map(([q, a], i) => (
@@ -49,15 +52,12 @@ export function Brief() {
 export function Method() {
   return (
     <article className="studio-detail content">
-      <h1 className="display">Method.</h1>
-      <div className="reading-head">
-        <h2>From a conversation to a working site.</h2>
-      </div>
+      <h1 className="display">How we work</h1>
       <ol className="steps">
         {process.map((s) => (
           <li key={s.step}>
             <span>{s.step}</span>
-            <h3>{s.title}</h3>
+            <h2>{s.title}</h2>
             <p>{s.body}</p>
           </li>
         ))}
@@ -69,10 +69,7 @@ export function Method() {
 export function Notes() {
   return (
     <section className="studio-detail content">
-      <h1 className="display">Studio notes.</h1>
-      <div className="work-preface">
-        <p>Decisions from inside our projects.</p>
-      </div>
+      <h1 className="display">Studio notes</h1>
       <div className="notes-list">
         {notes.map((n) => {
           const p = caseStudies.find((c) => c.id === n.project);
@@ -83,6 +80,7 @@ export function Notes() {
                 <span>{n.subject}</span>
                 <h2>{n.title}</h2>
               </div>
+              <Arrow direction="right" />
             </Link>
           );
         })}
@@ -92,28 +90,37 @@ export function Notes() {
 }
 export function Note() {
   const { id } = useParams();
+  const [turning, setTurning] = useState(false);
   const note = notes.find((n) => n.id === id);
   if (!note) return <Missing />;
   const p = caseStudies.find((c) => c.id === note.project);
   return (
     <article className="studio-detail content note">
       <Link className="backlink" to="/notes">
-        All notes
+        <Arrow direction="left" /> All notes
       </Link>
       <div className="note-layout">
         <div>
           <p className="note-subject">{note.subject}</p>
-          <h1>{note.title}.</h1>
+          <h1>{note.title}</h1>
           {note.body.map((t) => (
             <p key={t}>{t}</p>
           ))}
           <Link className="btn" to={'/work/' + p.id}>View {p.name}</Link>
         </div>
-        <ProjectArtwork
-          kind={'tile-' + p.hero}
-          alt={p.name + ' project artwork'}
-          priority
-        />
+        {p.id === 'purani-dhun' ? (
+          <figure className="note-rangoli">
+            <div className={turning ? 'pattern turning' : 'pattern'}><RangoliCard /></div>
+            <figcaption className="small">
+              <span>One pattern from the collection</span>
+              <button className="link" onClick={() => setTurning(!turning)}>
+                {turning ? 'Pause' : 'Turn the rings'}
+              </button>
+            </figcaption>
+          </figure>
+        ) : (
+          <ProjectArtwork kind="tile-courtyard" alt="Illustrated courtyard on Petvet Care’s website" priority />
+        )}
       </div>
     </article>
   );

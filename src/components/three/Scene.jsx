@@ -1,6 +1,6 @@
 import { Component, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer } from '@react-three/drei';
 import ChromeFlow from './ChromeFlow';
 
 // Keep the homepage usable when a device cannot initialise WebGL.
@@ -11,23 +11,27 @@ export default class Scene extends Component {
     return { unavailable: true };
   }
 
+  componentDidCatch() {
+    this.props.onUnavailable();
+  }
+
   render() {
-    return this.state.unavailable ? null : <StudioCanvas />;
+    return this.state.unavailable ? null : <StudioCanvas {...this.props} />;
   }
 }
 
-function StudioCanvas() {
-  const reduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+function StudioCanvas({ playing, onReady, onUnavailable }) {
   return (
     <Canvas
       className="scene-canvas"
-      dpr={[1, 1.7]}
+      frameloop={playing ? 'always' : 'demand'}
+      dpr={[1, 1.6]}
       camera={{ position: [0, 0, 6.5], fov: 37 }}
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-      onCreated={({ gl }) => gl.setClearColor('#111217', 1)}
+      gl={{ antialias: true, alpha: false, powerPreference: 'default' }}
+      onCreated={({ gl }) => {
+        gl.setClearColor('#111217', 1);
+        gl.domElement.addEventListener('webglcontextlost', onUnavailable, { once: true });
+      }}
     >
       <Suspense fallback={null}>
         <ambientLight intensity={0.42} />
@@ -35,7 +39,7 @@ function StudioCanvas() {
         <directionalLight position={[-5, 1, 2]} intensity={2.2} color="#3f51d7" />
         <pointLight position={[2, -2, 2]} intensity={12} distance={8} color="#b8c4ff" />
 
-        <ChromeFlow reduced={reduced} />
+        <ChromeFlow playing={playing} onReady={onReady} />
 
         <Environment resolution={128} frames={1}>
           <Lightformer form="rect" intensity={6} position={[0, 5, 3]} scale={[9, 4, 1]} color="#ffffff" />
@@ -43,15 +47,6 @@ function StudioCanvas() {
           <Lightformer form="rect" intensity={2.8} position={[5, -1, 2]} scale={[4, 7, 1]} color="#ff6b4a" />
           <Lightformer form="ring" intensity={2.4} position={[2, 2, -1]} scale={3} color="#b8c4ff" />
         </Environment>
-
-        <ContactShadows
-          position={[0, -2.25, 0]}
-          opacity={0.38}
-          scale={14}
-          blur={2.8}
-          far={4.8}
-          color="#000000"
-        />
       </Suspense>
     </Canvas>
   );

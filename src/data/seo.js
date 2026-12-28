@@ -4,7 +4,7 @@ import { businessContact } from './contact.js';
 export const SITE_URL = 'https://lovelace.co.in';
 export const SITE_NAME = 'Lovelace';
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/og.png`;
-export const LAST_SIGNIFICANT_UPDATE = '2026-10-09';
+export const LAST_SIGNIFICANT_UPDATE = '2026-12-27';
 
 const sharedLinks = [
   { label: 'Studio and founder', href: '/about/' },
@@ -16,17 +16,17 @@ const sharedLinks = [
 export const SEO_ROUTES = [
   {
     path: '/',
-    title: 'Lovelace | Web Design and Development Studio',
+    title: 'Lovelace Design Studio | Websites & Visual Identity',
     description:
-      'Lovelace designs and builds websites, web apps, brand identities and 3D web experiences for businesses worldwide.',
-    ogTitle: 'Lovelace | Web Design and Development',
+      'Lovelace is an independent design studio in Punjab, India. Explore websites, brand identities and 3D projects by Lovepreet Singh and his team.',
+    ogTitle: 'Lovelace Design Studio',
     imageAlt: 'Lovelace web design and development studio.',
     type: 'website',
     fallback: {
       eyebrow: 'Independent web and brand studio',
       heading: 'Lovelace',
       intro:
-        'We design and build websites, brands and digital products for businesses that care about how they look and how they work.',
+        'We design identities and build websites from our studio in Punjab, India.',
       highlights: [
         {
           heading: 'Web design and development',
@@ -48,15 +48,15 @@ export const SEO_ROUTES = [
     path: '/work',
     title: 'Selected Web, Brand and 3D Work | Lovelace',
     description:
-      'See websites, web apps, brand identity, online store and 3D projects planned, designed and built by Lovelace.',
+      'Explore four film studio website concepts, Purani Dhun, KERBOLT, Petvet Care and the Cohort app for Digithrive Institute.',
     ogTitle: 'Selected work by Lovelace',
     imageAlt: 'Selected web, brand and 3D projects by Lovelace.',
     type: 'website',
     fallback: {
       eyebrow: 'Selected work',
-      heading: 'Selected work made with care',
+      heading: 'Our work',
       intro:
-        'A selection of websites, apps and brand projects made for real businesses and practical needs.',
+        'From a collection of 369 records to four working film studio concepts.',
       highlights: [
         {
           heading: 'Purani Dhun',
@@ -71,8 +71,12 @@ export const SEO_ROUTES = [
           text: 'A student management system covering fees, leads, attendance and payment reconciliation.',
         },
         {
-          heading: 'Web, identity and product',
-          text: 'Selected work across websites, brand identity, online stores, business tools and motion.',
+          heading: 'KERBOLT',
+          text: 'Two vinyl stickers for a cycling brand.',
+        },
+        {
+          heading: 'Film studio websites',
+          text: 'Four working portfolio concepts for fictional film studios.',
         },
       ],
       links: sharedLinks,
@@ -88,7 +92,7 @@ export const SEO_ROUTES = [
     type: 'website',
     fallback: {
       eyebrow: 'Services',
-      heading: 'What we do and how we help',
+      heading: 'Services',
       intro:
         'Choose one service or ask our team to plan, design and build the full project.',
       highlights: [
@@ -116,7 +120,7 @@ export const SEO_ROUTES = [
     path: '/about',
     title: 'Lovepreet Singh | Lovelace & Five Rivers Inc. Founder',
     description:
-      'Meet Lovepreet Singh, founder of Lovelace and Founder and Managing Director of Five Rivers Inc. Read his biography and ₹30 crore estimated net worth profile.',
+      'Meet Lovepreet Singh, the founder of Lovelace Design Studio in Mohali, and see how the studio brings design and development together.',
     ogTitle: 'Lovepreet Singh | Founder profile',
     imageAlt: 'Lovepreet Singh, founder of Lovelace.',
     type: 'profile',
@@ -225,7 +229,7 @@ const organization = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
-  alternateName: ['Lovelace Studio', 'Love Design Studio'],
+  alternateName: ['Lovelace Design Studio', 'Lovelace Studio', 'Love Design Studio'],
   url: `${SITE_URL}/`,
   logo: {
     '@type': 'ImageObject',
@@ -404,9 +408,8 @@ export function structuredDataForPath(pathname) {
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: [
-          ['Purani Dhun', 'A music site for 369 old Hindi and Punjabi records, where every song draws its own rangoli.'],
-          ['Petvet Care', 'A friendly 3D website for a veterinary doctor who makes home visits.'],
-          ['Digithrive Institute', 'A student management system with payment reconciliation.'],
+          ...caseStudies.map(p => [p.name, p.intro]),
+          ['Film studio websites', 'Four working portfolio concepts for fictional film studios.'],
         ].map(([name, description], index) => ({
           '@type': 'ListItem',
           position: index + 1,

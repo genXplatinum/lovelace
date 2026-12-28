@@ -84,7 +84,7 @@ function renderFallback(page) {
     )
     .join('');
 
-  return `<div class="seo-fallback">
+  return `<div class="seo-fallback"${page.path === '/' ? ' data-home' : ''}>
       <a class="seo-fallback__brand" href="/">${SITE_NAME}</a>
       <nav class="seo-fallback__nav" aria-label="Primary">${links}</nav>
       <main>
@@ -108,6 +108,7 @@ function renderDocument(page) {
   return template
     .replace('<!-- SECURITY:BUILD -->', securityMeta)
     .replace(HEAD_PATTERN, renderHead(page))
+    .replace('<!-- HOME:PRELOAD -->', page.path === '/' ? '<link rel="preload" href="/projects/chrome.webp" as="image" fetchpriority="high" />\n    <link rel="preload" href="/fonts/allison.woff2" as="font" type="font/woff2" crossorigin />' : '')
     .replace(ROOT_PATTERN, `<div id="root">${renderFallback(page)}</div>`);
 }
 

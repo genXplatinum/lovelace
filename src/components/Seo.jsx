@@ -46,7 +46,7 @@ export default function Seo({ pathname }) {
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
       document.title = page.title;
-      document.documentElement.lang = 'en';
+      document.documentElement.lang = 'en-GB';
 
       upsertMeta('name', 'description', page.description);
       upsertMeta('name', 'author', 'Lovepreet Singh');

@@ -5,10 +5,10 @@ export const caseStudies = [
     discipline: 'Sticker design',
     hero: 'kerbolt',
     imageAlt: 'KERBOLT lettering on glossy yellow and vermilion vinyl stickers',
-    headline: 'The city doesn’t clock out.',
-    intro: 'A two-colour sticker system for KERBOLT, an urban cycling brand built around the ride home after dark.',
-    brief: 'The ride home deserves as much thought as the ride out. KERBOLT needed a sticker that would work on a frame bag, in a rider welcome pack, or as a marker of a late-night ride.',
-    decision: 'The same sculpted lettering runs across both colourways. Sun Yellow is for the everyday ride kit; Signal Red marks night-ride events and limited drops. A glossy finish and strong black lettering give each sticker presence at small sizes.',
+    headline: 'A sticker for the ride home.',
+    intro: 'Two vinyl stickers for a cycling brand. One goes into every rider’s welcome pack, the other marks a night ride.',
+    brief: 'A KERBOLT sticker has to be recognisable on a moving bike. We had the width of a frame bag to work with, and two different rides to distinguish.',
+    decision: 'We drew the letters wide and kept the gaps tight. Black ink holds the word together on both colours of glossy vinyl. The yellow goes into the kit, the red goes out at night.',
     facts: ['Wordmark adaptation', 'Sticker design', 'Art direction'],
     palette: [
       { name: 'Sun Yellow', use: 'Frame bags and welcome packs', tone: 'yellow' },
@@ -20,6 +20,7 @@ export const caseStudies = [
     name: 'Purani Dhun',
     discipline: 'Music platform',
     hero: 'sleeve',
+    coverAlt: 'A terracotta record sleeve and a black vinyl record for Purani Dhun',
     image: 'purani-screen',
     imageAlt:
       'The Purani Dhun music player with its rangoli and cassette controls',
@@ -40,6 +41,7 @@ export const caseStudies = [
     name: 'Petvet Care',
     discipline: '3D website',
     hero: 'field',
+    coverAlt: 'Petvet Care booklet and an illustration of the courtyard',
     image: 'petvet-screen',
     imageAlt:
       'Petvet Care’s website with its illustrated Mithila courtyard and home-visit information',
@@ -47,7 +49,7 @@ export const caseStudies = [
       'The courtyard scene and the booking route share the first screen.',
     headline: 'A vet who comes to your courtyard.',
     intro:
-      'A home-visit veterinary practice in Darbhanga, Bihar. The site opens where the work happens.',
+      'A home-visit veterinary practice in Darbhanga, Bihar. A scene from a Mithila courtyard leads to a WhatsApp booking.',
     brief:
       'Dr Rajpal Singh travels to the animals he treats. A conventional clinic website would have missed the most important thing about his practice. We started in the courtyard.',
     decision:
@@ -60,13 +62,14 @@ export const caseStudies = [
     name: 'Digithrive Institute',
     discipline: 'Digital product',
     hero: 'cohort',
+    coverAlt: 'Cohort’s blue cover beside a student dashboard',
     image: 'digithrive-screen',
     imageAlt:
       'The Cohort student-management dashboard shown with demonstration data',
     caption: 'Cohort, shown with demonstration records.',
-    headline: 'A clearer view of a school day.',
+    headline: 'One student, one record.',
     intro:
-      'Cohort brings students, attendance and fees into one working space for Digithrive Institute.',
+      'Cohort lets the institute track attendance and reconcile payments against the same student record.',
     brief:
       'An enrolment changes more than the class list. It affects fees, payment plans and attendance. The team needed to see the same student across these daily tasks.',
     decision:

@@ -1,112 +1,92 @@
 import { useState } from 'react';
-import PageHeader from '../components/PageHeader';
-import BusinessAddress from '../components/BusinessAddress';
+import { Link } from 'react-router-dom';
 import { site } from '../data/site';
+import Arrow from '../components/Icon';
+import BusinessAddress from '../components/BusinessAddress';
 import './Contact.css';
 
-const projectTypes = ['Website', '3D / WebGL experience', 'Branding and identity', 'Online store', 'Something else'];
-const budgets = ['Under GBP 5k', 'GBP 5k to 15k', 'GBP 15k to 40k', 'GBP 40k+', 'Not sure yet'];
+const projectTypes = ['Website', 'Visual identity', '3D & motion', 'Online shop', 'Web application', 'Something else'];
 
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: '', email: '', type: projectTypes[0], budget: budgets[0], message: '',
+  const [form, setForm] = useState({ name: '', email: '', type: '', budget: '', message: '' });
+  const [status, setStatus] = useState('');
+  const field = key => ({
+    id: key, name: key, value: form[key],
+    onChange: e => {
+      setStatus('');
+      setForm({ ...form, [key]: e.target.value });
+    },
   });
-  const [sent, setSent] = useState(false);
-  const update = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
+  const draft = [
+    'Hello Lovelace,', '', form.message.trim(), '',
+    form.type && 'Project: ' + form.type,
+    form.budget.trim() && 'Budget: ' + form.budget.trim(),
+    form.name.trim(), form.email,
+  ].filter((line, i) => line || i === 1 || i === 3).join('\n');
 
-  const submit = (event) => {
+  const prepare = async event => {
     event.preventDefault();
-    const subject = encodeURIComponent(`New project enquiry: ${form.name || 'Lovelace'}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nProject type: ${form.type}\nBudget: ${form.budget}\n\n${form.message}`,
-    );
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    if (event.nativeEvent.submitter?.value === 'copy') {
+      try {
+        await navigator.clipboard.writeText(draft);
+        setStatus('copied');
+      } catch {
+        setStatus('manual');
+      }
+      return;
+    }
+    const subject = encodeURIComponent('Project enquiry from ' + form.name.trim());
+    setStatus('draft');
+    window.location.href = 'mailto:' + site.email + '?subject=' + subject + '&body=' + encodeURIComponent(draft);
   };
 
   return (
-    <>
-      <PageHeader
-        index="04"
-        label="Contact"
-        title={<>Tell us about<br /><em>your project.</em></>}
-        intro="Share a few details about what you need. We normally reply within two working days."
-        meta={[
-          { k: 'Email', v: site.email },
-          { k: 'Studios', v: site.locations.join(' / ') },
-          { k: 'Response', v: 'Within two working days' },
-        ]}
-      />
-
-      <section className="contact-page section">
-        <div className="container contact-page__grid">
-          <div className="contact-page__intro">
-            <p className="eyebrow">Start here</p>
-            <h2>What are you hoping to make?</h2>
-            <p>A clear brief helps, but it is fine if the idea is still taking shape.</p>
-          </div>
-
-          <div className="contact-page__form-wrap">
-            {sent ? (
-              <div className="contact-sent">
-                <span className="mono">Message prepared</span>
-                <h2>Your email is ready to send.</h2>
-                <p>Your email app should have opened with the project details. If it did not, use the address below.</p>
-                <a href={`mailto:${site.email}`} className="link">{site.email} <span className="link__arrow">↗</span></a>
-              </div>
-            ) : (
-              <form className="contact-form" onSubmit={submit}>
-                <div className="contact-form__field">
-                  <label htmlFor="name" className="mono">Name</label>
-                  <input id="name" required value={form.name} onChange={update('name')} placeholder="Your name" />
-                </div>
-                <div className="contact-form__field">
-                  <label htmlFor="email" className="mono">Email</label>
-                  <input id="email" type="email" required value={form.email} onChange={update('email')} placeholder="you@company.com" />
-                </div>
-                <div className="contact-form__field">
-                  <label htmlFor="type" className="mono">Project type</label>
-                  <select id="type" value={form.type} onChange={update('type')}>
-                    {projectTypes.map((type) => <option key={type}>{type}</option>)}
-                  </select>
-                </div>
-                <div className="contact-form__field">
-                  <label htmlFor="budget" className="mono">Budget</label>
-                  <select id="budget" value={form.budget} onChange={update('budget')}>
-                    {budgets.map((budget) => <option key={budget}>{budget}</option>)}
-                  </select>
-                </div>
-                <div className="contact-form__field contact-form__field--full">
-                  <label htmlFor="message" className="mono">What are you building?</label>
-                  <textarea id="message" required rows="6" value={form.message} onChange={update('message')} placeholder="Tell us about the idea, the problem and what a good result would look like." />
-                </div>
-                <button type="submit" className="btn">Prepare enquiry <span className="btn__dot" /></button>
-              </form>
-            )}
-          </div>
-
-          <aside className="contact-page__aside" data-theme="dark">
-            <div>
-              <span className="mono">Write directly</span>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            </div>
-            <div>
-              <span className="mono">Studios</span>
-              <p>{site.locations.join(' / ')}</p>
-            </div>
-            <div>
-              <span className="mono">Business address</span>
-              <BusinessAddress id="business-address" />
-            </div>
-            <div>
-              <span className="mono">Elsewhere</span>
-              {site.social.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label} ↗</a>
-              ))}
-            </div>
-          </aside>
+    <div className="container contact">
+      <h1>Start a project</h1>
+      <div className="contact__grid">
+        <div className="contact__intro">
+          <p className="lead">What would you like to make?</p>
+          <p>A few lines are enough. Send a link to your current site or tell us where you’re stuck. You can write in English, Hindi or Punjabi.</p>
+          <a className="contact__email" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
+          <p className="small">We usually reply within two working days.</p>
+          <BusinessAddress id="business-address" />
+          <Link to="/the-brief" className="link">Help with your brief <Arrow direction="right" /></Link>
         </div>
-      </section>
-    </>
+        <form className="enquiry" onSubmit={prepare}>
+          <label htmlFor="name">Your name
+            <input {...field('name')} autoComplete="name" required maxLength={100} pattern=".*\S.*" />
+          </label>
+          <label htmlFor="email">Email address
+            <input {...field('email')} type="email" autoComplete="email" required maxLength={240} />
+          </label>
+          <label htmlFor="type">Project
+            <select {...field('type')}>
+              <option value="">Still deciding</option>
+              {projectTypes.map(type => <option key={type}>{type}</option>)}
+            </select>
+          </label>
+          <label htmlFor="budget">Budget (optional)
+            <input {...field('budget')} placeholder="Amount and currency" maxLength={90} />
+          </label>
+          <label htmlFor="message">A little about the project
+            <textarea {...field('message')} rows="5" required maxLength={2500}
+              onInput={event => event.target.setCustomValidity(event.target.value.trim() ? '' : 'Please add a few words about the project.')} />
+          </label>
+          <div className="enquiry__actions">
+            <button type="submit" value="email" className="btn">Open email draft <Arrow /></button>
+            <button type="submit" value="copy" className="link">Copy enquiry</button>
+          </div>
+          <div className="enquiry__status small" role="status">
+            {!status && 'You’ll review and send the message in your email app.'}
+            {status === 'draft' && 'Send the draft in your email app. If it didn’t open, copy your enquiry and email it to ' + site.email + '.'}
+            {status === 'copied' && 'Copied. Paste the enquiry into an email to ' + site.email + '.'}
+            {status === 'manual' && <>
+              Select and copy the text below, then email it to {site.email}.
+              <textarea readOnly aria-label="Your enquiry" rows="6" value={draft} onFocus={e => e.target.select()} />
+            </>}
+          </div>
+        </form>
+      </div>
+    </div>
   );
 }

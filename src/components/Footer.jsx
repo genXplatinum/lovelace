@@ -1,94 +1,49 @@
-import { Link } from 'react-router-dom';
-import { Mark } from './Logo';
-import { useLenis } from './SmoothScroll';
-import { site, nav, services } from '../data/site';
+import { Link, useLocation } from 'react-router-dom';
+import { nav, site } from '../data/site';
 import BusinessAddress from './BusinessAddress';
+import Arrow from './Icon';
+import Logo from './Logo';
 import './Footer.css';
 
 export default function Footer() {
-  const lenis = useLenis();
-  const year = new Date().getFullYear();
-
-  const toTop = () => {
-    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+  const { pathname } = useLocation();
   return (
     <footer className="footer" data-theme="dark">
       <div className="container">
-        {/* CTA */}
-        <div className="footer__cta">
-          <span className="eyebrow">Have a project in mind?</span>
-          <h2 className="footer__cta-title">
-            Let’s talk <span className="italic">about it.</span>
-          </h2>
-          <a href={`mailto:${site.email}`} className="footer__mail" data-cursor>
-            {site.email}
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 19L19 5M19 5H8M19 5V16" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
+        {!pathname.startsWith('/contact') && (
+          <div className="footer__hello">
+            <p>Have a project in mind?</p>
+            <a href={'mailto:' + site.email}>{site.email} <Arrow /></a>
+          </div>
+        )}
+        <div className="footer__columns">
+          <div>
+            <Link to="/" aria-label="Lovelace home"><Logo /></Link>
+            <BusinessAddress className="small" />
+          </div>
+          <nav aria-label="Explore">
+            {nav.map(({ label, to }) => <Link key={to} to={to}>{label}</Link>)}
+          </nav>
+          <nav aria-label="Working together">
+            <Link to="/the-brief">The brief</Link>
+            <Link to="/method">How we work</Link>
+            <Link to="/contact">Contact</Link>
+          </nav>
+          <div>
+            {site.social.map(({ label, href }) =>
+              <a key={href} href={href} target="_blank" rel="noreferrer">{label} <Arrow /></a>
+            )}
+          </div>
+        </div>
+        <div className="footer__base small">
+          <span>© {new Date().getFullYear()} Lovelace Design Studio</span>
+          <a className="footer__films" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
+            Film portfolios <Arrow />
           </a>
-        </div>
-
-        <hr className="hairline" />
-
-        {/* Columns */}
-        <div className="footer__grid">
-          <div className="footer__brand">
-            <Mark size={32} />
-            <p className="footer__tag">
-              {site.short} designs and builds websites, web apps and brand identities.
-            </p>
-            <BusinessAddress className="footer__address" />
-          </div>
-
-          <nav className="footer__col" aria-label="Pages">
-            <span className="mono footer__col-head">Pages</span>
-            <Link to="/" className="footer__link">Home</Link>
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="footer__link">{n.label}</Link>
-            ))}
-            <Link to="/the-brief" className="footer__link">The brief</Link>
-            <Link to="/method" className="footer__link">Method</Link>
-            <Link to="/notes" className="footer__link">Studio notes</Link>
-            <a className="footer__link footer__films" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
-              Film portfolios
-            </a>
-          </nav>
-
-          <nav className="footer__col" aria-label="Services">
-            <span className="mono footer__col-head">Services</span>
-            {services.map((s) => (
-              <Link key={s.id} to="/services" className="footer__link">{s.short}</Link>
-            ))}
-          </nav>
-
-          <div className="footer__col" aria-label="Connect">
-            <span className="mono footer__col-head">Connect</span>
-            {site.social.map((s) => (
-              <a key={s.label} href={s.href} className="footer__link" target="_blank" rel="noreferrer">
-                {s.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="footer__col footer__studios">
-            <span className="mono footer__col-head">Studios</span>
-            {site.locations.map((l) => (
-              <span key={l} className="footer__link footer__link--static">{l}</span>
-            ))}
-          </div>
-        </div>
-
-        {/* Colophon */}
-        <div className="footer__colophon">
-          <span className="mono">© {year} {site.name}</span>
-          <span className="mono footer__colophon-mid">Designed and built by Lovelace · 51.5074° N</span>
-          <button className="link footer__top" onClick={toTop}>
-            Back to top
-            <span className="link__arrow">↑</span>
-          </button>
+          <button onClick={() => {
+            document.getElementById('main')?.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+          }}>Back to top <Arrow direction="up" /></button>
         </div>
       </div>
     </footer>

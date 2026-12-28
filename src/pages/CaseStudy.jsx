@@ -1,23 +1,25 @@
 import { Link, useParams } from 'react-router-dom';
-import { caseStudies } from '../data/edition';
+import { caseStudies, notes } from '../data/edition';
 import { ProjectArtwork, RichImage } from '../components/ProjectArtwork';
+import Arrow from '../components/Icon';
 import Missing from './Missing';
 
 export function CaseStudy() {
   const { id } = useParams();
   const i = caseStudies.findIndex((p) => p.id === id);
   if (i < 0) return <Missing />;
+  const note = notes.find(n => n.project === id);
   const p = caseStudies[i],
     next = caseStudies[(i + 1) % caseStudies.length];
   return (
     <article className="studio-detail case-page">
       <div className="content">
         <Link to="/work" className="backlink">
-          All projects
+          <Arrow direction="left" /> All projects
         </Link>
         <h1 className="case-name">{p.name}</h1>
         <div className="case-intro">
-          <p>{p.headline}</p>
+          <p className="lead">{p.headline}</p>
           <span>{p.discipline} / 2026</span>
         </div>
       </div>
@@ -25,7 +27,7 @@ export function CaseStudy() {
         <ProjectArtwork
           kind={'cover-' + p.hero}
           sizes="100vw"
-          alt={p.imageAlt || p.name + ' project cover'}
+          alt={p.coverAlt || p.imageAlt || p.name + ' project cover'}
           priority critical
         />
       </div>
@@ -50,7 +52,7 @@ export function CaseStudy() {
               target="_blank"
               rel="noreferrer"
             >
-              Visit website
+              Visit website <Arrow />
             </a>
           )}
         </aside>
@@ -58,13 +60,11 @@ export function CaseStudy() {
       {p.palette ? (
         <section className="case-palette content" aria-labelledby="colourways">
           <div className="case-palette-lead">
-            <span>KERBOLT / APPLICATIONS</span>
-            <h2 id="colourways">Two colours. One signature.</h2>
+            <h2 id="colourways">The two print runs</h2>
           </div>
           <div className="case-swatches">
-            {p.palette.map(({ name, use, tone }, index) => (
+            {p.palette.map(({ name, use, tone }) => (
               <article key={tone} className={'case-swatch swatch-' + tone}>
-                <span>0{index + 1} / KERBOLT</span>
                 <h3>{name}</h3>
                 <p>{use}</p>
               </article>
@@ -77,9 +77,15 @@ export function CaseStudy() {
           <figcaption>{p.caption}</figcaption>
         </figure>
       )}
+      {note && (
+        <div className="content case-note">
+          <span>From the studio notes</span>
+          <Link to={'/notes/' + note.id}>{note.title} <Arrow direction="right" /></Link>
+        </div>
+      )}
       <div className="case-next content">
         <span>Next project</span>
-        <Link to={'/work/' + next.id}>{next.name}</Link>
+        <Link to={'/work/' + next.id}>{next.name} <Arrow direction="right" /></Link>
       </div>
     </article>
   );
