@@ -99,6 +99,8 @@ h1{font-size:clamp(75px,7.15vw,161px);line-height:.992;letter-spacing:-.056em;wo
 .backtop{gap:.6em}
 .backtop svg{transform:rotate(-90deg)}
 .colophon{font-size:clamp(13px,.9vw,18px);color:var(--muted);justify-content:space-between;padding-bottom:3vw}
+.colophon{flex-wrap:wrap}
+.colophon span{margin-right:auto}
 .colophon a{text-decoration:underline;text-underline-offset:.25em}
 #viewer{border:none;padding:0;background:white;color:var(--ink);max-height:92svh;overscroll-behavior:contain;width:min(92%,1060px);scroll-behavior:smooth}
 #viewer::backdrop{background:#031020e8}
