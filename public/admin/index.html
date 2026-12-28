@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://lovelace-studio-admin.netlify.app; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Log In ‹ Lovelace Design Studio</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/admin/studio.css?v=2">
+  <script src="/admin/studio.js?v=2" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="house" viewBox="0 0 24 24"><path d="M1 11 12 2l11 9-2 2-2-1.7V22h-5v-7h-4v7H5V11.3L3 13Z"/></symbol>
+    <symbol id="dash" viewBox="0 0 24 24"><path d="M2 20a11 11 0 1 1 20 0ZM4 14h3v-2H4zm3-5 2 1 1-2-2-1zm4-4v3h2V5zm6 9h3v-2h-3zM12 18a2.5 2.5 0 0 0 2-4l3-7-6 6a2.6 2.6 0 0 0 1 5" fill-rule="evenodd"/></symbol>
+    <symbol id="pages" viewBox="0 0 24 24"><path d="M7 1h10l5 5v13H7zm9 2v5h5zM3 5h2v16h12v2H3Z" fill-rule="evenodd"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m2 4-7 6 7 6z" fill-rule="evenodd"/></symbol>
+    <symbol id="menuicon" viewBox="0 0 24 24"><path d="M2 4h20v3H2zm0 7h20v3H2zm0 7h20v3H2z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12c5-10 17-10 22 0-5 10-17 10-22 0m6 0a5 5 0 1 0 10 0 5 5 0 1 0-10 0m2 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0" fill-rule="evenodd"/></symbol>
+  </svg>
+  <main id="login">
+    <h1><a href="/" aria-label="Lovelace Design Studio"><img src="/favicon.svg" width="82" height="82" alt="Lovelace Design Studio"></a></h1>
+    <p id="message" role="status" aria-live="polite"></p>
+    <form id="credentials" method="post">
+      <label for="name">Username</label>
+      <input autocomplete="username" id="name" required maxlength="128" spellcheck="false" autocapitalize="none">
+      <label for="password">Password</label>
+      <div class="password">
+        <input type="password" id="password" autocomplete="current-password" required maxlength="512">
+        <button type="button" id="show" aria-label="Show password" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg></button>
+      </div>
+      <button class="submit primary" type="submit" disabled>Log In</button>
+      <noscript>Enable JavaScript to log in.</noscript>
+    </form>
+    <a class="return" href="/">← Go to Lovelace Design Studio</a>
+  </main>
+  <div id="portal" hidden>
+    <header>
+      <button id="burger" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true"><use href="#menuicon"/></svg></button>
+      <img class="mark" src="/favicon.svg" width="23" height="23" alt="">
+      <a href="/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#house"/></svg><span>Lovelace Design Studio</span></a>
+      <div class="account"><span id="owner"></span><img src="/admin/avatar.webp" width="21" height="21" alt=""/></div>
+      <button id="exit">Log Out</button>
+    </header>
+    <nav id="sidebar" aria-label="Admin">
+      <button id="overview" title="Dashboard"><svg aria-hidden="true"><use href="#dash"/></svg><span>Dashboard</span></button>
+      <button id="sitemap" title="Sitemap"><svg aria-hidden="true"><use href="#pages"/></svg><span>Sitemap</span></button>
+      <div id="sections" hidden></div>
+      <button id="fold" aria-label="Collapse menu" aria-expanded="true" title="Collapse menu"><svg aria-hidden="true"><use href="#collapse"/></svg><span>Collapse menu</span></button>
+    </nav>
+    <button id="shade" aria-label="Close navigation" hidden></button>
+    <main>
+      <section id="dashboard" hidden>
+        <h1 tabindex="-1">Dashboard</h1>
+        <div class="panels">
+          <details open><summary>At a Glance</summary><div id="totals"></div></details>
+          <details open><summary>Site Links</summary><div id="shortcuts"></div></details>
+        </div>
+      </section>
+      <section id="site" hidden>
+        <h1 tabindex="-1">Sitemap</h1>
+        <div class="controls">
+          <div id="filters" aria-label="Filter pages"></div>
+          <form id="search" role="search">
+            <input type="search" id="query" aria-label="Search pages" placeholder="Title or URL">
+            <button type="submit" class="secondary">Search Pages</button>
+          </form>
+        </div>
+        <div class="actions"><button id="toggle" class="secondary">Expand all</button><span id="count" aria-live="polite"></span></div>
+        <table aria-label="Site pages">
+          <thead><tr><th>Title</th><th>URL</th><th>Section</th><th>Actions</th></tr></thead>
+          <tbody id="map"></tbody>
+        </table>
+        <p id="notice" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

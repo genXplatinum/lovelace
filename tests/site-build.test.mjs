@@ -40,7 +40,7 @@ test('homepage startup JavaScript and 1x artwork stay within budget', () => {
   const direct = Array.from(page.matchAll(/(?:<script[^>]+src=|<link[^>]+rel="modulepreload"[^>]+href=)"([^"]+\.js)"/g), m => m[1]);
   assert.ok(direct.length > 0);
   const scriptBytes = [...new Set(direct)].reduce((total, url) => total + gzipSync(readFileSync(join('dist', url.replace(/^\//, '')))).length, 0);
-  assert.ok(scriptBytes <= 86500, 'startup gzip bytes: ' + scriptBytes);
+  assert.ok(scriptBytes <= 15000, 'startup gzip bytes: ' + scriptBytes);
   const artwork = ['cover-tape-compact', 'cover-courtyard-compact', 'iris-480'];
   const artworkBytes = artwork.reduce((total, id) => total + statSync(join('dist', 'projects', id + '.webp')).size, 0);
   assert.ok(artworkBytes <= 76000, 'compact artwork bytes: ' + artworkBytes);
@@ -92,7 +92,7 @@ test('client options stay out of the portfolio, the client shortcut stays in the
     const main = page.split('<footer')[0];
     assert.doesNotMatch(main, /client-preview|film studio|film concepts|film portfolios|film-picture/i);
     assert.match(page, /<footer[\s\S]*href="\/client-preview\/film-portfolios\/"/);
-    for (const id of ['purani-dhun','petvet','digithrive']) assert.ok(main.includes('href="/work/' + id + '"'));
+    for (const id of ['purani-dhun','petvet','digithrive']) assert.ok(main.includes('href="/work/' + id + (path === 'index.html' ? '/' : '') + '"'));
   }
   assert.match(html('work/index.html'), /Studio studies[\s\S]*KERBOLT/);
   assert.doesNotMatch(html('index.html'), /href="\/work\/kerbolt"/);

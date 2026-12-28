@@ -129,3 +129,5 @@
   .studio-detail .case-name { font-size:clamp(44px,12vw,64px); }
   .case-intro .lead { font-size: 22px; }
 }
+
+.case-art picture,.case-art picture img { display:block; width:100%; }

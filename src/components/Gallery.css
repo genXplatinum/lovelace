@@ -77,3 +77,5 @@
   .piece:is(:hover,:focus-visible) .piece-preview { clip-path:inset(0); transition-duration:.6s; transition-delay:.34s; }
   .piece:is(:hover,:focus-visible) .piece-preview img { transform:none; transition-delay:.4s; }
 }
+
+.piece__art picture,.piece__art picture img { width:100%; height:100%; display:block; object-fit:cover; }

@@ -52,3 +52,5 @@
   .studio-intro figure { width:100%; }
   .studio-intro img { aspect-ratio:1.14; object-position:50% 8%; }
 }
+
+.art-controls button[hidden] { display:none; }

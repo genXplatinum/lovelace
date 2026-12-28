@@ -8,7 +8,7 @@ import './Gallery.css';
 const shipped = caseStudies.filter(project => !project.study);
 const studies = caseStudies.filter(project => project.study);
 
-export function ProjectCover({ project, priority, thumb = false }) {
+export function ProjectCover({ project, priority, thumb = false, detail = false }) {
   const { id, hero, coverAlt, imageAlt } = project;
   if (id === 'digithrive' && !thumb) {
     return (
@@ -16,14 +16,26 @@ export function ProjectCover({ project, priority, thumb = false }) {
         <span aria-hidden="true">Cohort</span>
         <div className="cohort-device">
           <img src="/projects/digithrive-screen.webp" width="1440" height="980"
+            srcSet="/projects/digithrive-screen-720.webp 720w, /projects/digithrive-screen-1000.webp 1000w, /projects/digithrive-screen.webp 1440w"
+            sizes="(max-width: 730px) 82vw, min(58vw,1160px)" fetchPriority={priority ? 'auto' : 'low'}
             alt={imageAlt} loading={priority ? 'eager' : 'lazy'} />
         </div>
       </div>
     );
   }
-  return (
+  const sizes = detail ? '(max-width: 1460px) 93vw, 1360px' :
+    thumb ? '155px' : '(max-width: 730px) 90vw, (min-width: 1920px) 890px, 46vw';
+  const cover = (
     <ProjectArtwork kind={'cover-' + hero} alt={coverAlt || imageAlt} priority={priority}
-      sizes={thumb ? '125px' : '(max-width: 730px) 94vw, (min-width: 1880px) 890px, 46vw'} />
+      sizes={sizes} />
+  );
+  if (thumb || !project.mobile) return cover;
+  return (
+    <picture>
+      <source type="image/avif" sizes={sizes}
+        srcSet={[420,816,1200,1536].map(size => '/projects/' + hero + '-' + size + '.avif ' + size + 'w').join(', ')} />
+      {cover}
+    </picture>
   );
 }
 

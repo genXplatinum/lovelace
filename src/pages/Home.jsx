@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { mountOpening } from '../components/opening';
 import { Link } from 'react-router-dom';
 import Reel from '../components/Reel';
 import Sculpture from '../components/Sculpture';
@@ -9,21 +10,21 @@ import { services } from '../data/site';
 import './Home.css';
 
 export default function Home() {
-  const [finish, setFinish] = useState(0);
-  const [watching, setWatching] = useState(false);
+  const opening = useRef(null);
+  useEffect(() => mountOpening(opening.current), []);
   return (
     <>
-      <section className="container opening" aria-label="Lovelace Design Studio">
+      <section ref={opening} className="container opening" aria-label="Lovelace Design Studio">
         <div className="nameplate">
           <h1 className="studio-name">Lovelace Design Studio</h1>
           <img src="/studio-type.svg" width="6679" height="1600" alt="" fetchPriority="high" />
           <div className="knot">
-            <Sculpture finish={finish} onFinish={setFinish} suspended={watching} />
+            <Sculpture />
           </div>
         </div>
         <div className="opening__info">
           <p>We design websites, apps and visual identities from our studio in Mohali, India.</p>
-          <Reel active={watching} setActive={setWatching} />
+          <Reel />
         </div>
       </section>
       <Gallery home />

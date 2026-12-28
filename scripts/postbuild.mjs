@@ -1,3 +1,4 @@
+import { writeInventory } from './portal-map.mjs';
 // Runs automatically after `npm run build`.
 // Emits a crawlable HTML entry for every public route and a noindex 404 fallback.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -34,8 +35,17 @@ const { renderRoute } = await import(pathToFileURL(join(outDir, 'render.mjs')).h
 const cssTag = /<link rel="stylesheet" crossorigin href="\/([^"]+)">/;
 const css = readFileSync(join(DIST_DIR, template.match(cssTag)[1]), 'utf8').replace(/\r\n?/g, '\n');
 const cssHash = createHash('sha256').update(css).digest('base64');
-const homeScript = readdirSync(join(DIST_DIR, 'assets')).find(file => /^Home-.*\.js$/.test(file));
-if (!homeScript) throw new Error('Missing homepage module.');
+// The homepage uses native controls on the prerendered HTML. Inner pages
+// still hydrate React for routing, filters, contact and note interactions.
+await build({
+  logLevel: 'error', publicDir: false,
+  build: {
+    outDir: DIST_DIR, emptyOutDir: false, copyPublicDir: false,
+    rolldownOptions: { input: { landing: 'src/landing.js' } },
+  },
+});
+const homeScript = readdirSync(join(DIST_DIR, 'assets')).find(file => /^landing-.*\.js$/.test(file));
+if (!homeScript) throw Error('Missing homepage controls');
 const policy = [
   "default-src 'none'", "script-src 'self'", `style-src 'self' 'sha256-${cssHash}'`,
   "img-src 'self' data:", "media-src 'self'", "worker-src 'self'", "font-src 'self'", "connect-src 'self'",
@@ -102,8 +112,14 @@ async function renderDocument(page) {
     throw new Error('The empty React root was not found in the Vite output.');
   }
 
-  const markup = await renderRoute(page.path);
-  const document = page.path === '/' ? template.replace(cssTag, () => '<style>' + css + '</style>') : template;
+  let markup = await renderRoute(page.path);
+  let document = template;
+  if (page.path === '/') {
+    // Canonical directory links avoid an extra redirect when following a project.
+    markup = markup.replace(/href="(\/[a-z0-9/-]*[a-z0-9])(#[^"]*)?"/g, 'href="$1/$2"');
+    document = template.replace(cssTag, () => '<style>' + css + '</style>')
+      .replace(/src="\/assets\/index-[^"]+\.js"/, 'src="/assets/' + homeScript + '"');
+  }
   return document
     .replace('<!-- SECURITY:BUILD -->', securityMeta)
     .replace(HEAD_PATTERN, renderHead(page))
@@ -144,3 +160,4 @@ writeFileSync(join(DIST_DIR, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-
 console.log(
   `postbuild: created ${SEO_ROUTES.length} crawlable route documents, 404.html and .nojekyll`,
 );
+writeInventory();

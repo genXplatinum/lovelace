@@ -32,7 +32,7 @@ export function CaseStudy() {
         </div>
       </div>
       <div className={'case-art content art-' + p.id}>
-        <ProjectCover project={p} priority />
+        <ProjectCover project={p} priority detail />
       </div>
       <div className="case-brief content">
         <div>
