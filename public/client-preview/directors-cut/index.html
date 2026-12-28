@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#ffffff">
+<title>Lovelace Pictures | Corporate films & documentaries</title>
+<meta name="description" content="A film portfolio concept by Lovelace Design Studio. Nine film treatments from places across India.">
+<meta property="og:title" content="Lovelace Pictures">
+<meta property="og:description" content="Corporate films, brand films and documentaries. An interactive studio concept by Lovelace Design Studio.">
+<meta property="og:image" content="https://lovelace.co.in/client-preview/directors-cut/assets/monsoon.webp">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/monsoon.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/man.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/ink.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pictures.css">
+<script defer src="projects.js"></script>
+<script defer src="pictures.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 3.8a1 1 0 0 1 1.55-.84l13.2 8.2a1 1 0 0 1 0 1.68l-13.2 8.2A1 1 0 0 1 6 20.2z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+<symbol id="stroke" viewBox="0 0 249 17"><path d="M3 13Q99 -1 245 5C196 7 160 10 136 15" fill="none" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+<a class="skip" href="#films">Skip to films</a>
+<header>
+ <div class="wrap mast">
+ <a class="wordmark" href="#top" aria-label="Lovelace Pictures home"><img src="mark.svg" width="44" height="39" alt="">Lovelace Pictures</a>
+ <nav id="navigation"><a href="#films">Films</a><a href="#studio">Studio</a><button data-watch="reel"><svg><use href="#play"/></svg>Showreel</button></nav>
+ <button class="cta" data-enquire><span>Start a project</span><span class="mini">Enquire</span> <svg><use href="#upRight"/></svg></button>
+ <button id="toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
+<main>
+<section class="screen" aria-roledescription="carousel" aria-label="Featured films">
+ <div class="scenery"><img id="still" src="assets/monsoon.webp" fetchpriority="high" alt="Two engineers walking towards a wind turbine at sunrise"></div>
+ <div class="wrap frame">
+  <div id="feature" aria-live="polite">
+   <p class="client">Aira Power <span></span> Corporate film</p>
+   <h1>Before the<br>Monsoon</h1>
+   <button id="watch" class="listen" data-watch="monsoon"><span class="circle"><svg><use href="#play"/></svg></span>Watch preview <small>00:15</small></button>
+  </div>
+  <div class="transport"><button aria-label="Previous film" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Next film" id="next"><svg><use href="#arrow"/></svg></button><div id="steps" role="group" aria-label="Choose featured film"></div></div>
+  <div class="location hand"><span>Kutch, Gujarat</span><svg><use href="#stroke"/></svg></div>
+ </div>
+</section>
+<section id="films" class="wrap selection">
+ <div class="filterline">
+ <h2>Selected films</h2>
+ <div id="filters" role="group" aria-label="Filter films"><button aria-pressed="true">All films</button><button aria-pressed="false">Corporate</button><button aria-pressed="false">Brand films</button><button aria-pressed="false">Documentaries</button></div>
+ </div>
+ <div class="films"></div><p id="count" role="status" class="sr-only"></p>
+</section>
+<section class="studio" id="studio">
+ <div class="wrap inside">
+ <figure><img src="assets/director.webp" width="609" height="609" alt="A director setting a shot on a cinema camera" loading="lazy"></figure>
+ <div><p class="label">The studio</p><h2>Our first visit is usually without a camera.</h2>
+ <p>At the wind farm in Kutch, we asked the maintenance crew what they do when the road floods. One engineer took us to the last bend before the ridge. That’s where the film begins.</p>
+ <p>We’re a team of directors, producers and editors in Mumbai. We make corporate films, brand films and short documentaries across India.</p>
+ <p class="hand signature">Arun Mehra</p><p class="role">Director, Lovelace Pictures</p>
+ </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+ <div class="invitation"><h2>What are you filming?</h2><button class="cta" data-enquire>Start a project <svg><use href="#upRight"/></svg></button></div>
+ <div class="credits"><a class="wordmark" href="#top"><img src="mark.svg" alt="">Lovelace Pictures</a><button data-watch="reel">Showreel</button><a href="#films">Films</a><a href="#studio">Studio</a><a class="backtop" href="#top">Back to top <svg><use href="#arrow"/></svg></a></div>
+ <div class="colophon"><span>Portfolio concept by <a href="https://lovelace.co.in/" target="_blank" rel="noopener">Lovelace Design Studio</a>. Studio, clients and commissions are fictional.</span><a href="credits.txt" target="_blank">Footage credits</a></div>
+ </div>
+</footer>
+<dialog id="viewer" aria-label="Project"></dialog>
+</body></html>
