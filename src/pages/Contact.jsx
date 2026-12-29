@@ -48,7 +48,7 @@ export default function Contact() {
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const result = await fetch(host + '/api/enquiries', {
-        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit',
+        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer',
         redirect:'error', signal:controller.signal, body:JSON.stringify({ ...form, website }),
       });
       if (result.status === 201) {

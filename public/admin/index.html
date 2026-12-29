@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://lovelace-studio-admin.netlify.app; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; script-src-attr 'none'; connect-src 'self' https://lovelace-studio-admin.netlify.app; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
   <title>Log In ‹ Lovelace Design Studio</title>
   <link rel="icon" href="/icons/icon-48.png" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/admin/studio.css?v=3">
-  <script src="/admin/studio.js?v=3" defer></script>
+  <script src="/admin/studio.js?v=4" defer></script>
 </head>
 <body>
   <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +25,7 @@
   <main id="login">
     <h1><a href="/" aria-label="Lovelace Design Studio"><img src="/favicon.svg" width="82" height="82" alt="Lovelace Design Studio"></a></h1>
     <p id="message" role="status" aria-live="polite"></p>
-    <form id="credentials" method="post">
+    <form id="credentials" method="post" hidden>
       <label for="name">Username</label>
       <input autocomplete="username" id="name" required maxlength="128" spellcheck="false" autocapitalize="none">
       <label for="password">Password</label>
@@ -34,8 +34,8 @@
         <button type="button" id="show" aria-label="Show password" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg></button>
       </div>
       <button class="submit primary" type="submit" disabled>Log In</button>
-      <noscript>Enable JavaScript to log in.</noscript>
     </form>
+    <noscript>Enable JavaScript to log in.</noscript>
     <a class="return" href="/">← Go to Lovelace Design Studio</a>
   </main>
   <div id="portal" hidden>

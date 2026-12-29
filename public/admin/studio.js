@@ -112,8 +112,11 @@ function letterCard(item) {
     make('span','',item.budget || 'Budget not specified'),make('time','',received + ' IST'));
   const body = make('div','letter-body');
   const reply = make('a','secondary','Reply by email');
-  reply.href = 'mailto:' + encodeURIComponent(item.email).replace('%40','@') + '?subject=' +
-    encodeURIComponent('Lovelace Design Studio | ' + (item.type || 'Your project'));
+  const address=typeof item.email==='string'?item.email.split('@'):[];
+  if(address.length===2&&address.every(Boolean)){
+    reply.href='mailto:'+address.map(encodeURIComponent).join('@')+'?subject='+
+      encodeURIComponent('Lovelace Design Studio | '+(item.type||'Your project'));
+  }else reply.hidden=true;
   body.append(make('p','',item.message),reply);
   card.append(head,body);
   return card;
@@ -273,7 +276,7 @@ function render() {
 }
 form.onsubmit = async event => {
   event.preventDefault();
-  if (submit.disabled) return;
+  if (window.self !== window.top || submit.disabled) return;
   submit.disabled = true;
   byId('message').textContent = 'Signing in…';
   const controller = new AbortController();
@@ -298,7 +301,7 @@ form.onsubmit = async event => {
     if (!response.ok) throw Error();
     const data = await response.json();
     if (!data.pages?.length || data.pages.some(p => !/^[/][a-z0-9./-]*$/i.test(p.path) || p.path.startsWith('//')) || controller.signal.aborted) throw Error();
-    if (!data.token || !Number.isFinite(data.expires)) throw Error();
+    if (!/^[a-f0-9]{64}$/.test(data.token || '') || !Number.isFinite(data.expires) || data.expires <= Date.now()) throw Error();
     token = data.token;
     deadline = data.expires;
     pages = data.pages;
@@ -314,7 +317,7 @@ form.onsubmit = async event => {
     hidePassword();
     clearTimeout(timeout);
     request = null;
-    submit.disabled = false;
+    submit.disabled = window.self !== window.top;
   }
 };
 byId('show').onclick = () => {
@@ -348,5 +351,11 @@ document.addEventListener('visibilitychange', () => {
   else if (!document.hidden && !byId('inbox').hidden && !letters.querySelector('[open]')) loadInbox();
 });
 for (const event of ['keydown','pointerdown','scroll']) window.addEventListener(event,touch,{passive:true});
-if (window.self === window.top) submit.disabled = false;
-else signOut('Open this page in its own tab.');
+if (window.self === window.top) {
+  form.hidden = false;
+  submit.disabled = false;
+} else {
+  form.hidden = true;
+  submit.disabled = true;
+  signOut('Open this page in its own tab.');
+}

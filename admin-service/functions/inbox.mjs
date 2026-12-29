@@ -1,8 +1,13 @@
-import { handleMail } from '../lib/enquiries.mjs';
-import { openStore } from '../lib/store.mjs';
+import {handleMail} from '../lib/enquiries.mjs';
+import {openStore} from '../lib/store.mjs';
+import {origin,reject} from '../lib/http.mjs';
+import {makeLimiter} from '../lib/throttle.mjs';
 
-export default (request, context) => handleMail(request, () => openStore(context), 'inbox');
-export const config = {
-  path: '/api/inbox',
-  rateLimit: { action:'rate_limit', windowLimit:45, windowSize:60, aggregateBy:['ip','domain'] },
+// The plan provides two edge rules. The inbox additionally has bounded
+// process-local protection for requests that could access storage.
+const allow=makeLimiter({limit:45,windowMs:60000});
+export default (request,context)=>{
+  if(request.method==='POST'&&request.headers.get('origin')===origin&&/^Bearer [a-f0-9]{64}$/.test(request.headers.get('authorization')||'')&&!allow(context?.ip||'unknown'))return reject(429);
+  return handleMail(request,()=>openStore(context),'inbox');
 };
+export const config={path:'/api/inbox'};

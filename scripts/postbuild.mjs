@@ -49,10 +49,10 @@ await build({
 const homeScript = readdirSync(join(DIST_DIR, 'assets')).find(file => /^landing-.*\.js$/.test(file));
 if (!homeScript) throw Error('Missing homepage controls');
 const policy = [
-  "default-src 'none'", "script-src 'self'", `style-src 'self' 'sha256-${cssHash}'`,
+  "default-src 'none'", "script-src 'self'", "script-src-attr 'none'", `style-src 'self' 'sha256-${cssHash}'`,
   "img-src 'self' data:", "media-src 'self'", "worker-src 'self'", "font-src 'self'",
   "connect-src 'self' https://lovelace-studio-admin.netlify.app",
-  "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+  "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-src 'none'",
 ].join('; ');
 const securityMeta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '" />\n' +
   '    <meta name="referrer" content="strict-origin-when-cross-origin" />';

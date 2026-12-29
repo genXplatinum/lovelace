@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { parse, elements, attr } from '../scripts/html-tree.mjs';
 import { canonicalForPath, SEO_ROUTES } from '../src/data/seo.js';
 
 const html = (path) => readFileSync(join('dist', path), 'utf8');
@@ -18,7 +19,11 @@ test('each indexable route has static content, one canonical, and a sitemap entr
     assert.equal(page.match(/<h1(?:\s|>)/g)?.length, 1, path);
     assert.match(page, /<main[^>]*>[\s\S]*<h1[^>]*>[^<]+[\s\S]*<\/h1>/);
     assert.match(page, /<footer class="footer"/);
-    assert.doesNotMatch(page, /<script>| style="|<template data-msg=/, path);
+    for(const el of elements(parse(page))){
+      assert.ok(!el.attrs?.some(a=>a.name==='style'||a.name.startsWith('on')),path);
+      if(el.tagName==='script')assert.ok(attr(el,'src')||(attr(el,'id')==='seo-structured-data'&&attr(el,'type')==='application/ld+json'),path);
+      if(el.tagName==='template')assert.equal(attr(el,'data-msg'),undefined,path);
+    }
   }
   assert.match(html('404.html'), /name="robots" content="noindex, nofollow"/);
 });
