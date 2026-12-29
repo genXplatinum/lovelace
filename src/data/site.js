@@ -40,7 +40,7 @@ export const services = [
   {
     id: '3d',
     title: '3D & motion',
-    summary: 'We build scenes you can explore in a browser. For Petvet Care, we put the animals in a courtyard so you could see at a glance that the vet makes house calls.',
+    summary: 'We build scenes you can explore in a browser. For Petvet Care, a painting opens into a 3D courtyard. The phone number is there before the animals load.',
     scope: '3D websites, WebGL, product configurators and animation',
     example: ['Petvet Care', '/work/petvet', 'courtyard'],
   },
@@ -87,7 +87,7 @@ export const projects = [
     category: 'Web · 3D',
     year: '2026',
     blurb:
-      'A friendly 3D website for a veterinary doctor who makes home visits in Darbhanga. Visitors can explore the animated courtyard and book a visit on WhatsApp.',
+      'A Maithili and English website for a vet in Darbhanga, with an illustrated courtyard, a 3D scene and home visits arranged on WhatsApp.',
     tags: ['React 19', 'Three.js / R3F', '3D', 'Local business'],
     accent: '#FF8A00',
     visual: 'petvet',

@@ -41,7 +41,7 @@
 .case-screen, .case-note, .case-next { max-width: var(--content-max); margin-inline: auto; }
 .case-screen { padding: clamp(32px, 6vw, 126px) var(--gutter); background: #eceeea; }
 .screen-digithrive { background: #e5e7f4; }
-.screen-petvet { background: #f2e9d9; }
+.screen-petvet { background: #ecdfc4; }
 .case-screen img { width: min(100%, 1220px); margin: auto; }
 .case-screen figcaption { text-align: center; margin-top: 18px; font-size: .92em; }
 .case-palette-lead h2 { margin-bottom: .6em; }
@@ -83,6 +83,7 @@
 .steps li p { max-width: 52ch; }
 .notes-list a { display: flex; align-items: center; gap: var(--grid-gap); }
 .notes-list img { width: min(25%, 245px); aspect-ratio: 1.2; object-fit: cover; border-radius: 4px; }
+.notes-list img[src*="cover-courtyard"] { aspect-ratio:1.5; }
 .notes-list h2 { font-size: clamp(28px, 3.55vw, 68px); margin-top: .25em; }
 .notes-list .icon { margin-left: auto; font-size: 28px; }
 .note-layout {

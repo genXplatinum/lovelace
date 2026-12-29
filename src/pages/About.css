@@ -8,6 +8,7 @@
 .about__opening img { aspect-ratio: 1.4; }
 .about__opening p + p, .about__founder p + p { margin-top: 1.3em; }
 .about .link { margin-top: 2em; }
+.about__reading { display:flex; column-gap:1.8em; flex-wrap:wrap; }
 .about__founder {
   margin: var(--section-space) auto;
   grid-template-columns: 1fr .75fr;

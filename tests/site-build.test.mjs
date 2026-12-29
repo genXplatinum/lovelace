@@ -108,3 +108,26 @@ test('Purani Dhun shows the current tape player in the gallery, notes and projec
     assert.doesNotMatch(html(path), /rangoli|cover-sleeve|tile-sleeve|purani-screen|369 records/i);
   }
 });
+
+test('the studio timeline and its chapter links are available before JavaScript', () => {
+  const home = html('index.html');
+  const story = html('story/index.html');
+  assert.match(home,/id="story"/);
+  assert.match(home,/href="\/story\/"/);
+  for (const id of ['first-page','college','mohali','today']) {
+    assert.ok(home.includes('id="intro-' + id + '"'));
+    assert.ok(story.includes('id="' + id + '"'));
+    assert.ok(story.includes('href="#' + id + '"'));
+  }
+});
+
+test('Petvet artwork and bilingual project screenshots are consistent throughout the studio', () => {
+  for (const page of ['index.html','work/index.html','notes/index.html','work/petvet/index.html','services/index.html']) {
+    assert.match(html(page),/cover-courtyard/);
+    assert.doesNotMatch(html(page),/a blue bird|petvet-screen\.webp/i);
+  }
+  const project = html('work/petvet/index.html');
+  assert.match(project,/Maithili/);
+  assert.match(project,/courtyard-mobile\.webp/);
+  assert.match(project,/courtyard-screen\.webp/);
+});

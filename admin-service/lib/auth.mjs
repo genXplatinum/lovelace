@@ -1,11 +1,11 @@
 import { scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 const derive = promisify(scrypt);
-const origin = 'https://lovelace.co.in';
-const headers = {
+export const origin = 'https://lovelace.co.in';
+export const headers = {
   'Access-Control-Allow-Origin': origin,
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Max-Age': '600',
   'Cache-Control': 'private, no-store',
   'Netlify-CDN-Cache-Control': 'no-store',
@@ -15,8 +15,7 @@ const headers = {
   Vary: 'Origin',
 };
 
-export async function authenticate(request, verifier, inventory) {
-  // One protected read per login. No reusable credentials, cookies or tokens leave the function.
+export async function authenticate(request, verifier, inventory, issueSession) {
   const reject = status => new Response(null, { status, headers });
   if (request.headers.get('origin') !== origin) return reject(403);
   if (request.method === 'OPTIONS') return reject(204);
@@ -36,7 +35,8 @@ export async function authenticate(request, verifier, inventory) {
     if (!timingSafeEqual(supplied, Buffer.from(expected, 'hex')) || data.username !== 'misterlove.in') {
       return reject(401);
     }
-    return Response.json(inventory, { headers });
+    const session = issueSession ? await issueSession() : {};
+    return Response.json({ ...inventory, ...session }, { headers });
   } catch (error) {
     return reject(error instanceof SyntaxError ? 400 : 503);
   }

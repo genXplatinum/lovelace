@@ -48,7 +48,7 @@ export const SEO_ROUTES = [
     path: '/work',
     title: 'Selected Web, Brand and 3D Work | Lovelace',
     description:
-      'Explore the Purani Dhun music archive, Petvet Care’s 3D website and Cohort, a web application for Digithrive Institute.',
+      'Explore the Purani Dhun music archive, Petvet Care’s Maithili and English website and Cohort, a web application for Digithrive Institute.',
     ogTitle: 'Selected work by Lovelace',
     imageAlt: 'Selected web, brand and 3D projects by Lovelace.',
     type: 'website',
@@ -64,7 +64,7 @@ export const SEO_ROUTES = [
         },
         {
           heading: 'Petvet Care',
-          text: 'A friendly 3D website with WhatsApp booking for a veterinary doctor who makes home visits.',
+          text: 'A site in Maithili and English for a vet who visits homes and farms around Darbhanga.',
         },
         {
           heading: 'Digithrive Institute',
@@ -178,6 +178,7 @@ export const SEO_ROUTES = [
 ];
 
 const editionPages = [
+  ['/story','Our story','How Lovepreet Singh went from making his first website at ten to opening Lovelace Design Studio in Mohali in 2024.'],
   ['/the-brief','The brief','Three questions to help shape a design or website project.'],
   ['/method','Method','How Lovelace takes a project from the first conversation to a working site.'],
   ['/notes','Studio notes','Decisions from inside Lovelace projects.'],

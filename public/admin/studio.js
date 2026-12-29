@@ -6,7 +6,12 @@ const password = byId('password');
 const tree = byId('map');
 const query = byId('query');
 const toggle = byId('toggle');
-const api = 'https://lovelace-studio-admin.netlify.app/api/session';
+const api = (['127.0.0.1','localhost'].includes(location.hostname) ? '' : 'https://lovelace-studio-admin.netlify.app') + '/api/';
+const letters = byId('letters');
+const inboxStatus = byId('inboxStatus');
+const moreLetters = byId('moreLetters');
+const refreshInbox = byId('refreshInbox');
+let token = '', deadline = 0, mailRequest, before;
 const portal = byId('portal');
 const categories = ['All', 'Studio website', 'Client previews', 'System'];
 const collapsed = new Set();
@@ -25,6 +30,16 @@ function hidePassword() {
 }
 function signOut(message = '') {
   request?.abort();
+  clearInbox();
+  if (token) {
+    fetch(api + 'inbox', {
+      method:'POST', credentials:'omit', keepalive:true, redirect:'error',
+      headers:{ Authorization:'Bearer ' + token, 'Content-Type':'application/json' },
+      body:JSON.stringify({logout:true}),
+    }).catch(() => {});
+  }
+  token = '';
+  deadline = 0;
   clearTimeout(clock);
   expireAt = 0;
   pages = [];
@@ -47,9 +62,9 @@ const timedOut = () => signOut('Your session has ended. Please sign in again.');
 function touch() {
   if (!pages.length) return;
   if (Date.now() >= expireAt) return timedOut();
-  expireAt = Date.now() + 20 * 60 * 1000;
+  expireAt = Math.min(deadline, Date.now() + 20 * 60 * 1000);
   clearTimeout(clock);
-  clock = setTimeout(timedOut, 20 * 60 * 1000);
+  clock = setTimeout(timedOut, Math.max(0, expireAt - Date.now()));
 }
 function notify(message) {
   byId('notice').textContent = message;
@@ -61,25 +76,89 @@ function menu(open) {
   byId('shade').hidden = !open;
   byId('burger').setAttribute('aria-expanded',String(open));
 }
-function showView(isMap) {
+function showView(id) {
   menu(false);
-  if (!isMap) tree.replaceChildren();
-  byId('dashboard').hidden = isMap;
-  byId('site').hidden = byId('sections').hidden = !isMap;
-  for (const id of ['sitemap','overview']) {
-    if ((id === 'sitemap') === isMap) byId(id).setAttribute('aria-current','page');
-    else byId(id).removeAttribute('aria-current');
+  if (id !== 'site') tree.replaceChildren();
+  if (id !== 'inbox') clearInbox();
+  byId('sections').hidden = id !== 'site';
+  for (const [button,section] of [['sitemap','site'],['overview','dashboard'],['enquiries','inbox']]) {
+    byId(section).hidden = id !== section;
+    if (section === id) byId(button).setAttribute('aria-current','page');
+    else byId(button).removeAttribute('aria-current');
   }
-  document.title = (isMap ? 'Sitemap' : 'Dashboard') + ' ‹ Lovelace Design Studio';
-  byId(isMap ? 'site' : 'dashboard').querySelector('h1').focus();
+  const heading = byId(id).querySelector('h1');
+  document.title = heading.textContent + ' ‹ Lovelace Design Studio';
+  heading.focus();
   window.scrollTo(0,0);
+}
+function clearInbox() {
+  mailRequest?.abort();
+  mailRequest = null;
+  letters.replaceChildren();
+  inboxStatus.textContent = '';
+  before = null;
+  moreLetters.hidden = true;
+  refreshInbox.disabled = false;
+}
+function letterCard(item) {
+  const card = make('details','letter');
+  const head = make('summary');
+  const sender = make('span','sender');
+  sender.append(make('strong','',item.name),make('span','',item.email));
+  const received = new Date(item.received).toLocaleString('en-IN', {
+    dateStyle:'medium', timeStyle:'short', timeZone:'Asia/Kolkata',
+  });
+  head.append(sender,make('span','',item.type || 'Still deciding'),
+    make('span','',item.budget || 'Budget not specified'),make('time','',received + ' IST'));
+  const body = make('div','letter-body');
+  const reply = make('a','secondary','Reply by email');
+  reply.href = 'mailto:' + encodeURIComponent(item.email).replace('%40','@') + '?subject=' +
+    encodeURIComponent('Lovelace Design Studio | ' + (item.type || 'Your project'));
+  body.append(make('p','',item.message),reply);
+  card.append(head,body);
+  return card;
+}
+async function loadInbox(older = false) {
+  if (mailRequest || !token || byId('inbox').hidden) return;
+  const controller = new AbortController();
+  mailRequest = controller;
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  inboxStatus.textContent = 'Loading enquiries…';
+  refreshInbox.disabled = moreLetters.disabled = true;
+  try {
+    const res = await fetch(api + 'inbox', {
+      method:'POST', cache:'no-store', redirect:'error', credentials:'omit',
+      headers:{ Authorization:'Bearer ' + token, 'Content-Type':'application/json' },
+      body:JSON.stringify(older ? {before} : {}), signal:controller.signal,
+    });
+    if (mailRequest !== controller) return;
+    if (res.status === 401) return timedOut();
+    if (!res.ok) throw Error();
+    const data = await res.json();
+    if (mailRequest !== controller) return;
+    const items = data.messages.map(letterCard);
+    if (!older) letters.replaceChildren();
+    letters.append(...items);
+    before = data.before;
+    moreLetters.hidden = !before;
+    inboxStatus.textContent = data.total ? 'Showing ' + letters.childElementCount + ' of ' + data.total + ' · Newest first' : 'No enquiries yet.';
+    if (older) items[0]?.querySelector('summary')?.focus();
+  } catch {
+    if (mailRequest === controller) inboxStatus.textContent = 'Could not load enquiries. Please try again.';
+  } finally {
+    clearTimeout(timeout);
+    if (mailRequest === controller) {
+      mailRequest = null;
+      refreshInbox.disabled = moreLetters.disabled = false;
+    }
+  }
 }
 function select(group) {
   filter = group;
   query.value = '';
   collapsed.clear();
   render();
-  showView(true);
+  showView('site');
 }
 function setup() {
   const totals = byId('totals');
@@ -115,7 +194,7 @@ function setup() {
     links.append(a);
   }
   byId('owner').textContent = 'Howdy, ' + byId('name').value.trim();
-  showView(false);
+  showView('dashboard');
 }
 function render() {
   for (const button of document.querySelectorAll('[data-group]')) {
@@ -201,7 +280,7 @@ form.onsubmit = async event => {
   request = controller;
   const timeout = setTimeout(() => controller.abort(), 25000);
   try {
-    const response = await fetch(api,{
+    const response = await fetch(api + 'session',{
       method:'POST', credentials:'omit', cache:'no-store', redirect:'error',
       headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify({ username: byId('name').value.trim(), password: password.value }),
@@ -219,6 +298,9 @@ form.onsubmit = async event => {
     if (!response.ok) throw Error();
     const data = await response.json();
     if (!data.pages?.length || data.pages.some(p => !/^[/][a-z0-9./-]*$/i.test(p.path) || p.path.startsWith('//')) || controller.signal.aborted) throw Error();
+    if (!data.token || !Number.isFinite(data.expires)) throw Error();
+    token = data.token;
+    deadline = data.expires;
     pages = data.pages;
     byId('login').hidden = true;
     portal.hidden = false;
@@ -244,7 +326,10 @@ byId('show').onclick = () => {
 };
 query.oninput = () => { collapsed.clear(); render(); };
 byId('search').onsubmit = e => { e.preventDefault(); query.oninput(); };
-byId('overview').onclick = () => showView(false);
+byId('overview').onclick = () => showView('dashboard');
+byId('enquiries').onclick = () => { showView('inbox'); loadInbox(); };
+refreshInbox.onclick = () => loadInbox();
+moreLetters.onclick = () => loadInbox(true);
 byId('sitemap').onclick = () => select('All');
 byId('burger').onclick = () => menu(!portal.classList.contains('mobile-open'));
 byId('shade').onclick = () => menu(false);
@@ -260,6 +345,7 @@ byId('exit').onclick = () => { signOut(); byId('name').focus(); };
 window.addEventListener('pagehide', () => signOut());
 document.addEventListener('visibilitychange', () => {
   if (expireAt && Date.now() >= expireAt) timedOut();
+  else if (!document.hidden && !byId('inbox').hidden && !letters.querySelector('[open]')) loadInbox();
 });
 for (const event of ['keydown','pointerdown','scroll']) window.addEventListener(event,touch,{passive:true});
 if (window.self === window.top) submit.disabled = false;

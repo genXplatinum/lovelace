@@ -6,6 +6,7 @@ import Sculpture from '../components/Sculpture';
 import Arrow from '../components/Icon';
 import { RichImage } from '../components/ProjectArtwork';
 import Gallery from '../components/Gallery';
+import { StoryPreview } from '../components/StoryLine';
 import { services } from '../data/site';
 import './Home.css';
 
@@ -28,17 +29,14 @@ export default function Home() {
         </div>
       </section>
       <Gallery home />
-      <section className="container studio-intro">
+      <section className="container studio-intro" id="story">
         <figure>
           <RichImage file="studio-portrait.webp" alt="Lovepreet Singh, founder of Lovelace" />
-          <figcaption className="small">Lovepreet Singh, founder</figcaption>
+          <figcaption className="small">Lovepreet Singh, founder
+            <Link to="/about" className="link">Meet the studio <Arrow direction="right" /></Link>
+          </figcaption>
         </figure>
-        <div>
-          <h2>Inside Lovelace</h2>
-          <p>Lovepreet built his first website at ten. In 2024, he opened Lovelace in Mohali.</p>
-          <p>The people who draw the first screens also write the code. For Purani Dhun, that meant figuring out how much tape should sit on each reel halfway through a song.</p>
-          <Link to="/about" className="link">Meet the studio <Arrow direction="right" /></Link>
-        </div>
+        <StoryPreview />
       </section>
       <section className="container section home-services">
         <h2>Services</h2>

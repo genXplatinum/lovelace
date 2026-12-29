@@ -1,0 +1,79 @@
+.story-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(14px, 1.22vw, 21px);
+  letter-spacing: -.022em;
+}
+.story-line::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  inset-inline: 2.25em;
+  height: 1px;
+  background: var(--line);
+  z-index: -1;
+}
+.story-stop {
+  text-align: center;
+  cursor: pointer;
+  color: var(--muted);
+  display: grid;
+  justify-items: center;
+  position: relative;
+  width: 4.5em;
+  gap: .24em;
+  line-height: 1.3;
+  padding-bottom: .4em;
+}
+.story-stop input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.story-stop:has(:focus-visible) { outline: 2px solid #4963ff; outline-offset: 2px; }
+.story-point { display: grid; place-items: center; width: 36px; height: 29px; }
+.story-point::before, .story-point svg { grid-area: 1/1; }
+.story-point::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.4px solid var(--muted);
+}
+.story-point svg { opacity: 0; transform: scale(.5) rotate(-40deg); transition: transform .35s var(--ease); }
+.story-stop:hover .story-point::before { background: var(--signal); border-color: var(--signal); }
+.story-stop:is([aria-current], :has(:checked)) { color: var(--ink); font-weight: 655; }
+.story-stop:is([aria-current], :has(:checked)) .story-point { background: var(--paper); }
+.story-stop:is([aria-current], :has(:checked)) .story-point::before { visibility: hidden; }
+.story-stop:is([aria-current], :has(:checked)) svg { color: var(--signal); opacity: 1; transform: none; }
+.story-preview .story-line { margin: clamp(20px,2vw,40px) -1.34em 0; max-width: 38em; }
+.story-captions { display: grid; }
+.story-captions > div {
+  grid-area: 1/1;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: space-between;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.story-captions > div:first-child { visibility: visible; opacity: 1; }
+@supports selector(:has(*)) {
+  .story-captions > div:first-child { visibility: hidden; opacity: 0; }
+  .story-line:has([value="first-page"]:checked) + div > #intro-first-page,
+  .story-line:has([value="college"]:checked) + div > #intro-college,
+  .story-line:has([value="mohali"]:checked) + div > #intro-mohali,
+  .story-line:has([value="today"]:checked) + div > #intro-today { visibility: visible; opacity: 1; }
+}
+@media (max-width: 760px) {
+  .story-preview .story-line { margin-inline: -.72em; }
+}

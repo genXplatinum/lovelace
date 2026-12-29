@@ -48,7 +48,8 @@ const homeScript = readdirSync(join(DIST_DIR, 'assets')).find(file => /^landing-
 if (!homeScript) throw Error('Missing homepage controls');
 const policy = [
   "default-src 'none'", "script-src 'self'", `style-src 'self' 'sha256-${cssHash}'`,
-  "img-src 'self' data:", "media-src 'self'", "worker-src 'self'", "font-src 'self'", "connect-src 'self'",
+  "img-src 'self' data:", "media-src 'self'", "worker-src 'self'", "font-src 'self'",
+  "connect-src 'self' https://lovelace-studio-admin.netlify.app",
   "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 const securityMeta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '" />\n' +

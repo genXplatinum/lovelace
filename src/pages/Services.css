@@ -11,6 +11,7 @@
 .service > a { justify-self: end; }
 .service__example { width: 90%; }
 .service__example img { width: 100%; aspect-ratio: 1.36; object-fit: cover; border-radius: 4px; object-position: left; }
+.service__example[href*="/work/petvet"] img { aspect-ratio:1.5; object-position:center; }
 .service__example span { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
 .service__example:hover span { text-decoration: underline; }
 .services__more { display: flex; flex-wrap: wrap; gap: 28px; border-top: 1px solid var(--line); padding-top: 35px; }

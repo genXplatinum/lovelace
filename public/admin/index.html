@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://lovelace-studio-admin.netlify.app; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://lovelace-studio-admin.netlify.app; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Log In ‹ Lovelace Design Studio</title>
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/admin/studio.css?v=2">
-  <script src="/admin/studio.js?v=2" defer></script>
+  <link rel="stylesheet" href="/admin/studio.css?v=3">
+  <script src="/admin/studio.js?v=3" defer></script>
 </head>
 <body>
   <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,6 +46,7 @@
     </header>
     <nav id="sidebar" aria-label="Admin">
       <button id="overview" title="Dashboard"><svg aria-hidden="true"><use href="#dash"/></svg><span>Dashboard</span></button>
+      <button id="enquiries" title="Enquiries"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2 8 6 8-6v2l-8 6-8-6z" fill-rule="evenodd"/></svg><span>Enquiries</span></button>
       <button id="sitemap" title="Sitemap"><svg aria-hidden="true"><use href="#pages"/></svg><span>Sitemap</span></button>
       <div id="sections" hidden></div>
       <button id="fold" aria-label="Collapse menu" aria-expanded="true" title="Collapse menu"><svg aria-hidden="true"><use href="#collapse"/></svg><span>Collapse menu</span></button>
@@ -58,6 +59,15 @@
           <details open><summary>At a Glance</summary><div id="totals"></div></details>
           <details open><summary>Site Links</summary><div id="shortcuts"></div></details>
         </div>
+      </section>
+      <section id="inbox" hidden>
+        <h1 tabindex="-1">Enquiries</h1>
+        <div class="controls">
+          <button type="button" class="secondary" id="refreshInbox">Refresh</button>
+          <span id="inboxStatus" role="status"></span>
+        </div>
+        <div id="letters"></div>
+        <button class="secondary" id="moreLetters" hidden>Older enquiries</button>
       </section>
       <section id="site" hidden>
         <h1 tabindex="-1">Sitemap</h1>

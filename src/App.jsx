@@ -9,6 +9,7 @@ const CaseStudy = lazy(() => import('./pages/CaseStudy').then(m => ({ default: m
 const Contact = lazy(() => import('./pages/Contact'));
 const editorial = (name) => lazy(() => import('./pages/Editorial').then(m => ({ default: m[name] })));
 const About = lazy(() => import('./pages/About'));
+const Story = lazy(() => import('./pages/Story'));
 const Brief = editorial('Brief');
 const Method = editorial('Method');
 const Services = lazy(() => import('./pages/Services'));
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="work" element={<Work />} />
         <Route path="work/:id" element={<CaseStudy />} />
         <Route path="about" element={<About />} />
+        <Route path="story" element={<Story />} />
         <Route path="start-here" element={<Navigate to="/about" replace />} />
         <Route path="the-brief" element={<Brief />} />
         <Route path="method" element={<Method />} />

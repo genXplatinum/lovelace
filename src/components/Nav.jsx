@@ -6,7 +6,7 @@ import { nav, site } from '../data/site';
 import './Nav.css';
 
 export default function Nav() {
-  const { pathname } = useLocation();
+  const { key } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
@@ -19,7 +19,7 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setOpen(false), [key]);
   useEffect(() => {
     if (!open) return;
     const wide = matchMedia('(min-width: 761px)');

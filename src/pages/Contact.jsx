@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { site } from '../data/site';
 import Arrow from '../components/Icon';
@@ -10,8 +10,12 @@ const projectTypes = ['Website', 'Visual identity', '3D & motion', 'Online shop'
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', type: '', budget: '', message: '' });
   const [status, setStatus] = useState('');
+  const [enabled, setEnabled] = useState(false);
+  const pending = useRef(false);
+  const busy = status === 'sending';
+  useEffect(() => setEnabled(true), []);
   const field = key => ({
-    id: key, name: key, value: form[key],
+    id: key, name: key, value: form[key], disabled: busy,
     onChange: e => {
       setStatus('');
       setForm({ ...form, [key]: e.target.value });
@@ -26,6 +30,7 @@ export default function Contact() {
 
   const prepare = async event => {
     event.preventDefault();
+    if (!enabled || pending.current) return;
     if (event.nativeEvent.submitter?.value === 'copy') {
       try {
         await navigator.clipboard.writeText(draft);
@@ -35,9 +40,27 @@ export default function Contact() {
       }
       return;
     }
-    const subject = encodeURIComponent('Project enquiry from ' + form.name.trim());
-    setStatus('draft');
-    window.location.href = 'mailto:' + site.email + '?subject=' + subject + '&body=' + encodeURIComponent(draft);
+    const host = ['127.0.0.1','localhost'].includes(location.hostname) ? '' : 'https://lovelace-studio-admin.netlify.app';
+    const website = event.currentTarget.elements.website.value;
+    pending.current = true;
+    setStatus('sending');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const result = await fetch(host + '/api/enquiries', {
+        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit',
+        redirect:'error', signal:controller.signal, body:JSON.stringify({ ...form, website }),
+      });
+      if (result.status === 201) {
+        setForm({name:'',email:'',type:'',budget:'',message:''});
+        setStatus('received');
+      } else setStatus(result.status === 429 ? 'limited' : result.status === 400 ? 'invalid' : 'failed');
+    } catch {
+      setStatus('failed');
+    } finally {
+      pending.current = false;
+      clearTimeout(timeout);
+    }
   };
 
   return (
@@ -52,12 +75,21 @@ export default function Contact() {
           <BusinessAddress id="business-address" />
           <Link to="/the-brief" className="link">Help with your brief <Arrow direction="right" /></Link>
         </div>
-        <form className="enquiry" onSubmit={prepare}>
+        {status === 'received' ? (
+          <div className="enquiry-receipt" role="status">
+            <h2>Thank you.</h2>
+            <p>Your enquiry is with the studio. We usually reply by email within two working days.</p>
+            <button type="button" className="link" onClick={() => setStatus('')}>Send another enquiry <Arrow direction="right" /></button>
+          </div>
+        ) : <form className="enquiry" method="post" onSubmit={prepare} aria-busy={busy}>
+          <div className="enquiry-blank" aria-hidden="true">
+            <label>Leave blank<input name="website" tabIndex={-1} autoComplete="off" /></label>
+          </div>
           <label htmlFor="name">Your name
             <input {...field('name')} autoComplete="name" required maxLength={100} pattern=".*\S.*" />
           </label>
           <label htmlFor="email">Email address
-            <input {...field('email')} type="email" autoComplete="email" required maxLength={240} />
+            <input {...field('email')} type="email" autoComplete="email" required pattern=".+@.+\..+" maxLength={240} />
           </label>
           <label htmlFor="type">Project
             <select {...field('type')}>
@@ -73,19 +105,22 @@ export default function Contact() {
               onInput={event => event.target.setCustomValidity(event.target.value.trim() ? '' : 'Please add a few words about the project.')} />
           </label>
           <div className="enquiry__actions">
-            <button type="submit" value="email" className="btn">Open email draft <Arrow /></button>
-            <button type="submit" value="copy" className="link">Copy enquiry</button>
+            <button type="submit" value="send" className="btn" disabled={!enabled || busy}>{busy ? 'Sending…' : 'Send enquiry'} <Arrow direction="right" /></button>
+            <button type="submit" value="copy" className="link" disabled={!enabled || busy}>Copy enquiry</button>
           </div>
           <div className="enquiry__status small" role="status">
-            {!status && 'You’ll review and send the message in your email app.'}
-            {status === 'draft' && 'Send the draft in your email app. If it didn’t open, copy your enquiry and email it to ' + site.email + '.'}
-            {status === 'copied' && 'Copied. Paste the enquiry into an email to ' + site.email + '.'}
+            {!status && 'We’ll keep your details in the studio inbox so we can reply to your enquiry.'}
+            {status === 'sending' && 'Sending your enquiry to the studio…'}
+            {status === 'failed' && 'We couldn’t confirm delivery. Your text is still here. Try again or email ' + site.email + '.'}
+            {status === 'limited' && 'Please wait a minute before sending another enquiry.'}
+            {status === 'invalid' && 'Please check your name, email address and project details.'}
+            {status === 'copied' && 'Copied. Choose Send enquiry to submit it to the studio.'}
             {status === 'manual' && <>
               Select and copy the text below, then email it to {site.email}.
               <textarea readOnly aria-label="Your enquiry" rows="6" value={draft} onFocus={e => e.target.select()} />
             </>}
           </div>
-        </form>
+        </form>}
       </div>
     </div>
   );

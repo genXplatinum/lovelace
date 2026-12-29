@@ -95,7 +95,7 @@ export function mountOpening(section) {
     const video = document.createElement('video');
     video.controls = video.autoplay = video.playsInline = video.muted = true;
     video.setAttribute('aria-label', 'Silent montage of Lovelace websites and digital products');
-    video.src = '/projects/studio-reel.mp4?v=2';
+    video.src = '/projects/studio-reel.mp4?v=3';
     dialog.append(video);
     dialog.showModal();
     overflow = document.body.style.overflow;

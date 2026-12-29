@@ -8,7 +8,8 @@
     "build": "vite build",
     "postbuild": "node scripts/postbuild.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "studio": "node scripts/studio-preview.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

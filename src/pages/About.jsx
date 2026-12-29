@@ -25,7 +25,10 @@ export default function About() {
           <p className="small">{founder.role}</p>
           <h2>{founder.name}</h2>
           {founder.bio.map(text => <p key={text}>{text}</p>)}
-          <a className="link" href="https://misterlove.in/" target="_blank" rel="noreferrer">misterlove.in <Arrow /></a>
+          <div className="about__reading">
+            <Link to="/story" className="link">Read our story <Arrow direction="right" /></Link>
+            <a className="link" href="https://misterlove.in/" target="_blank" rel="noreferrer">misterlove.in <Arrow /></a>
+          </div>
         </div>
         <img src={import.meta.env.BASE_URL + 'projects/studio-portrait.webp'} alt={founder.name} loading="lazy" />
       </section>

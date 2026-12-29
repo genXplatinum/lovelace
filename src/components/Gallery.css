@@ -71,7 +71,7 @@
     transition:clip-path .38s var(--ease);
     pointer-events:none;
   }
-  .piece--petvet .piece-preview { background:#fac56b; }
+  .piece--petvet .piece-preview { background:#15503e; }
   .piece-preview img { width:100%; box-shadow:0 1.3cqw 2.5cqw #1113; border-radius:.7cqw; transform:translateY(13%); transition:transform .5s var(--ease); }
   .piece-preview img:last-child { border: .42cqw solid #191919; border-radius:2cqw; }
   .piece:is(:hover,:focus-visible) .piece-preview { clip-path:inset(0); transition-duration:.6s; transition-delay:.34s; }

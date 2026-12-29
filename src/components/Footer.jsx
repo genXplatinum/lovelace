@@ -26,6 +26,7 @@ export default function Footer() {
             {nav.map(({ label, to }) => <Link key={to} to={to}>{label}</Link>)}
           </nav>
           <nav aria-label="Working together">
+            <Link to="/story">Our story</Link>
             <Link to="/the-brief">The brief</Link>
             <Link to="/method">How we work</Link>
             <Link to="/contact">Contact</Link>

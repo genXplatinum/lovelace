@@ -33,7 +33,8 @@
 .studio-intro { align-items:center; }
 .studio-intro figure { width:78%; }
 .studio-intro img { width:100%; aspect-ratio:1; object-fit:cover; object-position:50% 11%; filter:grayscale(1); }
-.studio-intro figcaption { margin-top:10px; }
+.studio-intro figcaption { margin-top:14px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+.studio-intro figcaption .link { margin:0; gap:.45em; font-size:inherit; }
 .studio-intro p { font-size:clamp(20px,1.84vw,34px); line-height:1.32; letter-spacing:-.028em; max-width:39ch; margin-top:1em; }
 .studio-intro a { margin-top:2em; }
 .home-services a { display:flex; justify-content:space-between; align-items:center; font-size:clamp(22px,2.15vw,42px); padding: .64em 0; line-height:1.15; border-bottom:1px solid var(--line); letter-spacing:-.04em; }

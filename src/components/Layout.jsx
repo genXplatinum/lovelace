@@ -12,7 +12,7 @@ function Page({ children }) {
 
   useLayoutEffect(() => {
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
+      document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'});
     } else if (type !== 'POP') {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
