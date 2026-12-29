@@ -1,0 +1,12 @@
+# Continuous deployment for the existing Lovelace admin service.
+# GitHub Pages continues to publish the public site independently.
+[build]
+  command = "npm run build && npm ci --prefix admin-service --omit=dev && node --test tests/*.test.mjs"
+  publish = "admin-service/empty"
+  functions = "admin-service/functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  node_bundler = "esbuild"

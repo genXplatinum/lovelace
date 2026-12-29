@@ -33,3 +33,6 @@ _og/
 .env
 .env.*
 !.env.example
+
+# Local Netlify link state
+.netlify/

@@ -36,9 +36,10 @@ export function buildInventory(root) {
     const parent = rows.filter(p => p !== row && p.group === group && p.path.endsWith('/') && path.startsWith(p.path))
       .sort((a,b) => b.path.length - a.path.length)[0];
     row.parent = parent?.path || null;
-    if (path === '/client-preview/directors-cut/' || path === '/client-preview/lovelight/') row.parent = gallery;
+    if ((path === '/client-preview/directors-cut/' || path === '/client-preview/lovelight/') && rows.some(candidate => candidate.path === gallery)) row.parent = gallery;
     if (path.startsWith(gallery) && /-(about|work|services)\.html$/.test(path)) {
-      row.parent = path.replace(/-(about|work|services)\.html$/, '.html');
+      const concept = path.replace(/-(about|work|services)\.html$/, '.html');
+      if (rows.some(candidate => candidate.path === concept)) row.parent = concept;
     }
   }
   rows.push({ path: '/start-here', label: 'Start here', parent: null, group: 'System', redirect: '/about/' });
