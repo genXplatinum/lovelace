@@ -8,7 +8,7 @@ export function buildInventory(root) {
     ['/', 'Lovelace Design Studio'], ['/work/', 'Work'], ['/about/', 'Studio'],
     ['/services/', 'Services'], ['/notes/', 'Notes'], ['/the-brief/', 'The brief'],
     ['/method/', 'How we work'], ['/contact/', 'Contact'], ['/admin/', 'Studio admin'],
-    ['/404.html', 'Page not found'], ['/client-preview/film-studio/', 'Earlier film studies'],
+    ['/brand-kit/', 'Brand kit'], ['/404.html', 'Page not found'], ['/client-preview/film-studio/', 'Earlier film studies'],
     ['/client-preview/film-portfolios/', 'Film portfolios'],
     ...caseStudies.map(p => ['/work/' + p.id + '/', p.name]),
     ...notes.map(n => ['/notes/' + n.id + '/', n.title]),
@@ -30,7 +30,7 @@ export function buildInventory(root) {
       const title = html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] || entry.name;
       const label = labels.get(path) || title.split(/\s+[|·—]\s+/)[0].replaceAll('&amp;', '&');
       const group = path.startsWith('/client-preview/') ? 'Client previews'
-        : ['/404.html','/admin/'].includes(path) ? 'System' : 'Studio website';
+        : ['/404.html','/admin/','/brand-kit/'].includes(path) ? 'System' : 'Studio website';
       rows.push({ label, path, group });
     }
   }

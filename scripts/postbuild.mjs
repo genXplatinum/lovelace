@@ -1,4 +1,5 @@
 import { writeInventory } from './portal-map.mjs';
+import { writeBrandKit } from './brand-kit.mjs';
 import { filmSharing } from './film-sharing.mjs';
 // Runs automatically after `npm run build`.
 // Emits a crawlable HTML entry for every public route and a noindex 404 fallback.
@@ -160,4 +161,5 @@ writeFileSync(join(DIST_DIR, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-
 console.log(
   `postbuild: created ${SEO_ROUTES.length} crawlable route documents, 404.html and .nojekyll`,
 );
+writeBrandKit();
 writeInventory();

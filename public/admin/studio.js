@@ -197,6 +197,7 @@ function setup() {
   links.replaceChildren();
   for (const [page,label] of [[pages.find(p=>p.path==='/'),'Visit website'],
     [pages.find(p=>p.path==='/work/'),'View portfolio'],
+    [pages.find(p=>p.path==='/brand-kit/'),'Brand kit'],
     [pages.find(p=>p.label==='Film portfolios'),'View film previews']]) {
     if (!page) continue;
     const a = make('a','',label + ' ↗');
