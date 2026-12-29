@@ -136,3 +136,17 @@ test('Petvet artwork and bilingual project screenshots are consistent throughout
   assert.match(project,/courtyard-mobile\.webp/);
   assert.match(project,/courtyard-screen\.webp/);
 });
+
+test('the legacy Start Here alias works without scripts and has one non-indexable inventory entry',()=>{
+  const alias=html('start-here/index.html'),nodes=[...elements(parse(alias))];
+  assert.equal(html('start-here.html'),alias);
+  assert.equal(attr(nodes.find(n=>attr(n,'http-equiv')==='refresh'),'content'),'0; url=/about/');
+  assert.equal(attr(nodes.find(n=>attr(n,'rel')==='canonical'),'href'),canonicalForPath('/about/'));
+  assert.match(attr(nodes.find(n=>attr(n,'name')==='robots'),'content'),/\bnoindex\b/);
+  assert.ok(nodes.some(n=>n.tagName==='a'&&attr(n,'href')==='/about/'));
+  assert.ok(!nodes.some(n=>n.tagName==='script'));
+  assert.ok(!html('sitemap.xml').includes('start-here'));
+  const {pages}=JSON.parse(readFileSync('admin-service/functions/inventory.json','utf8'));
+  assert.deepEqual(pages.filter(p=>p.path.replace(/\/$/,'')==='/start-here'),
+    [{path:'/start-here',label:'Start here',group:'System',redirect:'/about/',parent:null}]);
+});

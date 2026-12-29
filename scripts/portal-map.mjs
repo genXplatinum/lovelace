@@ -20,6 +20,12 @@ export function buildInventory(root) {
       if (entry.isDirectory()) walk(file + '/');
       if (!entry.isFile() || !file.endsWith('.html')) continue;
       const path = '/' + file.replace(/(^|\/)index\.html$/, '$1');
+      // Normalize this legacy inbound link once; a static file now powers its redirect.
+      if (path === '/start-here.html') continue;
+      if (path === '/start-here/') {
+        rows.push({path:'/start-here',label:'Start here',group:'System',redirect:'/about/'});
+        continue;
+      }
       const html = readFileSync(join(root, file), 'utf8');
       const title = html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] || entry.name;
       const label = labels.get(path) || title.split(/\s+[|·—]\s+/)[0].replaceAll('&amp;', '&');
@@ -42,7 +48,6 @@ export function buildInventory(root) {
       if (rows.some(candidate => candidate.path === concept)) row.parent = concept;
     }
   }
-  rows.push({ path: '/start-here', label: 'Start here', parent: null, group: 'System', redirect: '/about/' });
   if (rows.some(row => row.parent && !rows.some(p => p.path === row.parent))) throw Error('Missing page in studio tree');
   return { pages: rows };
 }

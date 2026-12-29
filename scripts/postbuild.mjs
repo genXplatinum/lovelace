@@ -2,7 +2,7 @@ import { writeInventory } from './portal-map.mjs';
 import { filmSharing } from './film-sharing.mjs';
 // Runs automatically after `npm run build`.
 // Emits a crawlable HTML entry for every public route and a noindex 404 fallback.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { build } from 'vite';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -141,6 +141,9 @@ for (const page of SEO_ROUTES) {
   writeFileSync(outputPath, await renderDocument(page));
 }
 
+// Pages resolves directory indexes; Vite's extensionless fallback looks for a
+// sibling .html. Use one source for both without a server redirect rule.
+copyFileSync(join(DIST_DIR, 'start-here', 'index.html'), join(DIST_DIR, 'start-here.html'));
 writeFileSync(join(DIST_DIR, '404.html'), await renderDocument(NOT_FOUND_SEO));
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
 filmSharing(DIST_DIR, SITE_URL);
