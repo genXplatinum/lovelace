@@ -1,4 +1,5 @@
 import { writeInventory } from './portal-map.mjs';
+import { filmSharing } from './film-sharing.mjs';
 // Runs automatically after `npm run build`.
 // Emits a crawlable HTML entry for every public route and a noindex 404 fallback.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -11,6 +12,7 @@ import {
   DEFAULT_SOCIAL_IMAGE,
   NOT_FOUND_SEO,
   SEO_ROUTES,
+  SITE_URL,
   canonicalForPath,
   structuredDataForPath,
 } from '../src/data/seo.js';
@@ -50,7 +52,7 @@ const policy = [
   "default-src 'none'", "script-src 'self'", `style-src 'self' 'sha256-${cssHash}'`,
   "img-src 'self' data:", "media-src 'self'", "worker-src 'self'", "font-src 'self'",
   "connect-src 'self' https://lovelace-studio-admin.netlify.app",
-  "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+  "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 const securityMeta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '" />\n' +
   '    <meta name="referrer" content="strict-origin-when-cross-origin" />';
@@ -141,16 +143,10 @@ for (const page of SEO_ROUTES) {
 
 writeFileSync(join(DIST_DIR, '404.html'), await renderDocument(NOT_FOUND_SEO));
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
+filmSharing(DIST_DIR, SITE_URL);
 
-const sitemapImages = {
-  ...Object.fromEntries(SEO_ROUTES.filter(page => page.socialImage).map(page => [page.path, [page.socialImage, page.imageAlt]])),
-  '/': [DEFAULT_SOCIAL_IMAGE, 'Lovelace web design and development studio'],
-  '/about': ['https://lovelace.co.in/founder.jpg', 'Lovepreet Singh, founder of Lovelace'],
-};
-const urls = SEO_ROUTES.filter(page => !page.noindex).map(({ path }) => {
-  const image = sitemapImages[path];
-  const media = image ? '<image:image><image:loc>' + escapeHtml(image[0]) +
-    '</image:loc><image:title>' + escapeHtml(image[1]) + '</image:title></image:image>' : '';
+const urls = SEO_ROUTES.filter(page => !page.noindex).map(({ path, socialImage }) => {
+  const media = '<image:image><image:loc>' + escapeHtml(socialImage) + '</image:loc></image:image>';
   return '  <url><loc>' + escapeHtml(canonicalForPath(path)) + '</loc>' + media + '</url>';
 });
 writeFileSync(join(DIST_DIR, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n' +

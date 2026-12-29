@@ -2,472 +2,167 @@ import { caseStudies, notes } from './edition.js';
 import { businessContact } from './contact.js';
 
 export const SITE_URL = 'https://lovelace.co.in';
-export const SITE_NAME = 'Lovelace';
-export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/projects/share-studio.jpg`;
-export const LAST_SIGNIFICANT_UPDATE = '2026-12-28';
+export const SITE_NAME = 'Lovelace Design Studio';
+const card = id => SITE_URL + '/share/share-' + id + '.jpg';
+export const DEFAULT_SOCIAL_IMAGE = card('studio');
 
-const sharedLinks = [
-  { label: 'Studio and founder', href: '/about/' },
-  { label: 'Selected work', href: '/work/' },
-  { label: 'Services', href: '/services/' },
-  { label: 'Contact Lovelace', href: '/contact/' },
-];
-
-export const SEO_ROUTES = [
-  {
-    path: '/',
-    title: 'Lovelace Design Studio | Websites & Visual Identity',
-    description:
-      'Lovelace is an independent design studio in Punjab, India. Explore websites, brand identities and 3D projects by Lovepreet Singh and his team.',
-    ogTitle: 'Lovelace Design Studio',
-    imageAlt: 'Lovelace Design Studio with a chrome knot in the lettering.',
-    type: 'website',
-    fallback: {
-      eyebrow: 'Independent web and brand studio',
-      heading: 'Lovelace',
-      intro:
-        'We design identities and build websites from our studio in Punjab, India.',
-      highlights: [
-        {
-          heading: 'Web design and development',
-          text: 'Fast, accessible websites and web apps planned, designed and built by our own team.',
-        },
-        {
-          heading: '3D, WebGL and motion',
-          text: '3D and motion that help explain a product or make a useful experience more memorable.',
-        },
-        {
-          heading: 'Branding and identity',
-          text: 'Names, logos and visual identities that work across websites, social media and print.',
-        },
-      ],
-      links: sharedLinks,
-    },
-  },
-  {
-    path: '/work',
-    title: 'Selected Web, Brand and 3D Work | Lovelace',
-    description:
-      'Explore the Purani Dhun music archive, Petvet Care’s Maithili and English website and Cohort, a web application for Digithrive Institute.',
-    ogTitle: 'Selected work by Lovelace',
-    imageAlt: 'Selected web, brand and 3D projects by Lovelace.',
-    type: 'website',
-    fallback: {
-      eyebrow: 'Selected work',
-      heading: 'Our work',
-      intro:
-        'Selected websites and digital products designed and built in Mohali.',
-      highlights: [
-        {
-          heading: 'Purani Dhun',
-          text: 'An online cassette player for nine rooms of Hindi and Punjabi music.',
-        },
-        {
-          heading: 'Petvet Care',
-          text: 'A site in Maithili and English for a vet who visits homes and farms around Darbhanga.',
-        },
-        {
-          heading: 'Digithrive Institute',
-          text: 'A student management system covering fees, leads, attendance and payment reconciliation.',
-        },
-        {
-          heading: 'KERBOLT',
-          text: 'A studio study in lettering for cycling stickers.',
-        },
-      ],
-      links: sharedLinks,
-    },
-  },
-  {
-    path: '/services',
-    title: 'Web Design, Branding, 3D and SEO Services | Lovelace',
-    description:
-      'Lovelace provides web design and development, 3D and WebGL, branding, online stores, technical SEO and digital marketing.',
-    ogTitle: 'Web, brand, 3D and SEO services by Lovelace',
-    imageAlt: 'Web design, branding, 3D and SEO services from Lovelace.',
-    type: 'website',
-    fallback: {
-      eyebrow: 'Services',
-      heading: 'Services',
-      intro:
-        'Choose one service or ask our team to plan, design and build the full project.',
-      highlights: [
-        {
-          heading: 'Web design and development',
-          text: 'Custom websites, web applications, design systems, performance and accessibility.',
-        },
-        {
-          heading: '3D, WebGL and animation',
-          text: 'Interactive product pages, configurators and animation controlled by scrolling.',
-        },
-        {
-          heading: 'Branding and identity',
-          text: 'Logos, type, colour, art direction and practical brand guidelines.',
-        },
-        {
-          heading: 'SEO, marketing and online stores',
-          text: 'Technical SEO, content, Shopify, analytics and conversion optimisation.',
-        },
-      ],
-      links: sharedLinks,
-    },
-  },
-  {
-    path: '/about',
-    title: 'Lovepreet Singh | Lovelace & Five Rivers Inc. Founder',
-    description:
-      'Meet Lovepreet Singh, the founder of Lovelace Design Studio in Mohali, and see how the studio brings design and development together.',
-    ogTitle: 'Lovepreet Singh | Founder profile',
-    imageAlt: 'Lovepreet Singh, founder of Lovelace.',
-    type: 'profile',
-    fallback: {
-      eyebrow: 'Studio and founder',
-      heading: 'Lovelace, built by Lovepreet Singh',
-      intro:
-        'Lovelace brings design and development together in one independent studio.',
-      highlights: [
-        {
-          heading: 'Who is Lovepreet Singh?',
-          text: 'Lovepreet Singh is the founder of Lovelace and Founder and Managing Director of Five Rivers Inc.',
-        },
-        {
-          heading: 'What is Lovepreet Singh’s net worth?',
-          text: 'According to the founder profile published by Lovelace, Lovepreet Singh’s estimated net worth is ₹30 crore as of July 2026. The figure is an estimate, not an audited public financial disclosure.',
-        },
-        {
-          heading: 'Design and technical work',
-          text: 'His work spans technology, cybersecurity, web design and digital product development.',
-        },
-      ],
-      links: sharedLinks,
-    },
-  },
-  {
-    path: '/contact',
-    title: 'Start a Web or Brand Project | Contact Lovelace',
-    description:
-      'Contact Lovelace to discuss a website, web app, 3D experience, brand identity, online store or technical SEO project.',
-    ogTitle: 'Start a project with Lovelace',
-    imageAlt: 'Start a design and engineering project with Lovelace.',
-    type: 'website',
-    fallback: {
-      eyebrow: 'Contact',
-      heading: 'Tell us about your project',
-      intro:
-        'Tell us what you are making, why it matters and where you need help.',
-      highlights: [
-        {
-          heading: 'Start a project',
-          text: `Email ${businessContact.email} with your goals, scope and preferred launch date.`,
-        },
-        {
-          heading: 'Business address',
-          text: `${businessContact.businessName}, ${businessContact.address.street}, ${businessContact.address.city}, ${businessContact.address.region} ${businessContact.address.postalCode}, ${businessContact.address.country}.`,
-        },
-        {
-          heading: 'Where we work',
-          text: 'Lovelace works with organisations across London, Dubai, India and beyond.',
-        },
-      ],
-      links: [
-        ...sharedLinks,
-        ...businessContact.social.map(({ label, href }) => ({ label: `Lovelace on ${label}`, href })),
-      ],
-    },
-  },
-];
-
-const editionPages = [
-  ['/story','Our story','How Lovepreet Singh went from making his first website at ten to opening Lovelace Design Studio in Mohali in 2024.'],
-  ['/the-brief','The brief','Three questions to help shape a design or website project.'],
-  ['/method','Method','How Lovelace takes a project from the first conversation to a working site.'],
-  ['/notes','Studio notes','Decisions from inside Lovelace projects.'],
-  ...caseStudies.map(p => ['/work/' + p.id, p.name, p.intro]),
-  ...notes.map(n => ['/notes/' + n.id, n.title, n.body[0]]),
-];
-for (const [path, heading, description] of editionPages) {
-  SEO_ROUTES.push({path, title: heading + ' | Lovelace', description, ogTitle: heading + ' | Lovelace', imageAlt: heading, type: path.startsWith('/notes/') ? 'article' : 'website', fallback: {eyebrow: 'Lovelace studio', heading, intro: description, highlights: [], links: sharedLinks}});
+function route(path, name, title, description, art, imageAlt, kind = 'WebPage') {
+  return {
+    path, name, title, description, socialImage: card(art), imageAlt, kind,
+    ogTitle: path === '/' ? SITE_NAME : name + ' | Lovelace',
+    type: path.startsWith('/notes/') ? 'article' : 'website',
+  };
 }
 
-const socialCard = id => SITE_URL + '/projects/share-' + id + '.jpg';
-for (const page of SEO_ROUTES) {
-  const note = notes.find(item => page.path === '/notes/' + item.id);
-  const project = caseStudies.find(item => page.path === '/work/' + item.id || item.id === note?.project);
-  if (project) {
-    page.socialImage = socialCard(project.id);
-    page.imageAlt = project.id === 'digithrive' ? project.imageAlt : project.coverAlt || project.imageAlt;
-  } else if (page.path === '/work' || page.path === '/notes') {
-    page.socialImage = socialCard('work');
-    page.imageAlt = 'Purani Dhun and Petvet Care by Lovelace Design Studio.';
-  } else {
-    page.imageAlt = 'Lovelace Design Studio with a chrome knot in the lettering.';
-  }
+export const SEO_ROUTES = [
+  route('/', 'Lovelace', 'Lovelace Design Studio | Web Design & Branding in Mohali',
+    'Lovelace is an independent studio in Mohali, Punjab. We design visual identities and build websites, web apps and interactive 3D experiences.',
+    'studio', 'Lovelace Design Studio with a chrome knot in place of the letter o.'),
+  route('/work', 'Selected work', 'Selected Websites, Apps & Identities | Lovelace',
+    'Play a cassette with Purani Dhun, visit the Petvet Care courtyard and see how Digithrive Institute manages student records in Cohort.',
+    'work', 'A Purani Dhun cassette beside an illustrated Petvet Care postcard.', 'CollectionPage'),
+  route('/services', 'Design and development services', 'Web Design, Brand Identity & 3D Services | Lovelace',
+    'Work with Lovelace on a website, visual identity, web application or online shop. See examples of our work in 3D, motion and technical SEO.',
+    'services', 'What we make at Lovelace, with the studio’s green chrome sculpture.', 'CollectionPage'),
+  route('/about', 'The studio', 'About Lovelace Design Studio & Founder Lovepreet Singh',
+    'Meet Lovepreet Singh and the team behind Lovelace. We design and build websites in Mohali for clients across India, London and Dubai.',
+    'about', 'The Lovelace team at a meeting table.', 'AboutPage'),
+  route('/contact', 'Start a project', 'Contact Lovelace Design Studio | Start a Project',
+    'Send a project enquiry to our Mohali studio. Tell us what you would like to make, share a link or ask a question in English, Hindi or Punjabi.',
+    'contact', 'Start a project with Lovelace. Email ceo@lovelace.co.in.', 'ContactPage'),
+  route('/story', 'Our story', 'How Lovelace Began | Lovepreet Singh’s Story',
+    'Lovepreet Singh made his first website at ten. Follow his path from studying commerce to opening Lovelace Design Studio in Mohali in 2024.',
+    'story', 'Portrait of Lovepreet Singh, founder of Lovelace Design Studio.', 'AboutPage'),
+  route('/the-brief', 'The brief', 'How to Write a Website Design Brief | Lovelace',
+    'Three questions to answer before starting a website. Who will use it, what should they be able to do and what materials do you already have?',
+    'the-brief', 'Three questions for a website brief on a sheet of paper.'),
+  route('/method', 'How we work', 'Our Web Design Process, from Sketch to Launch | Lovelace',
+    'See how we agree on a scope and fee, sketch the first screens, share a working preview and check a website before it goes live.',
+    'method', 'How we work, with the three loops of the Lovelace studio mark.'),
+  route('/notes', 'Studio notes', 'Notes on Web Design & Interaction | Lovelace',
+    'Read the design decisions behind our work, from the moving tape in Purani Dhun to the Mithila courtyard on the Petvet Care homepage.',
+    'notes', 'The cassette and illustrated courtyard featured in Studio notes.', 'CollectionPage'),
+];
+
+const projectCopy = {
+  'purani-dhun': ['Purani Dhun | Music Archive Website by Lovelace',
+    'How we made a collection of Hindi and Punjabi songs playable in a browser, with nine listening rooms and a cassette that turns as you listen.',
+    'A Purani Dhun cassette on a teal background.'],
+  petvet: ['Petvet Care | Maithili & English Website by Lovelace',
+    'A bilingual website for Dr. Rajpal Singh in Darbhanga. A Mithila courtyard welcomes families, with a direct way to request a home visit.',
+    'Petvet Care postcard with a cow, puppy and peacock in a Mithila courtyard.'],
+  digithrive: ['Cohort | Student Management Software by Lovelace',
+    'See how Cohort helps Digithrive Institute track student attendance and match each fee payment on a bank statement to an enrolment.',
+    'The Cohort dashboard for Digithrive Institute.'],
+  kerbolt: ['KERBOLT | Cycling Sticker Lettering by Lovelace',
+    'A lettering study for two cycling stickers. The width of a bicycle frame bag and two colours of vinyl set the limits for the design.',
+    'Yellow and red KERBOLT cycling stickers.'],
+};
+for (const {id, name} of caseStudies) {
+  const [title, description, alt] = projectCopy[id];
+  SEO_ROUTES.push(route('/work/' + id, name, title, description, id, alt));
+}
+
+const noteCopy = {
+  'a-pattern-for-every-record': ['How Much Tape Is Left? | Purani Dhun Design Notes',
+    'How a cassette’s two reels became a way to see how much of a song remains in the Purani Dhun music archive.',
+    'tape-note', 'A Purani Dhun cassette next to the question “How much tape is left?”'],
+  'a-door-into-the-courtyard': ['A Door into the Courtyard | Petvet Care Design Notes',
+    'Why the first thing you see on a vet’s website in Darbhanga is a Mithila courtyard, and what it tells families about booking a home visit.',
+    'courtyard-note', 'A Mithila courtyard on a Petvet Care postcard.'],
+};
+for (const {id, title} of notes) {
+  SEO_ROUTES.push(route('/notes/' + id, title, ...noteCopy[id]));
 }
 
 export const NOT_FOUND_SEO = {
-  path: '/404',
-  title: 'Page Not Found | Lovelace',
-  description: 'The requested page could not be found.',
-  ogTitle: 'Page Not Found | Lovelace',
-  imageAlt: 'Lovelace web design and development studio.',
-  type: 'website',
+  ...route('/404', 'Page not found', 'Page Not Found | Lovelace', 'The requested page could not be found.',
+    'studio', 'Lovelace Design Studio.'),
   noindex: true,
-  fallback: {
-    eyebrow: '404',
-    heading: 'Page not found',
-    intro: 'The requested page is unavailable. Continue to the Lovelace studio, work or services pages.',
-    highlights: [],
-    links: sharedLinks,
-  },
 };
 
 export function normalizeSeoPath(pathname = '/') {
-  const withoutQuery = pathname.split(/[?#]/, 1)[0] || '/';
-  if (withoutQuery === '/') return '/';
-  return `/${withoutQuery.replace(/^\/+|\/+$/g, '')}`;
+  const path = pathname.split(/[?#]/, 1)[0] || '/';
+  return '/' + path.replace(/^\/+|\/+$/g, '');
 }
 
 export function getSeoForPath(pathname) {
-  const normalized = normalizeSeoPath(pathname);
-  return SEO_ROUTES.find((route) => route.path === normalized) ?? NOT_FOUND_SEO;
+  const path = normalizeSeoPath(pathname);
+  return SEO_ROUTES.find(page => page.path === path) ?? NOT_FOUND_SEO;
 }
 
 export function canonicalForPath(pathname) {
-  const normalized = normalizeSeoPath(pathname);
-  return normalized === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalized}/`;
+  const path = normalizeSeoPath(pathname);
+  return SITE_URL + path + (path === '/' ? '' : '/');
 }
 
-const organization = {
-  '@type': 'Organization',
-  '@id': `${SITE_URL}/#organization`,
-  name: SITE_NAME,
-  alternateName: ['Lovelace Design Studio', 'Lovelace Studio', 'Love Design Studio'],
-  url: `${SITE_URL}/`,
-  logo: {
-    '@type': 'ImageObject',
-    url: `${SITE_URL}/favicon.svg`,
-  },
-  image: DEFAULT_SOCIAL_IMAGE,
-  description:
-    'Independent studio that designs and builds websites, web apps, brand identities and 3D web experiences.',
-  email: businessContact.email,
+const ref = id => ({ '@id': id });
+const home = SITE_URL + '/';
+const studio = ref(home + '#organization');
+const website = ref(home + '#website');
+const founder = ref(home + 'about/#lovepreet-singh');
+const contact = {
+  '@type': 'ContactPoint', contactType: 'project enquiries', url: home + 'contact/',
+  email: businessContact.email, availableLanguage: ['English', 'Hindi', 'Punjabi'],
+};
+const address = businessContact.address;
+const brand = {
+  '@type': 'Organization', ...studio, url: home, name: SITE_NAME, alternateName: 'Lovelace',
+  legalName: businessContact.businessName, logo: { '@type': 'ImageObject', url: home + 'logo.png', width: 512, height: 512 },
+  image: DEFAULT_SOCIAL_IMAGE, email: businessContact.email, contactPoint: contact, founder, foundingDate: '2024',
   address: {
-    '@type': 'PostalAddress',
-    streetAddress: businessContact.address.street,
-    addressLocality: businessContact.address.city,
-    addressRegion: businessContact.address.region,
-    postalCode: businessContact.address.postalCode,
-    addressCountry: businessContact.address.countryCode,
+    '@type': 'PostalAddress', streetAddress: address.street, addressLocality: address.city,
+    addressRegion: address.region, postalCode: address.postalCode, addressCountry: address.countryCode,
   },
-  areaServed: 'Worldwide',
-  foundingDate: '2024',
-  founder: { '@id': `${SITE_URL}/about/#lovepreet-singh` },
-  sameAs: [
-    'https://www.linkedin.com/in/fiverivers-founder/',
-    'https://www.instagram.com/misterlove.in',
-  ],
 };
-
-const founder = {
-  '@type': 'Person',
-  '@id': `${SITE_URL}/about/#lovepreet-singh`,
-  name: 'Lovepreet Singh',
-  url: `${SITE_URL}/about/`,
-  image: `${SITE_URL}/founder.jpg`,
-  jobTitle: 'Founder and Managing Director',
-  description:
-    'Technology entrepreneur, founder of Lovelace, and Founder and Managing Director of Five Rivers Inc.',
-  worksFor: [
-    { '@id': `${SITE_URL}/#organization` },
-    {
-      '@type': 'Organization',
-      name: 'Five Rivers Inc.',
-    },
-  ],
-  netWorth: {
-    '@type': 'MonetaryAmount',
-    currency: 'INR',
-    value: 300000000,
-    description:
-      'Estimated net worth stated in the Lovelace founder profile as of July 2026; not an audited public financial disclosure.',
-  },
-  sameAs: [
-    'https://misterlove.in/',
-    'https://www.linkedin.com/in/fiverivers-founder/',
-    'https://www.instagram.com/misterlove.in',
-  ],
-  knowsAbout: [
-    'Cybersecurity',
-    'Ethical hacking',
-    'Web design',
-    'Artificial intelligence',
-    '3D and WebGL',
-  ],
+const person = {
+  '@type': 'Person', ...founder, name: 'Lovepreet Singh', url: home + 'about/',
+  image: home + 'projects/studio-portrait.webp', jobTitle: 'Founder & Managing Director', worksFor: studio,
+  sameAs: ['https://misterlove.in/', ...businessContact.social.map(item => item.href)],
 };
-
-const website = {
-  '@type': 'WebSite',
-  '@id': `${SITE_URL}/#website`,
-  url: `${SITE_URL}/`,
-  name: SITE_NAME,
-  alternateName: 'Lovelace Studio',
-  inLanguage: 'en',
-  publisher: { '@id': `${SITE_URL}/#organization` },
-};
-
-const breadcrumbFor = (page) => ({
-  '@type': 'BreadcrumbList',
-  '@id': `${canonicalForPath(page.path)}#breadcrumb`,
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Lovelace',
-      item: `${SITE_URL}/`,
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: page.fallback.eyebrow,
-      item: canonicalForPath(page.path),
-    },
-  ],
+const itemList = items => ({
+  '@type': 'ItemList', itemListElement: items.map((item, index) => ({'@type':'ListItem', position:index + 1, item})),
 });
 
 export function structuredDataForPath(pathname) {
   const page = getSeoForPath(pathname);
-  const canonical = page.noindex ? `${SITE_URL}/404.html` : canonicalForPath(page.path);
-  const graph = [website, organization];
-
-  if (page.path === '/') {
-    graph.push({
-      '@type': 'WebPage',
-      '@id': `${canonical}#webpage`,
-      url: canonical,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'en',
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      about: { '@id': `${SITE_URL}/#organization` },
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: page.socialImage || DEFAULT_SOCIAL_IMAGE,
-      },
-    });
-    graph.push(founder);
-  }
-
-  if (page.path === '/about') {
-    graph.push({
-      '@type': 'ProfilePage',
-      '@id': `${canonical}#webpage`,
-      url: canonical,
-      name: page.title,
-      description: page.description,
-      dateModified: LAST_SIGNIFICANT_UPDATE,
-      inLanguage: 'en',
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      mainEntity: { '@id': founder['@id'] },
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-    });
-    graph.push(founder, breadcrumbFor(page));
-  }
-
-  if (page.path === '/services') {
-    graph.push({
-      '@type': 'CollectionPage',
-      '@id': `${canonical}#webpage`,
-      url: canonical,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'en',
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      about: { '@id': `${SITE_URL}/#organization` },
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: [
-          'Web Design and Development',
-          '3D, WebGL and Animation',
-          'Branding, Logo and Identity',
-          'SEO, Marketing and Online Stores',
-        ].map((name, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': 'Service',
-            name,
-            provider: { '@id': `${SITE_URL}/#organization` },
-            areaServed: 'Worldwide',
-          },
-        })),
-      },
-    });
-    graph.push(breadcrumbFor(page));
-  }
-
-  if (page.path === '/work') {
-    graph.push({
-      '@type': 'CollectionPage',
-      '@id': `${canonical}#webpage`,
-      url: canonical,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'en',
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      about: { '@id': `${SITE_URL}/#organization` },
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: caseStudies.map(({ name, intro: description }, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': 'CreativeWork',
-            name,
-            description,
-            creator: { '@id': `${SITE_URL}/#organization` },
-          },
-        })),
-      },
-    });
-    graph.push(breadcrumbFor(page));
-  }
-
-  if (page.path === '/contact') {
-    graph.push({
-      '@type': 'ContactPage',
-      '@id': `${canonical}#webpage`,
-      url: canonical,
-      name: page.title,
-      description: page.description,
-      inLanguage: 'en',
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      about: { '@id': `${SITE_URL}/#organization` },
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-      mainEntity: {
-        '@type': 'ContactPoint',
-        email: businessContact.email,
-        contactType: 'project enquiries',
-        availableLanguage: ['English', 'Hindi', 'Punjabi'],
-      },
-    });
-    graph.push(breadcrumbFor(page));
-  }
-
-  if (page.noindex) {
-    graph.push({
-      '@type': 'WebPage',
-      '@id': `${canonical}#webpage`,
-      url: canonical,
-      name: page.title,
-      description: page.description,
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-    });
-  }
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': graph,
+  if (page.noindex) return {'@context':'https://schema.org','@graph':[]};
+  const url = canonicalForPath(page.path);
+  const image = {'@type':'ImageObject', url:page.socialImage, width:1200, height:630, caption:page.imageAlt};
+  const current = {
+    '@type': page.kind, '@id': url + '#webpage', url, name: page.title, description: page.description,
+    inLanguage: 'en-GB', isPartOf: website, publisher: studio, primaryImageOfPage: image,
   };
+  const graph = [
+    {'@type':'WebSite', ...website, url:home, name:SITE_NAME, alternateName:'Lovelace', inLanguage:'en-GB', publisher:studio},
+    brand, person, current,
+  ];
+  if (page.path !== '/') {
+    const parent = page.path.slice(0, page.path.lastIndexOf('/'));
+    const trail = [getSeoForPath('/'), ...(parent ? [getSeoForPath(parent)] : []), page];
+    current.breadcrumb = ref(url + '#breadcrumb');
+    graph.push({'@type':'BreadcrumbList', ...current.breadcrumb, itemListElement:trail.map((entry,i) => ({
+      '@type':'ListItem', position:i+1, name:entry.name, item:canonicalForPath(entry.path),
+    }))});
+  }
+  if (page.path === '/about' || page.path === '/story') current.about = [studio, founder];
+  if (page.path === '/contact') current.mainEntity = contact;
+  if (page.path === '/services') {
+    current.mainEntity = itemList(['Websites & digital products','Visual identity','3D & motion','Online shops & search']
+      .map(name => ({'@type':'Service', name, provider:studio})));
+  }
+  if (page.path === '/work' || page.path === '/notes') {
+    current.mainEntity = itemList(SEO_ROUTES.filter(p => p.path.startsWith(page.path+'/')).map(p => ({
+      '@type':p.type === 'article' ? 'Article' : 'CreativeWork', name:p.name, url:canonicalForPath(p.path),
+      image:p.socialImage, creator:studio,
+    })));
+  }
+  if (page.path.startsWith('/work/') || page.type === 'article') {
+    current.mainEntity = {
+      '@type': page.type === 'article' ? 'Article' : 'CreativeWork', name:page.name, url,
+      ...(page.type === 'article' ? {headline:page.name, author:studio} : {creator:studio}),
+      description:page.description, image, publisher:studio, mainEntityOfPage:ref(current['@id']),
+    };
+  }
+  return {'@context':'https://schema.org','@graph':graph};
 }
