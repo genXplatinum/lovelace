@@ -60,9 +60,9 @@ function FirstPage() {
 }
 
 const pictures = {
-  college: ['media/g-desk.jpg','Lovepreet at his desk'],
-  mohali: ['media/g-boardroom.jpg','Lovepreet with colleagues at a meeting'],
-  today: ['projects/digithrive-screen-1000.webp','Cohort, the student records application for Digithrive Institute'],
+  college: ['media/g-desk.jpg','Lovepreet at his desk',768,1376,'/media/g-desk-480.webp 480w, /media/g-desk.jpg 768w'],
+  mohali: ['media/g-boardroom.jpg','Lovepreet with colleagues at a meeting',2000,848,'/media/g-boardroom-480.webp 480w, /media/g-boardroom-800.webp 800w, /media/g-boardroom-1200.webp 1200w, /media/g-boardroom.jpg 2000w'],
+  today: ['projects/digithrive-screen-1000.webp','Cohort, the student records application for Digithrive Institute',1000,681,'/projects/digithrive-screen-720.webp 720w, /projects/digithrive-screen-1000.webp 1000w'],
 };
 
 export default function Story() {
@@ -91,7 +91,7 @@ export default function Story() {
       {chapters.map(({id,title,body,link}) => (
         <section key={id} className="chapter" id={id} aria-labelledby={id+'-title'} tabIndex={-1}>
           {pictures[id] ?
-            <figure><img src={'/'+pictures[id][0]} alt={pictures[id][1]} loading="lazy" decoding="async" /></figure>
+            <figure><img src={'/'+pictures[id][0]} alt={pictures[id][1]} width={pictures[id][2]} height={pictures[id][3]} srcSet={pictures[id][4]} sizes="(max-width: 760px) 92vw, min(42vw,720px)" loading="lazy" decoding="async" /></figure>
             : <FirstPage />}
           <div>
             <h2 id={id+'-title'}>{title}</h2>
@@ -103,7 +103,7 @@ export default function Story() {
         </section>
       ))}
       <div className="chapter-end"><span>Inside Lovelace</span>
-        <Link to="/about">Meet the studio <Arrow direction="right" /></Link>
+        <Link to="/about/">Meet the studio <Arrow direction="right" /></Link>
       </div>
     </article>
   );

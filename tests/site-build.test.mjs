@@ -91,16 +91,17 @@ test('KERBOLT ships a real project page and an optimized card image', () => {
   assert.ok(statSync('dist/projects/tile-kerbolt-medium.webp').size < 100000);
 });
 
-test('client options stay out of the portfolio, the client shortcut stays in the footer', () => {
+test('client options stay out of public navigation and privacy notice is linked', () => {
   for (const path of ['index.html', 'work/index.html']) {
     const page = html(path);
     const main = page.split('<footer')[0];
     assert.doesNotMatch(main, /client-preview|film studio|film concepts|film portfolios|film-picture/i);
-    assert.match(page, /<footer[\s\S]*href="\/client-preview\/film-portfolios\/"/);
-    for (const id of ['purani-dhun','petvet','digithrive']) assert.ok(main.includes('href="/work/' + id + (path === 'index.html' ? '/' : '') + '"'));
+    assert.doesNotMatch(page, /href="\/client-preview\//);
+    assert.match(page, /<footer[\s\S]*href="\/privacy\/"/);
+    for (const id of ['purani-dhun','petvet','digithrive']) assert.ok(main.includes('href="/work/' + id + '/"'));
   }
   assert.match(html('work/index.html'), /Studio studies[\s\S]*KERBOLT/);
-  assert.doesNotMatch(html('index.html'), /href="\/work\/kerbolt"/);
+  assert.doesNotMatch(html('index.html'), /href="\/work\/kerbolt\/"/);
 });
 
 test('Purani Dhun shows the current tape player in the gallery, notes and project', () => {
@@ -149,4 +150,57 @@ test('the legacy Start Here alias works without scripts and has one non-indexabl
   const {pages}=JSON.parse(readFileSync('admin-service/functions/inventory.json','utf8'));
   assert.deepEqual(pages.filter(p=>p.path.replace(/\/$/,'')==='/start-here'),
     [{path:'/start-here',label:'Start here',group:'System',redirect:'/about/',parent:null}]);
+});
+
+test('new service and privacy routes are complete public pages, with honest structured data', () => {
+  const paths=['web-design-mohali','branding','3d-websites','shopify'];
+  for(const p of paths){
+    const path='/services/'+p+'/';
+    const page=html('services/'+p+'/index.html');
+    assert.ok(html('services/index.html').includes('href="'+path+'"'));
+    assert.ok(html('index.html').includes('href="'+path+'"'));
+    assert.ok(page.includes('href="/contact/"'));
+    const json=JSON.parse(page.match(/<script id="seo-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const current=json['@graph'].find(node=>node['@type']==='WebPage');
+    assert.equal(current.mainEntity['@type'],'Service');
+    assert.ok(json['@graph'].some(node=>node['@type']==='LocalBusiness'));
+    assert.ok(statSync('dist/share/share-'+p+'.jpg').size>1000);
+    assert.equal((page.match(/<summary>/g)||[]).length,5);
+  }
+  const privacy=html('privacy/index.html');
+  assert.match(privacy,/project enquiries/i);
+  assert.match(privacy,/GitHub Pages/);
+  assert.match(privacy,/Netlify/);
+  assert.match(privacy,/correction and deletion requests/i);
+  const contact=html('contact/index.html');
+  assert.match(contact,/<noscript>[\s\S]*mailto:ceo@lovelace.co.in[\s\S]*<\/noscript>/);
+  assert.match(contact,/budget-suggestions/);
+  assert.match(contact,/href="\/privacy\/"/);
+  assert.doesNotMatch(html('about/index.html'),/30 crore|estimated net worth/i);
+});
+
+test('indexable links use canonical trailing slashes, and preview routes are kept unlisted',()=>{
+  for(const {path} of SEO_ROUTES){
+    const page=html(join(path.slice(1),'index.html'));
+    const raw=[...elements(parse(page))].filter(n=>n.tagName==='a').map(n=>attr(n,'href')||'');
+    for(const href of raw.filter(s=>/^\/[a-z0-9/-]+(?:[?#]|$)/.test(s))){
+      const base=href.split(/[?#]/)[0];
+      assert.ok(base.endsWith('/'),path+': '+href);
+      assert.doesNotMatch(base,/^\/client-preview\//);
+    }
+  }
+  assert.doesNotMatch(html('sitemap.xml'),/client-preview/);
+  assert.match(html('client-preview/film-portfolios/index.html'),/noindex/);
+});
+
+test('responsive About sources retain the full-size originals and all selected small assets exist',()=>{
+  const nodes=[...elements(parse(html('about/index.html')))].filter(n=>n.tagName==='img');
+  const total=nodes.filter(n=>attr(n,'src')?.includes('/media/')||attr(n,'src')?.includes('studio-portrait')).length;
+  assert.equal(total,5);
+  for(const n of nodes.filter(n=>attr(n,'src')?.includes('/media/')||attr(n,'src')?.includes('studio-portrait'))){
+    assert.ok(attr(n,'srcset') && attr(n,'width') && attr(n,'height'));
+    for(const item of attr(n,'srcset').split(', ')) assert.ok(statSync('dist'+item.split(' ')[0]).size>1000);
+  }
+  assert.ok(statSync('dist/media/g-boardroom-480.webp').size<20000);
+  assert.ok(statSync('dist/media/g-boardroom.jpg').size>100000);
 });

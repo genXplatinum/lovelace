@@ -43,13 +43,13 @@ function Project({ project, priority, list = false, home = false }) {
   const { id, name, discipline, intro, study } = project;
   const Heading = home || study ? 'h3' : 'h2';
   return (
-    <Link className={'piece piece--' + id} to={'/work/' + id}>
+    <Link className={'piece piece--' + id} to={'/work/' + id + '/'}>
       <div className="piece__art">
         <ProjectCover project={project} priority={priority} thumb={list} />
         {!list && project.mobile && (
           <div aria-hidden="true" className="piece-preview">
-            <img alt="" loading="lazy" fetchPriority="low" src={'/projects/' + project.image + '-small.webp'} />
-            <img alt="" loading="lazy" fetchPriority="low" src={'/projects/' + project.mobile + '-small.webp'} />
+            <img alt="" loading="lazy" fetchPriority="low" src={'/projects/' + project.image + '-small.webp'} width="1000" height="680" />
+            <img alt="" loading="lazy" fetchPriority="low" src={'/projects/' + project.mobile + '-small.webp'} width="420" height="887" />
           </div>
         )}
       </div>
@@ -72,11 +72,11 @@ export default function Gallery({ home = false }) {
         {home ? (
           <>
             <h2>Selected work <Arrow direction="down" /></h2>
-            <Link to="/work">All projects <Arrow direction="right" /></Link>
+            <Link to="/work/">All projects <Arrow direction="right" /></Link>
           </>
         ) : (
           <>
-            <h1>Work</h1>
+            <h1>Selected design work</h1>
             <div className="views" role="group" aria-label="Project layout">
               <button aria-pressed={!list} onClick={() => setList(false)}>Gallery</button>
               <button aria-pressed={list} onClick={() => setList(true)}>Index</button>
@@ -85,7 +85,7 @@ export default function Gallery({ home = false }) {
         )}
       </div>
       {digital &&
-        <Link className="link clear-selection" to="/work">Show all work <Arrow /></Link>}
+        <Link className="link clear-selection" to="/work/">Show all work <Arrow /></Link>}
       <div className={list ? 'pieces pieces--list' : 'pieces'}>
         {shipped.map((p, i) => <Project key={p.id} project={p} home={home} priority={i < 2} list={list} />)}
       </div>

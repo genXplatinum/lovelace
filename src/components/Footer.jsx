@@ -14,7 +14,7 @@ export default function Footer() {
           <div className="footer__hello">
             <p>Project enquiries</p>
             <a href={'mailto:' + site.email}>{site.email} <Arrow /></a>
-            <Link className="footer__brief" to="/contact">Start a project <Arrow direction="right" /></Link>
+            <Link className="footer__brief" to="/contact/">Start a project <Arrow direction="right" /></Link>
           </div>
         )}
         <div className="footer__columns">
@@ -26,10 +26,10 @@ export default function Footer() {
             {nav.map(({ label, to }) => <Link key={to} to={to}>{label}</Link>)}
           </nav>
           <nav aria-label="Working together">
-            <Link to="/story">Our story</Link>
-            <Link to="/the-brief">The brief</Link>
-            <Link to="/method">How we work</Link>
-            <Link to="/contact">Contact</Link>
+            <Link to="/story/">Our story</Link>
+            <Link to="/the-brief/">The brief</Link>
+            <Link to="/method/">How we work</Link>
+            <Link to="/contact/">Contact</Link>
           </nav>
           <div>
             {site.social.map(({ label, href }) =>
@@ -39,9 +39,7 @@ export default function Footer() {
         </div>
         <div className="footer__base small">
           <span suppressHydrationWarning>© {new Date().getFullYear()} Lovelace Design Studio</span>
-          <a className="footer__films" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
-            Client previews <Arrow />
-          </a>
+          <Link className="footer__films" to="/privacy/">Privacy notice <Arrow direction="right" /></Link>
           <button onClick={() => {
             document.getElementById('main')?.focus({ preventScroll: true });
             window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });

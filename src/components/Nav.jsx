@@ -56,7 +56,7 @@ export default function Nav() {
       <div className="container nav__inner">
         <Link to="/" aria-label="Lovelace home"><Logo /></Link>
         <nav className="nav__links" aria-label="Primary">{links}</nav>
-        <Link to="/contact" className="nav__cta">Get in touch <Arrow /></Link>
+        <Link to="/contact/" className="nav__cta">Get in touch <Arrow /></Link>
         <button type="button" ref={toggle} className="nav__burger"
           aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
           aria-controls="menu" onClick={() => setOpen(!open)}>
@@ -65,7 +65,7 @@ export default function Nav() {
       </div>
       <nav id="menu" className="nav__menu container" aria-label="Mobile" hidden={!open}>
         {links}
-        <NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/contact/">Contact</NavLink>
         <a className="link" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
       </nav>
     </header>

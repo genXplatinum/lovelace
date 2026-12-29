@@ -7,7 +7,7 @@ export default function WorkGrid({ heading: Heading = 'h3' }) {
     <div className="work-grid">
       {caseStudies.map((p) => (
         <Link
-          to={'/work/' + p.id}
+          to={'/work/' + p.id + '/'}
           key={p.id}
           className={'project-link p-' + p.id}
         >

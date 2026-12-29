@@ -26,7 +26,7 @@ export default function FilmShowcase() {
         </div>
         <div aria-live="polite" className="film-feature__links">
           <a className="link" href={selected.href} target="_blank" rel="noreferrer">Open {selected.name} <Arrow /></a>
-          <Link to="/work#film-studios" className="small">See the series</Link>
+          <Link to="/work/#film-studios" className="small">See the series</Link>
         </div>
       </div>
     </article>

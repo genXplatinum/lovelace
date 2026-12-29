@@ -1,0 +1,29 @@
+import { Link } from 'react-router-dom';
+import { businessContact } from '../data/contact';
+import Arrow from '../components/Icon';
+import './ServiceDetail.css';
+
+export default function Privacy() {
+  return <article className="studio-detail content service-detail">
+    <div className="page-head"><h1>Privacy notice</h1><p>How Lovelace handles information you share with the studio. Updated 29 December 2026.</p></div>
+    <div className="service-copy">
+      <section><h2>Who we are</h2>
+        <p>Lovelace Design Studio operates as {businessContact.businessName} in Mohali, Punjab, India.</p>
+        <p>For questions about this notice or your information, email <a className="link" href={'mailto:' + businessContact.email}>{businessContact.email}</a>.</p>
+      </section>
+      <section><h2>Your project enquiries</h2>
+        <p>If you use our enquiry form, we receive your name, email address, project description and, when supplied, project type and budget. The form also records the time it was received. We use this information to respond to your request and discuss your proposed project. If you email us instead, we receive the information you include in that correspondence.</p>
+        <p>Name, email and project description are needed to submit the form. The budget and project type are optional. Please do not include passwords, payment card details or other sensitive information.</p>
+      </section>
+      <section><h2>Website and hosting</h2>
+        <p>The public website is hosted on GitHub Pages. Form submissions are sent to a Netlify service and stored in the studio's access-controlled inbox. Email is handled through the studio's email service. These infrastructure providers may process technical request information such as an IP address or browser details to deliver and secure their services.</p>
+        <p>The public studio website does not currently load advertising pixels or a third-party analytics script. Links to other websites take you outside this website and those services have their own privacy practices.</p>
+      </section>
+      <section><h2>Access, correction and deletion requests</h2>
+        <p>If you would like to know what enquiry information the studio holds about you, correct it, ask for its deletion or withdraw your enquiry, email the contact address above. Please give enough detail for us to identify your enquiry without sending sensitive documents. We may need to confirm your identity or retain information where required by applicable law.</p>
+        <p>We keep enquiry information in the studio inbox to respond and manage correspondence. There is no published automatic deletion schedule; you can contact us about retention or deletion at any time.</p>
+      </section>
+    </div>
+    <Link className="link" to="/contact/">Contact the studio <Arrow direction="right" /></Link>
+  </article>;
+}

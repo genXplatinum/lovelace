@@ -89,7 +89,7 @@ function SiteHeader() {
           </NavLink>
         ))}
       </nav>
-      <Link className="head-contact" to="/contact">
+      <Link className="head-contact" to="/contact/">
         <RollLabel>Start a project</RollLabel>
       </Link>
       <button
@@ -132,7 +132,7 @@ function SiteFooter() {
             in mind?
           </h2>
           <div>
-            <Action to="/contact" light>
+            <Action to="/contact/" light>
               Start a conversation
             </Action>
             <a className="email-inline" href={'mailto:' + site.email}>
@@ -143,9 +143,7 @@ function SiteFooter() {
       )}
       <div className="footer-meta">
         <span>Lovelace IT Solutions · Mohali, India</span>
-        <a className="film-portfolios" href={import.meta.env.BASE_URL + 'client-preview/film-portfolios/'}>
-          Film portfolios
-        </a>
+        <Link className="film-portfolios" to="/privacy/">Privacy notice</Link>
         <div>
           {site.social.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer">

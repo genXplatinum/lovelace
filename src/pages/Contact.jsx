@@ -73,7 +73,7 @@ export default function Contact() {
           <a className="contact__email" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
           <p className="small">We usually reply within two working days.</p>
           <BusinessAddress id="business-address" />
-          <Link to="/the-brief" className="link">Help with your brief <Arrow direction="right" /></Link>
+          <Link to="/the-brief/" className="link">Help with your brief <Arrow direction="right" /></Link>
         </div>
         {status === 'received' ? (
           <div className="enquiry-receipt" role="status">
@@ -98,12 +98,17 @@ export default function Contact() {
             </select>
           </label>
           <label htmlFor="budget">Budget (optional)
-            <input {...field('budget')} placeholder="Amount and currency" maxLength={90} />
+            <input {...field('budget')} list="budget-suggestions" placeholder="Amount or range, with currency" maxLength={90} />
+            <datalist id="budget-suggestions">
+              {['Below INR 50,000', 'INR 50,000 - 1 lakh', 'INR 1 - 3 lakh', 'INR 3 lakh or more', 'Still deciding'].map(budget => <option key={budget} value={budget} />)}
+            </datalist>
           </label>
           <label htmlFor="message">A little about the project
             <textarea {...field('message')} rows="5" required maxLength={2500}
               onInput={event => event.target.setCustomValidity(event.target.value.trim() ? '' : 'Please add a few words about the project.')} />
           </label>
+          <p className="small">Your details are used to respond to your project enquiry. Read the <Link className="link" to="/privacy/">privacy notice</Link>.</p>
+          <noscript><p>JavaScript is needed to send this form. You can still <a className="link" href={'mailto:' + site.email}>email the studio directly</a>.</p></noscript>
           <div className="enquiry__actions">
             <button type="submit" value="send" className="btn" disabled={!enabled || busy}>{busy ? 'Sending…' : 'Send enquiry'} <Arrow direction="right" /></button>
             <button type="submit" value="copy" className="link" disabled={!enabled || busy}>Copy enquiry</button>

@@ -6,7 +6,7 @@ export default function Sculpture() {
   return (
     <>
       <div className="sculpture" data-ready="false" aria-hidden="true">
-        <img className="sculpture__still" {...artwork('iris')} alt="" fetchPriority="high" draggable="false" />
+        <img className="sculpture__still" {...artwork('iris')} width="1244" height="1244" alt="" fetchPriority="high" draggable="false" />
         <div className="sculpture__live"><div className="sculpture__surface" /></div>
       </div>
       <div className="art-controls">

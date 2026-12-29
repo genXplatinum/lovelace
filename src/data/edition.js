@@ -1,104 +1,137 @@
+// Lightweight card and navigation metadata shared across the public site.
 export const caseStudies = [
   {
-    id: 'purani-dhun',
-    name: 'Purani Dhun',
-    discipline: 'Music archive',
-    hero: 'tape',
-    coverAlt: 'Cassette artwork for the Purani Dhun listening rooms',
-    image: 'tape-screen',
-    imageAlt: 'Purani Dhun’s dark player with two tape reels and the Saloon Classics room selected',
-    mobile: 'tape-mobile',
-    caption: 'Saloon Classics on the desktop and phone.',
-    headline: 'Nine rooms for Hindi and Punjabi music.',
-    intro: 'A cassette player for a collection of old Hindi and Punjabi songs.',
-    brief: 'You might remember a song from the barber’s shop and still have no idea who sang it. We organised the collection around places like that, so you can start with a room instead of a name.',
-    decision: 'Choose a room and the light changes. Press play and the tape starts moving. As the spool on the left empties, the one on the right fills up. You can see how much of the song is left without reading the time.',
-    facts: ['Art direction', 'Interaction design', 'Web development'],
-    live: 'https://puranidhun.in/',
-  },
-  {
-    id: 'petvet',
-    name: 'Petvet Care',
-    discipline: 'Bilingual website',
-    hero: 'courtyard',
-    coverAlt: 'A Petvet Care print with a Mithila illustration of a cow, a puppy and a peacock',
-    image: 'courtyard-screen',
-    imageAlt: 'A Maithili greeting and a painted courtyard on the Petvet Care homepage',
-    mobile: 'courtyard-mobile',
-    caption: 'Home visits in Darbhanga. The same greeting in Maithili on a computer and a phone.',
-    headline: 'A vet who comes to your courtyard.',
-    intro: 'Home visits for pets and farm animals in Darbhanga, Bihar.',
-    brief: 'Dr Rajpal Singh travels to the animals he treats. A photograph of a clinic would have given families in Darbhanga the wrong idea about how to see him.',
-    decision: 'We opened with a greeting in Maithili. Beneath a peacock, a cow bends to greet a puppy. The phone number and WhatsApp button sit beside the painting, so a family can reach Dr Singh as soon as the page opens.',
-    facts: ['Art direction', 'Maithili and English typography', '3D and development'],
-    live: 'https://drpetvet.in/',
-  },
-  {
-    id: 'digithrive',
-    name: 'Digithrive Institute',
-    discipline: 'Web application',
-    hero: 'cohort',
-    coverAlt: 'Cohort, a student dashboard for Digithrive Institute',
-    image: 'digithrive-screen',
-    imageAlt:
-      'The Cohort student-management dashboard shown with demonstration data',
-    caption: 'Cohort, shown with demonstration records.',
-    headline: 'Where the institute keeps track of fees and attendance.',
-    intro:
-      'Cohort lets the institute track attendance and reconcile payments against the same student record.',
-    brief:
-      'An enrolment changes more than the class list. It affects fees, payment plans and attendance. The team needed to see the same student across these daily tasks.',
-    decision:
-      'The dashboard gives an overview, then leads into individual records. Staff can match a payment on a bank statement to an enrolment and check what the student still owes.',
-    facts: ['Product design', 'Interface design', 'Web application'],
-  },
-  {
-    id: 'kerbolt',
-    name: 'KERBOLT',
-    discipline: 'Studio study',
-    study: true,
-    hero: 'kerbolt',
-    imageAlt: 'KERBOLT lettering on glossy yellow and vermilion vinyl stickers',
-    headline: 'A sticker for the ride home.',
-    intro: 'A study in lettering for two cycling stickers.',
-    brief: 'How wide can the letters get before a name stops being legible? For this study, we gave ourselves the width of a bicycle frame bag and two colours of vinyl.',
-    decision: 'We drew the letters wide and kept the gaps tight. Black ink holds the word together on both colours of glossy vinyl. We imagined the yellow sticker in a welcome pack and the red one on a night ride.',
-    facts: ['Wordmark adaptation', 'Sticker design', 'Art direction'],
-    palette: [
-      { name: 'Sun Yellow', use: 'Frame bags and welcome packs', tone: 'yellow' },
-      { name: 'Signal Red', use: 'Night rides and limited drops', tone: 'red' },
+    "id": "purani-dhun",
+    "name": "Purani Dhun",
+    "discipline": "Music archive",
+    "hero": "tape",
+    "coverAlt": "Cassette artwork for the Purani Dhun listening rooms",
+    "image": "tape-screen",
+    "imageAlt": "Purani Dhun’s dark player with two tape reels and the Saloon Classics room selected",
+    "mobile": "tape-mobile",
+    "caption": "Saloon Classics on the desktop and phone.",
+    "headline": "Nine rooms for Hindi and Punjabi music.",
+    "intro": "A cassette player for a collection of old Hindi and Punjabi songs.",
+    "facts": [
+      "Art direction",
+      "Interaction design",
+      "Web development"
     ],
+    "live": "https://puranidhun.in/"
   },
+  {
+    "id": "petvet",
+    "name": "Petvet Care",
+    "discipline": "Bilingual website",
+    "hero": "courtyard",
+    "coverAlt": "A Petvet Care print with a Mithila illustration of a cow, a puppy and a peacock",
+    "image": "courtyard-screen",
+    "imageAlt": "A Maithili greeting and a painted courtyard on the Petvet Care homepage",
+    "mobile": "courtyard-mobile",
+    "caption": "Home visits in Darbhanga. The same greeting in Maithili on a computer and a phone.",
+    "headline": "A vet who comes to your courtyard.",
+    "intro": "Home visits for pets and farm animals in Darbhanga, Bihar.",
+    "facts": [
+      "Art direction",
+      "Maithili and English typography",
+      "3D and development"
+    ],
+    "live": "https://drpetvet.in/"
+  },
+  {
+    "id": "digithrive",
+    "name": "Digithrive Institute",
+    "discipline": "Web application",
+    "hero": "cohort",
+    "coverAlt": "Cohort, a student dashboard for Digithrive Institute",
+    "image": "digithrive-screen",
+    "imageAlt": "The Cohort student-management dashboard shown with demonstration data",
+    "caption": "Cohort, shown with demonstration records.",
+    "headline": "Where the institute keeps track of fees and attendance.",
+    "intro": "Cohort lets the institute track attendance and reconcile payments against the same student record.",
+    "facts": [
+      "Product design",
+      "Interface design",
+      "Web application"
+    ]
+  },
+  {
+    "id": "kerbolt",
+    "name": "KERBOLT",
+    "discipline": "Studio study",
+    "study": true,
+    "hero": "kerbolt",
+    "imageAlt": "KERBOLT lettering on glossy yellow and vermilion vinyl stickers",
+    "headline": "A sticker for the ride home.",
+    "intro": "A study in lettering for two cycling stickers.",
+    "facts": [
+      "Wordmark adaptation",
+      "Sticker design",
+      "Art direction"
+    ],
+    "palette": [
+      {
+        "name": "Sun Yellow",
+        "use": "Frame bags and welcome packs",
+        "tone": "yellow"
+      },
+      {
+        "name": "Signal Red",
+        "use": "Night rides and limited drops",
+        "tone": "red"
+      }
+    ]
+  }
 ];
 export const notes = [
   {
-    id: 'a-pattern-for-every-record',
-    title: 'How much tape is left?',
-    subject: 'Inside Purani Dhun',
-    project: 'purani-dhun',
-    body: [
-      'With a cassette, you could tell roughly how much music was left just by holding it up to the light. That little window in the plastic did the job of a progress bar.',
-      'There was another clue. The two reels turned at different speeds. Each turn of a full reel carried more tape past the head, so the smaller reel had to turn faster to keep up.',
-      'We wanted to keep that sense of time in Purani Dhun. Watch the two spools as a song plays. The tape gathers on the right, and the empty space moves to the left.',
-    ],
+    "id": "a-pattern-for-every-record",
+    "title": "How much tape is left?",
+    "subject": "Inside Purani Dhun",
+    "project": "purani-dhun"
   },
   {
-    id: 'a-door-into-the-courtyard',
-    title: 'A door into the courtyard',
-    subject: 'On designing for place',
-    project: 'petvet',
-    body: [
-      'The first question for a visitor to Petvet Care is a practical one. Will this vet come to my home? The opening scene needed to answer it before anyone read a services list.',
-      'In the painting, a cow lowers her head to a puppy. Behind them is a house with a tiled roof. The first words you read are in Maithili. A little further down, you can step into a 3D version of the courtyard.',
-      'We kept the phone number and WhatsApp button above it. If you are calling about a sick animal, you should never have to wait for the courtyard to load.',
-    ],
+    "id": "a-door-into-the-courtyard",
+    "title": "A door into the courtyard",
+    "subject": "On designing for place",
+    "project": "petvet"
   },
+  {
+    "id": "website-or-app",
+    "title": "Do you need a website or an app?",
+    "subject": "Choosing a useful brief",
+    "project": "digithrive"
+  },
+  {
+    "id": "when-3d-helps",
+    "title": "When does a 3D website help?",
+    "subject": "Choosing interaction with purpose",
+    "project": "petvet"
+  }
 ];
 export const menu = [
-  ['Start here', '/about'],
-  ['The brief', '/the-brief'],
-  ['Method', '/method'],
-  ['Services', '/services'],
-  ['Work', '/work'],
-  ['Notes', '/notes'],
+  [
+    "Start here",
+    "/about/"
+  ],
+  [
+    "The brief",
+    "/the-brief/"
+  ],
+  [
+    "Method",
+    "/method/"
+  ],
+  [
+    "Services",
+    "/services/"
+  ],
+  [
+    "Work",
+    "/work/"
+  ],
+  [
+    "Notes",
+    "/notes/"
+  ]
 ];

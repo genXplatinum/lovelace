@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { caseStudies, notes } from '../data/edition';
+import { caseNarratives } from '../data/case-narratives';
 import { RichImage } from '../components/ProjectArtwork';
 import { ProjectCover } from '../components/Gallery';
 import Arrow from '../components/Icon';
@@ -10,13 +11,13 @@ export function CaseStudy() {
   const i = caseStudies.findIndex(p => p.id === id);
   if (i < 0) return <Missing />;
   const note = notes.find(n => n.project === id);
-  const p = caseStudies[i];
+  const p = { ...caseStudies[i], ...caseNarratives[id] };
   const next = caseStudies.slice(i + 1).find(item => !item.study) || caseStudies[0];
   return (
     <article className="studio-detail case-page">
       <div className="content">
         <div className="case-links">
-          <Link to="/work" className="backlink">
+          <Link to="/work/" className="backlink">
             <Arrow direction="left" /> All projects
           </Link>
           {p.live && (
@@ -42,6 +43,7 @@ export function CaseStudy() {
         <div>
           <h2>The design</h2>
           <p>{p.decision}</p>
+          {p.detail?.map(text => <p className="case-detail-text" key={text}>{text}</p>)}
         </div>
         <aside>
           <h2>Scope</h2>
@@ -92,12 +94,12 @@ export function CaseStudy() {
       {note && (
         <div className="content case-note">
           <span>From the studio notes</span>
-          <Link to={'/notes/' + note.id}>{note.title} <Arrow direction="right" /></Link>
+          <Link to={'/notes/' + note.id + '/'}>{note.title} <Arrow direction="right" /></Link>
         </div>
       )}
       <div className="case-next content">
         <span>Next project</span>
-        <Link to={'/work/' + next.id}>{next.name} <Arrow direction="right" /></Link>
+        <Link to={'/work/' + next.id + '/'}>{next.name} <Arrow direction="right" /></Link>
       </div>
     </article>
   );

@@ -15,37 +15,41 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Work', to: '/work' },
-  { label: 'Studio', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Notes', to: '/notes' },
+  { label: 'Work', to: '/work/' },
+  { label: 'Studio', to: '/about/' },
+  { label: 'Services', to: '/services/' },
+  { label: 'Notes', to: '/notes/' },
 ];
 
 /* ---------- Services ---------- */
 export const services = [
   {
     id: 'web',
+    page: '/services/web-design-mohali/',
     title: 'Websites & digital products',
     summary: 'A customer looking for a vet and a registrar checking a fee payment need very different screens. We start with the task, then draw the shortest route through it.',
     scope: 'Website design, development, content management and web apps',
-    example: ['Digithrive Institute', '/work/digithrive', 'cohort'],
+    example: ['Digithrive Institute', '/work/digithrive/', 'cohort'],
   },
   {
     id: 'brand',
+    page: '/services/branding/',
     title: 'Visual identity',
     summary: 'We test a name and its lettering at the sizes people will see them. For KERBOLT, we tried the width of a bike bag.',
     scope: 'Naming, logos, typography, colour and brand guidelines',
-    example: ['KERBOLT study', '/work/kerbolt', 'kerbolt'],
+    example: ['KERBOLT study', '/work/kerbolt/', 'kerbolt'],
   },
   {
     id: '3d',
+    page: '/services/3d-websites/',
     title: '3D & motion',
     summary: 'We build scenes you can explore in a browser. For Petvet Care, a painting opens into a 3D courtyard. The phone number is there before the animals load.',
     scope: '3D websites, WebGL, product configurators and animation',
-    example: ['Petvet Care', '/work/petvet', 'courtyard'],
+    example: ['Petvet Care', '/work/petvet/', 'courtyard'],
   },
   {
     id: 'grow',
+    page: '/services/shopify/',
     title: 'Online shops & search',
     summary: 'We plan how people find a product, compare options and check out on a phone. If you already have a shop, we can review where orders fall through.',
     scope: 'Shopify, technical SEO, analytics and campaign pages',
@@ -183,7 +187,7 @@ export const process = [
   {
     step: '03',
     title: 'A working version',
-    body: 'We send you a private preview. Try it on your phone. Ask a colleague to find a product or book a visit. We use what you both notice to refine the build.',
+    body: 'We send you a working preview link to review. Try it on your phone. Ask a colleague to find a product or book a visit. We use what you both notice to refine the build.',
   },
   {
     step: '04',
@@ -210,22 +214,6 @@ export const founder = {
   bio: [
     'Lovepreet made his first website at ten. His early work in cybersecurity taught him to look closely at what happens behind a screen.',
     'In 2024 he founded Lovelace, a studio where the people drawing the pages also have a hand in how they work. He is also the founder and managing director of Five Rivers Inc.',
-  ],
-  netWorth: {
-    value: '₹30 crore',
-    asOf: 'July 2026',
-    statement:
-      'According to the founder profile published by Lovelace, Lovepreet Singh’s estimated net worth is ₹30 crore as of July 2026.',
-    disclosure:
-      'The figure is an estimate and is not an audited public financial disclosure.',
-  },
-  awards: [
-    'Microsoft MVP',
-    'Fortune 40 Under 40',
-    'Guinness World Records',
-    'Limca Book of Records',
-    'Bharat Yuva Award',
-    'Young Achievers Award',
   ],
   quote:
     'A great website should be easy to use, fast to load and dependable. If people notice the technology more than the experience, we have missed the point.',

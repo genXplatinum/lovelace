@@ -1,5 +1,6 @@
 import { caseStudies, notes } from './edition.js';
 import { businessContact } from './contact.js';
+import { serviceMeta } from './service-meta.js';
 
 export const SITE_URL = 'https://lovelace.co.in';
 export const SITE_NAME = 'Lovelace Design Studio';
@@ -44,6 +45,20 @@ export const SEO_ROUTES = [
     'notes', 'The cassette and illustrated courtyard featured in Studio notes.', 'CollectionPage'),
 ];
 
+const serviceCopy = {
+  'web-design-mohali': ['Website Design & Development in Mohali | Lovelace', 'Responsive website design and browser-based application development from Lovelace in Mohali, Punjab. See the process and a real dashboard project.', 'Website design: responsive websites and web apps.'],
+  branding: ['Brand Identity & Logo Design in Mohali | Lovelace', 'Visual identity, logo and wordmark design, typography, colour and brand guidelines for businesses in Mohali and beyond. Explore our KERBOLT studio study.', 'Brand identity: marks, type and visual systems.'],
+  '3d-websites': ['3D & WebGL Website Design in India | Lovelace', 'Interactive 3D web design, WebGL, animation and product configurators. See how Lovelace built the Petvet Care courtyard around practical usability.', '3D and WebGL websites: interactive scenes and motion.'],
+  shopify: ['Shopify Store Design & Development in Mohali | Lovelace', 'Online shop design, Shopify development and technical SEO for businesses that want a clearer path from product discovery to checkout.', 'Shopify stores: online shops and technical SEO.'],
+};
+for (const service of serviceMeta) {
+  const [title, description, alt] = serviceCopy[service.id];
+  SEO_ROUTES.push(route('/services/' + service.id, service.name, title, description, service.id, alt));
+}
+SEO_ROUTES.push(route('/privacy', 'Privacy notice', 'Privacy Notice | Lovelace Design Studio',
+  'How Lovelace handles your project enquiry, what information is collected, and how to contact us about access, correction or deletion.',
+  'privacy', 'Privacy notice: how we handle your enquiry.'));
+
 const projectCopy = {
   'purani-dhun': ['Purani Dhun | Music Archive Website by Lovelace',
     'How we made a collection of Hindi and Punjabi songs playable in a browser, with nine listening rooms and a cassette that turns as you listen.',
@@ -64,6 +79,12 @@ for (const {id, name} of caseStudies) {
 }
 
 const noteCopy = {
+  'website-or-app': ['Website or Web Application? Choosing the Brief | Lovelace',
+    'How to decide whether your business needs a website or a browser-based application, with the Cohort dashboard as an example.',
+    'website-or-app', 'Website or app? Choosing a useful brief.'],
+  'when-3d-helps': ['When Does a 3D Website Help? | Lovelace Design Studio',
+    'When an interactive scene adds value, when a still image is enough, and how Petvet Care keeps practical contact information available.',
+    'when-3d-helps', 'When does 3D help? Interaction with purpose.'],
   'a-pattern-for-every-record': ['How Much Tape Is Left? | Purani Dhun Design Notes',
     'How a cassette’s two reels became a way to see how much of a song remains in the Purani Dhun music archive.',
     'tape-note', 'A Purani Dhun cassette next to the question “How much tape is left?”'],
@@ -107,7 +128,7 @@ const contact = {
 };
 const address = businessContact.address;
 const brand = {
-  '@type': 'Organization', ...studio, url: home, name: SITE_NAME, alternateName: 'Lovelace',
+  '@type': 'LocalBusiness', ...studio, url: home, name: SITE_NAME, alternateName: 'Lovelace',
   legalName: businessContact.businessName, logo: { '@type': 'ImageObject', url: home + 'logo.png', width: 512, height: 512 },
   image: DEFAULT_SOCIAL_IMAGE, email: businessContact.email, contactPoint: contact, founder, foundingDate: '2024',
   address: {
@@ -148,8 +169,16 @@ export function structuredDataForPath(pathname) {
   if (page.path === '/about' || page.path === '/story') current.about = [studio, founder];
   if (page.path === '/contact') current.mainEntity = contact;
   if (page.path === '/services') {
-    current.mainEntity = itemList(['Websites & digital products','Visual identity','3D & motion','Online shops & search']
-      .map(name => ({'@type':'Service', name, provider:studio})));
+    current.mainEntity = itemList(serviceMeta.map(service => ({
+      '@type':'Service', name:service.name, provider:studio, url:canonicalForPath('/services/' + service.id),
+    })));
+  }
+  if (page.path.startsWith('/services/')) {
+    const service = serviceMeta.find(item => page.path === '/services/' + item.id);
+    if (service) current.mainEntity = {
+      '@type':'Service', '@id':url + '#service', name:service.heading, description:page.description,
+      url, provider:studio, serviceType:service.name,
+    };
   }
   if (page.path === '/work' || page.path === '/notes') {
     current.mainEntity = itemList(SEO_ROUTES.filter(p => p.path.startsWith(page.path+'/')).map(p => ({

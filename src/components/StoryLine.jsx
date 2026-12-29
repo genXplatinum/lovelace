@@ -26,7 +26,7 @@ export function StoryPreview() {
         {chapters.map(({ id, preview }, i) => (
           <div key={id} id={'intro-' + id}>
             <p id={'text-' + id}>{preview}</p>
-            <Link className="link" to={'/story' + (i ? '#' + id : '')}>
+            <Link className="link" to={'/story/' + (i ? '#' + id : '')}>
               {i ? 'Read this chapter' : 'Read our story'} <Arrow direction="right" />
             </Link>
           </div>

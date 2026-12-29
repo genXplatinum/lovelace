@@ -33,7 +33,7 @@ export default function Home() {
         <figure>
           <RichImage file="studio-portrait.webp" alt="Lovepreet Singh, founder of Lovelace" />
           <figcaption className="small">Lovepreet Singh, founder
-            <Link to="/about" className="link">Meet the studio <Arrow direction="right" /></Link>
+            <Link to="/about/" className="link">Meet the studio <Arrow direction="right" /></Link>
           </figcaption>
         </figure>
         <StoryPreview />
@@ -42,7 +42,7 @@ export default function Home() {
         <h2>Services</h2>
         <div>
           {services.map(service => (
-            <Link to={'/services#' + service.id} key={service.id}>
+            <Link to={service.page} key={service.id}>
               {service.title}<Arrow direction="right" />
             </Link>
           ))}

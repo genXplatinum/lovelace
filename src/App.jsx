@@ -13,6 +13,8 @@ const Story = lazy(() => import('./pages/Story'));
 const Brief = editorial('Brief');
 const Method = editorial('Method');
 const Services = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 const Notes = editorial('Notes');
 const Note = editorial('Note');
 
@@ -25,10 +27,12 @@ export default function App() {
         <Route path="work/:id" element={<CaseStudy />} />
         <Route path="about" element={<About />} />
         <Route path="story" element={<Story />} />
-        <Route path="start-here" element={<Navigate to="/about" replace />} />
+        <Route path="start-here" element={<Navigate to="/about/" replace />} />
         <Route path="the-brief" element={<Brief />} />
         <Route path="method" element={<Method />} />
         <Route path="services" element={<Services />} />
+        <Route path="services/:id" element={<ServiceDetail />} />
+        <Route path="privacy" element={<Privacy />} />
         <Route path="notes" element={<Notes />} />
         <Route path="notes/:id" element={<Note />} />
         <Route path="contact" element={<Contact />} />

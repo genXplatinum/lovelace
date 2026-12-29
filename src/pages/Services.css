@@ -8,6 +8,7 @@
 }
 .service h2 { font-size: clamp(30px, 3.3vw, 66px); }
 .service p.small { margin-top: 1.5em; color: var(--muted); }
+.service__details { margin-top: 1.4em; }
 .service > a { justify-self: end; }
 .service__example { width: 90%; }
 .service__example img { width: 100%; aspect-ratio: 1.36; object-fit: cover; border-radius: 4px; object-position: left; }

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { SITE_NAME, SITE_URL, SEO_ROUTES, canonicalForPath } from '../src/data/seo.js';
 
 // Official public brand reference; derive live tokens and public page cards on every build.
-const version='1.0.0';
+const version='1.1.0';
 const root=':root {'+readFileSync('src/index.css','utf8').split(':root {')[1].split('}')[0]+'}';
 const fonts=readFileSync('src/fonts.css','utf8').trim();
 const tokens=Object.fromEntries([...root.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([,k,v])=>[k,v.trim()]));

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { caseStudies, notes } from '../src/data/edition.js';
+import { serviceMeta } from '../src/data/service-meta.js';
 
 // Use every built HTML document. The XML sitemap intentionally excludes client previews.
 export function buildInventory(root) {
@@ -8,7 +9,8 @@ export function buildInventory(root) {
     ['/', 'Lovelace Design Studio'], ['/work/', 'Work'], ['/about/', 'Studio'],
     ['/services/', 'Services'], ['/notes/', 'Notes'], ['/the-brief/', 'The brief'],
     ['/method/', 'How we work'], ['/contact/', 'Contact'], ['/admin/', 'Studio admin'],
-    ['/brand-kit/', 'Brand kit'], ['/404.html', 'Page not found'], ['/client-preview/film-studio/', 'Earlier film studies'],
+    ['/brand-kit/', 'Brand kit'], ['/privacy/', 'Privacy notice'],
+    ...serviceMeta.map(service => ['/services/' + service.id + '/', service.name]), ['/404.html', 'Page not found'], ['/client-preview/film-studio/', 'Earlier film studies'],
     ['/client-preview/film-portfolios/', 'Film portfolios'],
     ...caseStudies.map(p => ['/work/' + p.id + '/', p.name]),
     ...notes.map(n => ['/notes/' + n.id + '/', n.title]),

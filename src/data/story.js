@@ -32,7 +32,7 @@ export const chapters = [
       'That matters when a perfectly good drawing turns out to be wrong. Put a clinic on the front page of a vet’s website and families start looking for directions. In Darbhanga, Dr Rajpal Singh makes house calls.',
       'We drew a courtyard. The button beside it lets you tell the doctor where you live.',
     ],
-    link: ['Visit the courtyard', '/work/petvet'],
+    link: ['Visit the courtyard', '/work/petvet/'],
   },
   {
     id: 'today',
@@ -44,6 +44,6 @@ export const chapters = [
       'For Digithrive Institute, we built a way to match each payment to an enrolment. Staff can open the student’s record and see what came in and what remains to be paid.',
       'The first time you make a web page, the pleasure is seeing your own words appear on a screen. Years later, it can be as simple as seeing the right name beside a payment.',
     ],
-    link: ['See the student records project', '/work/digithrive'],
+    link: ['See the student records project', '/work/digithrive/'],
   },
 ];
