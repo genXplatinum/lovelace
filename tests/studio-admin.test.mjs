@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scryptSync, randomBytes } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { authenticate } from '../admin-service/lib/auth.mjs';
 import { buildInventory } from '../scripts/portal-map.mjs';
 
@@ -10,7 +10,7 @@ test('portal data and verifier stay outside public files and sitemap', () => {
   const script = readFileSync('dist/admin/studio.js','utf8');
   assert.match(login,/noindex, nofollow/);
   assert.doesNotMatch(login + script,/misterlove\.in|STUDIO_VERIFIER|film-portfolios|inventory\.json/);
-  assert.doesNotMatch(readFileSync('dist/sitemap.xml','utf8'),/\/admin\//);
+  assert.doesNotMatch(readFileSync('dist/sitemap.xml','utf8'),/\/(?:admin|client-preview)\//);
   assert.ok(!existsSync('dist/admin-service'));
   assert.ok(!existsSync('dist/admin/inventory.json'));
   assert.doesNotMatch(readFileSync('dist/index.html','utf8'),/href="\/admin/);
@@ -22,9 +22,9 @@ test('portfolio, notes, film concepts and nested preview pages have working pare
   assert.equal(paths.size,pages.length);
   assert.equal(paths.get('/work/purani-dhun/').parent,'/work/');
   assert.equal(paths.get('/notes/a-pattern-for-every-record/').parent,'/notes/');
-  assert.equal(paths.get('/client-preview/lovelight/work.html').parent,'/client-preview/lovelight/');
-  assert.equal(paths.get('/client-preview/film-portfolios/misterlove-services.html').parent,'/client-preview/film-portfolios/misterlove.html');
-  assert.ok(pages.filter(p=>p.group==='Client previews').length>=32);
+  const source = existsSync('public/client-preview') ? globSync('**/*.html', {cwd:'public/client-preview'}) : [];
+  const expected = source.map(file => '/client-preview/' + file.replaceAll('\\','/').replace(/(^|\/)index\.html$/, '$1')).sort();
+  assert.deepEqual(pages.filter(p => p.group === 'Client previews').map(p => p.path).sort(), expected);
   for (let p of pages) {
     const seen = new Set();
     while (p?.parent) {
