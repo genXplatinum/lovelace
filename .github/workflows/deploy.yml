@@ -35,9 +35,20 @@ jobs:
       - run: npm audit --audit-level=moderate
       - run: npm audit --prefix admin-service --audit-level=moderate
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      # GitHub's Pages composite calls upload-artifact@v4 internally. Package
+      # its Linux tar format directly so every action, including upload, is pinned.
+      - name: Package Pages artifact
+        shell: sh
+        run: |
+          tar --dereference --hard-dereference --directory dist \
+            --exclude=.git --exclude=.github -cf "$RUNNER_TEMP/artifact.tar" .
+      - name: Upload Pages artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: dist
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build
