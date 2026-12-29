@@ -2,6 +2,7 @@ import {scrypt,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 import {gate,readJson,reject,requestError,headers} from './http.mjs';
 export {headers,origin} from './http.mjs';
+import { validVerifier } from './sessions.mjs';
 const derive=promisify(scrypt);
 // Bound simultaneous expensive password derivations per process; edge limit
 // remains the distributed first line of defence.
@@ -9,7 +10,7 @@ let activeDerivations=0;
 export async function authenticate(request,verifier,inventory,issueSession){
   const denied=gate(request);
   if(denied)return denied;
-  if(!/^[a-f0-9]{48}\.[a-f0-9]{128}$/.test(verifier||''))return reject(503);
+  if(!validVerifier(verifier))return reject(503);
   try{
     const data=await readJson(request,4096);
     if(typeof data.username!=='string'||typeof data.password!=='string'||!data.username||!data.password||data.username.length>128||data.password.length>512)return reject(400);

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/admin/studio.css?v=3">
-  <script src="/admin/studio.js?v=4" defer></script>
+  <script src="/admin/studio.js?v=5" defer></script>
 </head>
 <body>
   <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,10 +34,12 @@
         <button type="button" id="show" aria-label="Show password" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg></button>
       </div>
       <button class="submit primary" type="submit" disabled>Log In</button>
+      <small>Signing in ends your previous studio session.</small>
     </form>
     <noscript>Enable JavaScript to log in.</noscript>
     <a class="return" href="/">← Go to Lovelace Design Studio</a>
   </main>
+  <p id="resuming" role="status" hidden>Checking your studio session...</p>
   <div id="portal" hidden>
     <header>
       <button id="burger" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true"><use href="#menuicon"/></svg></button>

@@ -5,7 +5,9 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,globSync,existsS
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {authenticate} from '../admin-service/lib/auth.mjs';
-import {handleMail,issueSession} from '../admin-service/lib/enquiries.mjs';
+import {handleMail} from '../admin-service/lib/enquiries.mjs';
+import {issueSession,sessionSlot} from '../admin-service/lib/sessions.mjs';
+import {memoryStore} from '../scripts/local-memory-store.mjs';
 import {readJson,headers} from '../admin-service/lib/http.mjs';
 import {hardenPreview} from '../scripts/security.mjs';
 import {filmSharing} from '../scripts/film-sharing.mjs';
@@ -42,24 +44,16 @@ test('origin, media, credentials, headers and unauthenticated inbox fail closed'
   assert.equal(headers['X-Content-Type-Options'],'nosniff');
   assert.equal((await authenticate(request('{"username":"not-owner","password":"test"}'),verifier,{})).status,401);
 });
-test('sessions require unique confirmed write; invalid stored expiry fails closed',async()=>{
-  await assert.rejects(issueSession({setJSON:async()=>({modified:false})}));
-  const writes=new Map(),store={
-    async setJSON(key,value,options){
-      assert.match(key,/^sessions\/[a-f0-9]{64}$/);
-      assert.deepEqual(options,{onlyIfNew:true});
-      writes.set(key,value);return {modified:true};
-    },
-    get:async key=>writes.get(key),delete:async key=>writes.delete(key),
-    list:()=>assert.fail('Invalid sessions must never read messages'),
-  };
-  const {token,expires}=await issueSession(store);
+test('session writes must be confirmed; a malformed expiry is rejected before inbox storage is listed',async()=>{
+  await assert.rejects(issueSession({setJSON:async()=>({modified:false})},verifier));
+  const {items,store}=memoryStore();
+  const {token,expires}=await issueSession(store,verifier);
   assert.match(token,/^[a-f0-9]{64}$/);
-  const key='sessions/'+createHash('sha256').update(token).digest('hex');
-  assert.deepEqual(writes.get(key),{expires});
-  writes.set(key,{expires:'not-a-date'});
-  assert.equal((await handleMail(request('{}',{authorization:'Bearer '+token}),()=>store,'inbox')).status,401);
-  assert.equal(writes.has(key),false);
+  assert.equal(items.get(sessionSlot).expires,expires);
+  assert.doesNotMatch(JSON.stringify([...items]),new RegExp(token+'|'+verifier.replace('.','\\\\.')));
+  items.get(sessionSlot).expires='not-a-date';
+  store.list=()=>assert.fail('Invalid sessions must never read messages');
+  assert.equal((await handleMail(request('{}',{authorization:'Bearer '+token}),()=>store,'inbox',verifier)).status,401);
 });
 test('preview CSP hashes actual trusted inline assets and restricts script, network and submission',()=>{
   const source='<head><meta charset="utf-8"><style>body{color:black}</style><script>const test=1;</script></head>';

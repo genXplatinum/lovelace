@@ -5,10 +5,12 @@ import { join } from 'node:path';
 import { randomBytes, scryptSync } from 'node:crypto';
 import { preview } from 'vite';
 import { authenticate, origin } from '../admin-service/lib/auth.mjs';
-import { handleMail, issueSession } from '../admin-service/lib/enquiries.mjs';
+import { handleMail } from '../admin-service/lib/enquiries.mjs';
+import { issueSession, sessionSlot } from '../admin-service/lib/sessions.mjs';
+import { memoryStore } from './local-memory-store.mjs';
 
 const base = join(process.env.LOCALAPPDATA || homedir(), 'LovelaceStudio', 'local-preview');
-for (const dir of ['messages','sessions']) await mkdir(join(base,dir), {recursive:true, mode:0o700});
+await mkdir(join(base,'messages'), {recursive:true, mode:0o700});
 const privateFile = join(base,'login.local');
 if (process.argv.includes('--setup')) {
   const input = process.stdin;
@@ -35,8 +37,12 @@ if (process.argv.includes('--setup')) {
   }
 }
 const verifier = await readFile(privateFile,'utf8').catch(() => {throw Error('Set up the local login with npm run studio -- --setup first.');});
+// Preview sessions are ephemeral; closing this local preview invalidates all of them.
+const {store:sessionStore} = memoryStore();
 const store = {
-  async setJSON(key,value) {
+  getWithMetadata:sessionStore.getWithMetadata,
+  async setJSON(key,value,options) {
+    if (key === sessionSlot) return sessionStore.setJSON(key,value,options);
     await writeFile(join(base,key),JSON.stringify(value),{mode:0o600,flag:'wx'});
     return {modified:true};
   },
@@ -77,8 +83,8 @@ async function api(req,res,next) {
       headers:{origin,'content-type':req.headers['content-type']||'',authorization:req.headers.authorization||''},
     });
     const result = action === 'session'
-      ? await authenticate(request,verifier,JSON.parse(await readFile('admin-service/functions/inventory.json','utf8')),()=>issueSession(store))
-      : await handleMail(request,()=>store,action === 'inbox'?'inbox':'submit');
+      ? await authenticate(request,verifier,JSON.parse(await readFile('admin-service/functions/inventory.json','utf8')),()=>issueSession(store,verifier))
+      : await handleMail(request,()=>store,action === 'inbox'?'inbox':'submit',verifier);
     res.statusCode=result.status;
     for (const [key,value] of result.headers) if (!key.startsWith('access-control-')) res.setHeader(key,value);
     res.end(Buffer.from(await result.arrayBuffer()));

@@ -1,20 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleMail, issueSession } from '../admin-service/lib/enquiries.mjs';
+import { handleMail } from '../admin-service/lib/enquiries.mjs';
+import { issueSession, sessionSlot } from '../admin-service/lib/sessions.mjs';
+import { memoryStore } from '../scripts/local-memory-store.mjs';
 import { readFileSync } from 'node:fs';
 
+const verifier='a'.repeat(48)+'.'+'b'.repeat(128);
 function fixture() {
-  const items = new Map();
-  const store = {
-    get: async key => items.get(key),
-    setJSON: async (key, item) => { items.set(key, item); return {modified:true}; },
-    delete: async key => items.delete(key),
-    list: async ({prefix}) => ({blobs:[...items.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}),
-  };
+  const {items,store}=memoryStore();
   const post = (mode,body={},token='',options={}) => handleMail(new Request('https://example.org/',{
     method:'POST',headers:{origin:'https://lovelace.co.in','content-type':'application/json',
       authorization:'Bearer '+token,...options},body:JSON.stringify(body),
-  }),()=>store,mode);
+  }),()=>store,mode,verifier);
   return {items,store,post};
 }
 const valid = {name:'  Asha  ',email:'asha@example.org',type:'Website',budget:'₹50000',message:'नमस्ते\nA small school in Bihar.'};
@@ -45,13 +42,13 @@ test('the inbox needs a valid session and logout and expiry invalidate it',async
   const {post,store,items} = fixture();
   assert.equal((await post('inbox')).status,401);
   assert.equal((await post('inbox',{},'f'.repeat(64))).status,401);
-  const {token}=await issueSession(store);
+  const {token}=await issueSession(store,verifier);
   assert.equal((await post('inbox',{},token,{origin:'https://example.org'})).status,403);
   assert.equal((await post('inbox',{},token)).status,200);
   assert.equal((await post('inbox',{logout:true},token)).status,204);
   assert.equal((await post('inbox',{},token)).status,401);
-  const second=await issueSession(store);
-  const [record]=items.values();
+  const second=await issueSession(store,verifier);
+  const record=items.get(sessionSlot);
   record.expires=Date.now()-1;
   assert.equal((await post('inbox',{},second.token)).status,401);
 });
@@ -59,7 +56,7 @@ test('the inbox needs a valid session and logout and expiry invalidate it',async
 test('pagination shows every enquiry once and keeps private records out of the static site',async()=>{
   const {post,store} = fixture();
   for (let i=0;i<22;i++) await post('submit',{...valid,name:'Enquiry '+i});
-  const {token}=await issueSession(store);
+  const {token}=await issueSession(store,verifier);
   const response=await post('inbox',{},token);
   assert.match(response.headers.get('cache-control'),/private, no-store/);
   const first=await response.json();

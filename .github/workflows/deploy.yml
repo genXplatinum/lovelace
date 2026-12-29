@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node --test tests/*.test.mjs
+      - run: npm ci --prefix admin-service --ignore-scripts
+      - run: node --test admin-service/test/*.test.mjs
       - run: npm audit --audit-level=moderate
       - run: npm audit --prefix admin-service --audit-level=moderate
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

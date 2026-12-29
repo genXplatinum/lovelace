@@ -1,19 +1,9 @@
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
+import { checkSession } from './sessions.mjs';
 import { headers, gate, readJson, reject as response, requestError } from './http.mjs';
 
-const sessionLength = 20 * 60 * 1000;
 const types = new Set(['','Website','Visual identity','3D & motion','Online shop','Web application','Something else']);
-const digest = text => createHash('sha256').update(text).digest('hex');
-const sessionKey = token => 'sessions/' + digest(token);
 const limits = { name:100, email:240, type:45, budget:90, message:2500 };
-
-export async function issueSession(store) {
-  const token = randomBytes(32).toString('hex');
-  const expires = Date.now() + sessionLength;
-  const write = await store.setJSON(sessionKey(token), {expires}, {onlyIfNew:true});
-  if (!write?.modified) throw Error('Could not create session');
-  return { token, expires };
-}
 
 function validate(data) {
   const result = {};
@@ -29,14 +19,10 @@ function validate(data) {
 }
 
 const bearer=request=>/^Bearer ([a-f0-9]{64})$/.exec(request.headers.get('authorization')||'')?.[1];
-async function inbox(token, store, data) {
-  const key = sessionKey(token);
-  const session = await store.get(key, { type:'json' });
-  if (!session) return response(401);
-  if (!Number.isFinite(session.expires) || session.expires <= Date.now() || data.logout === true) {
-    await store.delete(key);
-    return response(data.logout ? 204 : 401);
-  }
+async function inbox(token, store, data, verifier) {
+  const logout = data.logout === true;
+  if (!await checkSession(store, token, verifier, logout)) return response(401);
+  if (logout || data.check === true) return response(204);
   if (data.before !== undefined && (typeof data.before !== 'string' || !/^messages\/\d{13}-[a-f0-9-]{36}$/.test(data.before))) return response(400);
   const { blobs } = await store.list({ prefix:'messages/' });
   const keys = blobs.map(entry => entry.key).sort().reverse();
@@ -50,14 +36,14 @@ async function inbox(token, store, data) {
   }, { headers });
 }
 
-export async function handleMail(request, openStore, mode) {
+export async function handleMail(request, openStore, mode, verifier) {
   const denied=gate(request);
   if(denied)return denied;
   const token=mode==='inbox'&&bearer(request);
   if(mode==='inbox'&&!token)return response(401);
   try {
     const data=await readJson(request,mode==='inbox'?4096:20000);
-    if(mode==='inbox')return await inbox(token,openStore(),data);
+    if(mode==='inbox')return await inbox(token,openStore(),data,verifier);
     if (mode !== 'submit' || data.website) return response(400);
     const enquiry = validate(data);
     if (!enquiry) return response(400);

@@ -1,10 +1,11 @@
 import { authenticate } from '../lib/auth.mjs';
 import inventory from './inventory.json' with { type: 'json' };
-import { issueSession } from '../lib/enquiries.mjs';
+import { issueSession } from '../lib/sessions.mjs';
 import { openStore } from '../lib/store.mjs';
 
 export default async function session(request, context) {
-  return authenticate(request, Netlify.env.get('STUDIO_VERIFIER'), inventory, () => issueSession(openStore(context)));
+  const verifier = Netlify.env.get('STUDIO_VERIFIER');
+  return authenticate(request, verifier, inventory, () => issueSession(openStore(context), verifier));
 }
 
 export const config = {

@@ -11,7 +11,7 @@ const letters = byId('letters');
 const inboxStatus = byId('inboxStatus');
 const moreLetters = byId('moreLetters');
 const refreshInbox = byId('refreshInbox');
-let token = '', deadline = 0, mailRequest, before;
+let token = '', deadline = 0, mailRequest, resumeCheck, before, change = 0;
 const portal = byId('portal');
 const categories = ['All', 'Studio website', 'Client previews', 'System'];
 const collapsed = new Set();
@@ -28,15 +28,24 @@ function hidePassword() {
   byId('show').setAttribute('aria-label','Show password');
   byId('show').setAttribute('aria-pressed','false');
 }
-function signOut(message = '') {
+function signOut(message = '', confirmRemote = false) {
+  const version = ++change;
+  byId('resuming').hidden = true;
   request?.abort();
+  resumeCheck?.abort();
+  resumeCheck = null;
   clearInbox();
   if (token) {
-    fetch(api + 'inbox', {
+    const revocation = fetch(api + 'inbox', {
       method:'POST', credentials:'omit', keepalive:true, redirect:'error',
       headers:{ Authorization:'Bearer ' + token, 'Content-Type':'application/json' },
       body:JSON.stringify({logout:true}),
-    }).catch(() => {});
+    }).then(response => response.status === 204 || response.status === 401).catch(() => false);
+    if (confirmRemote) revocation.then(confirmed => {
+      if (change === version && !token) byId('message').textContent = confirmed
+        ? 'You are signed out.'
+        : 'Signed out on this device. Server sign-out was not confirmed. Signing in again ends the previous session.';
+    });
   }
   token = '';
   deadline = 0;
@@ -122,7 +131,7 @@ function letterCard(item) {
   return card;
 }
 async function loadInbox(older = false) {
-  if (mailRequest || !token || byId('inbox').hidden) return;
+  if (mailRequest || !token || portal.hidden || document.hidden || byId('inbox').hidden) return;
   const controller = new AbortController();
   mailRequest = controller;
   const timeout = setTimeout(() => controller.abort(), 20000);
@@ -277,6 +286,7 @@ function render() {
 form.onsubmit = async event => {
   event.preventDefault();
   if (window.self !== window.top || submit.disabled) return;
+  change++;
   submit.disabled = true;
   byId('message').textContent = 'Signing in…';
   const controller = new AbortController();
@@ -310,6 +320,7 @@ form.onsubmit = async event => {
     expireAt = Date.now() + 20 * 60 * 1000;
     setup();
     touch();
+    if (document.hidden) coverPrivateView();
   } catch {
     signOut('Could not reach the studio. Please try again in a minute.');
   } finally {
@@ -344,11 +355,47 @@ byId('fold').onclick = () => {
   byId('fold').title = folded ? 'Expand menu' : 'Collapse menu';
   byId('fold').setAttribute('aria-label',byId('fold').title);
 };
-byId('exit').onclick = () => { signOut(); byId('name').focus(); };
+byId('exit').onclick = () => { signOut('Signing out on this device.', true); byId('name').focus(); };
 window.addEventListener('pagehide', () => signOut());
+// Do not leave customer messages on a backgrounded tab. On return, verify
+// the session without fetching any enquiry until the private view is unlocked.
+function coverPrivateView() {
+  if (!token) return;
+  resumeCheck?.abort();
+  resumeCheck = null;
+  portal.hidden = true;
+  byId('resuming').hidden = false;
+  clearInbox();
+}
+async function uncoverPrivateView() {
+  if (!token || resumeCheck || !portal.hidden || document.hidden) return;
+  if (Date.now() >= deadline) return timedOut();
+  const controller = new AbortController(), current = token;
+  resumeCheck = controller;
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const result = await fetch(api + 'inbox', {
+      method:'POST', credentials:'omit', cache:'no-store', redirect:'error',
+      headers:{Authorization:'Bearer '+current,'Content-Type':'application/json'},
+      body:JSON.stringify({check:true}), signal:controller.signal,
+    });
+    if (resumeCheck !== controller || token !== current || document.hidden) return;
+    if (result.status === 401 || Date.now() >= deadline) return timedOut();
+    if (result.status !== 204) throw Error();
+    byId('resuming').hidden = true;
+    portal.hidden = false;
+    if (!byId('inbox').hidden) loadInbox();
+  } catch {
+    if (resumeCheck === controller && token === current && !document.hidden)
+      signOut('Could not confirm your session. Please sign in again.');
+  } finally {
+    clearTimeout(timeout);
+    if (resumeCheck === controller) resumeCheck = null;
+  }
+}
 document.addEventListener('visibilitychange', () => {
-  if (expireAt && Date.now() >= expireAt) timedOut();
-  else if (!document.hidden && !byId('inbox').hidden && !letters.querySelector('[open]')) loadInbox();
+  if (document.hidden) coverPrivateView();
+  else if (token) uncoverPrivateView();
 });
 for (const event of ['keydown','pointerdown','scroll']) window.addEventListener(event,touch,{passive:true});
 if (window.self === window.top) {

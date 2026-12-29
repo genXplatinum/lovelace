@@ -8,6 +8,6 @@ import {makeLimiter} from '../lib/throttle.mjs';
 const allow=makeLimiter({limit:45,windowMs:60000});
 export default (request,context)=>{
   if(request.method==='POST'&&request.headers.get('origin')===origin&&/^Bearer [a-f0-9]{64}$/.test(request.headers.get('authorization')||'')&&!allow(context?.ip||'unknown'))return reject(429);
-  return handleMail(request,()=>openStore(context),'inbox');
+  return handleMail(request,()=>openStore(context),'inbox',Netlify.env.get('STUDIO_VERIFIER'));
 };
 export const config={path:'/api/inbox'};
