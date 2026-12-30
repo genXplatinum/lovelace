@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="container">
         {!pathname.startsWith('/contact') && (
           <div className="footer__hello">
-            <p>Project enquiries</p>
+            <p>Have a project in mind? We usually reply within two working days.</p>
             <a href={'mailto:' + site.email}>{site.email} <Arrow /></a>
             <Link className="footer__brief" to="/contact/">Start a project <Arrow direction="right" /></Link>
           </div>

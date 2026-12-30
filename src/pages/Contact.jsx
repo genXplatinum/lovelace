@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { commissions } from '../data/enquiry';
 import { site } from '../data/site';
 import Arrow from '../components/Icon';
 import BusinessAddress from '../components/BusinessAddress';
 import './Contact.css';
 
-const projectTypes = ['Website', 'Visual identity', '3D & motion', 'Online shop', 'Web application', 'Product launch', 'Art direction', 'Product finder', 'Something else'];
+const choices = Object.values(commissions);
+const projectTypes = [...choices.map(item => item.type), 'Something else'];
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', type: '', budget: '', message: '' });
@@ -13,12 +15,15 @@ export default function Contact() {
   const [enabled, setEnabled] = useState(false);
   const pending = useRef(false);
   const busy = status === 'sending';
+  const { search } = useLocation();
+  const selection = choices.find(option => option.type === form.type);
   useEffect(() => {
-    const options = {'product-launches':'Product launch', 'art-direction':'Art direction', 'product-finders':'Product finder'};
-    const service = new URLSearchParams(location.search).get('service');
-    if (Object.hasOwn(options, service)) setForm(old => ({...old, type:options[service]}));
+    const service = new URLSearchParams(search).get('service');
+    if (Object.hasOwn(commissions, service)) {
+      setForm(old => ({...old, type:commissions[service].type}));
+    }
     setEnabled(true);
-  }, []);
+  }, [search]);
   const field = key => ({
     id: key, name: key, value: form[key], disabled: busy,
     onChange: e => {
@@ -73,10 +78,10 @@ export default function Contact() {
       <h1>Start a project</h1>
       <div className="contact__grid">
         <div className="contact__intro">
-          <p className="lead">What would you like to make?</p>
-          <p>A few lines are enough. Send a link to your current site or tell us where you’re stuck. You can write in English, Hindi or Punjabi.</p>
+          <p className="lead">What happens after you write?</p>
+          <p>We’ll read your message and reply by email, usually within two working days. If we need more detail, we’ll ask. Once the scope is clear, we’ll send a fee and a timetable for you to review.</p>
           <a className="contact__email" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
-          <p className="small">We usually reply within two working days.</p>
+          <p className="small">You can write in English, Hindi or Punjabi.</p>
           <BusinessAddress id="business-address" />
           <Link to="/the-brief/" className="link">Help with your brief <Arrow direction="right" /></Link>
         </div>
@@ -96,7 +101,7 @@ export default function Contact() {
           <label htmlFor="email">Email address
             <input {...field('email')} type="email" autoComplete="email" required pattern=".+@.+\..+" maxLength={240} />
           </label>
-          <label htmlFor="type">Project
+          <label htmlFor="type">Project (optional)
             <select {...field('type')}>
               <option value="">Still deciding</option>
               {projectTypes.map(type => <option key={type}>{type}</option>)}
@@ -105,13 +110,19 @@ export default function Contact() {
           <label htmlFor="budget">Budget (optional)
             <input {...field('budget')} list="budget-suggestions" placeholder="Amount or range, with currency" maxLength={90} />
             <datalist id="budget-suggestions">
-              {['Below INR 50,000', 'INR 50,000 - 1 lakh', 'INR 1 - 3 lakh', 'INR 3 lakh or more', 'Still deciding'].map(budget => <option key={budget} value={budget} />)}
+              {['Below INR 50,000', 'INR 50,000 to 1 lakh', 'INR 1 to 3 lakh', 'INR 3 lakh or more', 'Still deciding'].map(budget => <option key={budget} value={budget} />)}
             </datalist>
           </label>
-          <label htmlFor="message">A little about the project
-            <textarea {...field('message')} rows="5" required maxLength={2500}
+          <div className="enquiry__message">
+            <label htmlFor="message">What would you like to change or make?</label>
+            <p className="small" id="message-hint" aria-live="polite">{selection?.prompt || 'A few lines are enough. What do you do, who is it for and where are you stuck?'}</p>
+            <details className="enquiry__example">
+              <summary>See an example enquiry</summary>
+              <p>“{selection?.example || 'We have a showroom in Chandigarh. People often ask whether a sofa will fit through their door. Could the website help them check before they visit?'}”</p>
+            </details>
+            <textarea {...field('message')} aria-describedby="message-hint" rows="4" required maxLength={2500}
               onInput={event => event.target.setCustomValidity(event.target.value.trim() ? '' : 'Please add a few words about the project.')} />
-          </label>
+          </div>
           <p className="small">Your details are used to respond to your project enquiry. Read the <Link className="link" to="/privacy/">privacy notice</Link>.</p>
           <noscript><p>JavaScript is needed to send this form. You can still <a className="link" href={'mailto:' + site.email}>email the studio directly</a>.</p></noscript>
           <div className="enquiry__actions">
@@ -119,7 +130,7 @@ export default function Contact() {
             <button type="submit" value="copy" className="link" disabled={!enabled || busy}>Copy enquiry</button>
           </div>
           <div className="enquiry__status small" role="status">
-            {!status && 'We’ll keep your details in the studio inbox so we can reply to your enquiry.'}
+            {!status && 'You can copy your message before sending it.'}
             {status === 'sending' && 'Sending your enquiry to the studio…'}
             {status === 'failed' && 'We couldn’t confirm delivery. Your text is still here. Try again or email ' + site.email + '.'}
             {status === 'limited' && 'Please wait a minute before sending another enquiry.'}

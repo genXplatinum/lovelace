@@ -5,6 +5,7 @@ import { process } from '../data/site';
 import { caseStudies, notes } from '../data/edition';
 import { noteBodies } from '../data/note-bodies';
 import Missing from './Missing';
+import { Invitation } from '../components/ProjectGuide';
 
 function ChapterEnd({ to, label }) {
   return (
@@ -44,6 +45,7 @@ export function Brief() {
           </details>
         ))}
       </div>
+      <Invitation question="What does a useful first message look like?">“We make furniture in Jaipur. People choose a finish over WhatsApp, then our team copies the details into a quote. Could customers send us their choices straight from the website?”</Invitation>
       <ChapterEnd to="/method/" label="Our method" />
     </article>
   );
@@ -61,6 +63,7 @@ export function Method() {
           </li>
         ))}
       </ol>
+      <Invitation question="Working towards a launch date?">Tell us the date and what has to work on day one. We can separate that from the pieces you could add later and explain how each affects the fee.</Invitation>
       <ChapterEnd to="/services/" label="Services" />
     </article>
   );

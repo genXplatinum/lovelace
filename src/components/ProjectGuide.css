@@ -1,0 +1,9 @@
+.project-guide,.project-invitation{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,6vw,132px);padding-block:clamp(38px,5vw,92px);border-top:1px solid var(--line);align-items:start}
+.project-guide h2,.project-invitation h2{font-size:clamp(34px,3.65vw,70px);line-height:1.07;max-width:21ch}
+.project-guide>div,.project-invitation>div{min-width:0}
+.project-guide label{display:block;margin:1.65em 0 .45em;font-size:16px}
+.project-guide select{display:block;border:0;border-radius:0;border-bottom:1px solid var(--ink);background:transparent;color:inherit;padding:10px 0 14px;font:inherit;font-size:clamp(16px,1.42vw,28px);max-width:100%;width:100%;cursor:pointer;text-overflow:ellipsis}
+.project-guide .small{color:var(--muted);margin-top:1em}
+.project-guide p,.project-invitation p{max-width:52ch}
+.project-guide .link,.project-invitation .link{margin-top:1.3em}
+@media(max-width:760px){.project-guide,.project-invitation{grid-template-columns:1fr;gap:24px}.project-guide label{margin-top:1.2em}}

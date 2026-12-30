@@ -37,7 +37,7 @@ test('concept sites ship local assets and no remote forms or analytics',()=>{
       const src=attr(node,'src');
       const href=attr(node,'href');
       if(src) assert.ok(existsSync(join('dist',src.startsWith('/')?'':dir,src)),src);
-      if(href && !href.startsWith('#')) assert.ok(existsSync(join('dist',href.startsWith('/')?'':dir,href)),href);
+      if(href && !href.startsWith('#')) assert.ok(existsSync(join('dist',href.startsWith('/')?'':dir,href.split(/[?#]/)[0])),href);
     }
   }
 });

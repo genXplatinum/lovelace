@@ -52,3 +52,9 @@
   .enquiry__status { margin: -6px 0 0; }
   .enquiry__actions .btn { font-size: 14px; padding-inline: 1.1em; }
 }
+
+.enquiry__message > p { margin-top: .5em; color: var(--muted); max-width: 51ch; }
+.enquiry__example { margin-top:.45em; font-size:clamp(15px,1.08vw,19px); }
+.enquiry__example summary { width:fit-content; padding:.35em 0; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.enquiry__example p { max-width:49ch; margin:.5em 0 1em; padding-left:1em; border-left:2px solid var(--signal); }
+.enquiry__message textarea { margin-top:.45em; padding:12px; border:1px solid #979899; }

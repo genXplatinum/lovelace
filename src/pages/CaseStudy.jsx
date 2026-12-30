@@ -5,11 +5,14 @@ import { RichImage } from '../components/ProjectArtwork';
 import { ProjectCover } from '../components/Gallery';
 import Arrow from '../components/Icon';
 import Missing from './Missing';
+import { caseEnquiries } from '../data/enquiry';
+import { Invitation } from '../components/ProjectGuide';
 
 export function CaseStudy() {
   const { id } = useParams();
   const i = caseStudies.findIndex(p => p.id === id);
   if (i < 0) return <Missing />;
+  const invitation = caseEnquiries[id];
   const note = notes.find(n => n.project === id);
   const p = { ...caseStudies[i], ...caseNarratives[id] };
   const next = caseStudies.slice(i + 1).find(item => !item.study) || caseStudies[0];
@@ -91,6 +94,9 @@ export function CaseStudy() {
           <figcaption>{p.caption}</figcaption>
         </figure>
       )}
+      {invitation && <div className="content">
+        <Invitation id={invitation[0]} question={invitation[1]}>{invitation[2]}</Invitation>
+      </div>}
       {note && (
         <div className="content case-note">
           <span>From the studio notes</span>

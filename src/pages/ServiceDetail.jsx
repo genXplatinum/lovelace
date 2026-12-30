@@ -3,12 +3,14 @@ import Arrow from '../components/Icon';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { serviceDetails } from '../data/service-details.js';
 import Missing from './Missing';
+import { commissions, enquiryFor } from '../data/enquiry';
 import './ServiceDetail.css';
 
 export default function ServiceDetail() {
   const { id } = useParams();
   const service = serviceDetails.find(item => item.id === id);
   if (!service) return <Missing />;
+  const project = commissions[id];
   return <article className="studio-detail content service-detail">
     <Link className="backlink" to="/services/"><Arrow direction="left" /> All services</Link>
     <div className="page-head service-detail__head">
@@ -18,7 +20,7 @@ export default function ServiceDetail() {
       <div>
         <p className="lead">{service.lead}</p>
         <p>{service.context}</p>
-        <Link className="btn" to={service.edition ? '/contact/?service='+service.id : '/contact/'}>Discuss your project <Arrow direction="right" /></Link>
+        <Link className="btn" to={enquiryFor(id)}>{project.cta} <Arrow direction="right" /></Link>
       </div>
       {service.edition && <a className="service-detail__example" href={'/editions/'+service.edition.slug+'/'}>
         <img src={'/editions/'+service.edition.slug+'/share.jpg'} alt={service.edition.alt} width="1200" height="630" />
@@ -33,6 +35,10 @@ export default function ServiceDetail() {
       {service.sections.map(({heading, paragraphs}) => <section key={heading}><h2>{heading}</h2>
         {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </section>)}
+      <section><h2>What affects the estimate?</h2>
+        <p>{project.cost}</p>
+        <p>{project.prompt}</p>
+      </section>
       <section><h2>Questions before we start</h2>
         <div className="disclosures">
           {service.faqs.map(([question, answer]) => <details key={question}>
@@ -41,8 +47,8 @@ export default function ServiceDetail() {
         </div>
       </section>
     </div>
-    <div className="chapter-end"><span>Bring us the brief, or just a question.</span>
-      <Link to="/contact/">Start a project <Arrow direction="right" /></Link>
+    <div className="chapter-end"><span>We usually reply within two working days.</span>
+      <Link to={enquiryFor(id)}>Ask for an estimate <Arrow direction="right" /></Link>
     </div>
     <section className="related-services"><h2>Other services</h2><div>
       {serviceDetails.filter(item => item.id !== id).map(item => <Link key={item.id} className="link" to={'/services/' + item.id + '/'}>{item.name} <Arrow direction="right" /></Link>)}

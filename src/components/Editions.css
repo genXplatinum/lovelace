@@ -1,1 +1,4 @@
 .studio-editions{border-top:1px solid var(--line);padding-block:clamp(32px,3.6vw,84px) clamp(64px,7vw,115px);scroll-margin-top:0}
+
+.edition-enquiry{display:flex;justify-content:space-between;align-items:center;gap:18px 48px;flex-wrap:wrap;margin-top:clamp(30px,3vw,56px)}
+.edition-enquiry p{max-width:50ch}

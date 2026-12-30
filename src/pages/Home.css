@@ -56,3 +56,6 @@
 }
 
 .art-controls button[hidden] { display:none; }
+
+.home-service-heading p{max-width:31ch;margin:1.15em 0 .5em}
+.home-service-heading .link{display:flex;width:fit-content}

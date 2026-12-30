@@ -40,7 +40,9 @@ export default function Home() {
       </section>
       <section className="container section home-services">
         <div className="home-service-heading"><h2>Services</h2>
-          <a className="link" href="/editions/">Try our concept sites <Arrow direction="right" /></a></div>
+          <p>Already have a site? Send us the page your customers get stuck on. We can start there.</p>
+          <Link to="/contact/" className="link">Ask for an estimate <Arrow direction="right" /></Link>
+          <a className="link" href="/editions/">Try our three concept sites <Arrow direction="right" /></a></div>
         <div>
           {services.map(service => (
             <Link to={service.page} key={service.id}>

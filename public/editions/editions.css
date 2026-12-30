@@ -6,4 +6,4 @@ header,footer{display:flex;justify-content:space-between;align-items:center}
 header{height:82px;border-bottom:1px solid #0002;margin-bottom:clamp(28px,3vw,70px)}
 header a:first-child{display:flex;align-items:center;font:650 16px/1.05 Manrope,sans-serif;letter-spacing:-.046em;gap:10px}
 header img{width:44px}
-footer{padding:28px 0 36px}
+footer{padding:28px 0 36px;gap:20px;flex-wrap:wrap}

@@ -52,9 +52,9 @@ export default function About() {
         })}
       </div>
       <div className="about__facts" id="lovepreet-singh-net-worth">
-        <h2>See what we make</h2>
-        <p>Our work spans websites, interaction design, visual identity and web applications. Explore the projects themselves to see how the studio approaches each brief.</p>
-        <Link className="link" to="/work/">Selected work <Arrow direction="right" /></Link>
+        <h2>What are you working on?</h2>
+        <p>Send us a page you want to change or a photograph of something you make. Tell us what a customer asked you about it this week.</p>
+        <Link className="link" to="/contact/">Write to the studio <Arrow direction="right" /></Link>
       </div>
     </article>
   );

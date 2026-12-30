@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { services } from '../data/site';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import Arrow from '../components/Icon';
+import { ProjectGuide } from '../components/ProjectGuide';
 import './Services.css';
 
 export default function Services() {
@@ -9,8 +10,8 @@ export default function Services() {
     <div className="container services">
       <div className="page-head">
         <h1>Design & development services</h1>
-        <div><p>Bring us an existing site, a new name or a product that’s still on paper.</p>
-        <a className="link service__details" href="/editions/">Try three concept sites <Arrow direction="right" /></a></div>
+        <div><p>What do customers ask before they buy? That question can tell us whether you need a new website, a clearer product page or a better way to show the work.</p>
+        <a className="link service__details" href="#plan">Find a starting point <Arrow direction="right" /></a></div>
       </div>
       {services.map(({ id, page, title, summary, scope, example, edition }) => (
         <section className="service" id={id} key={id}>
@@ -31,10 +32,11 @@ export default function Services() {
               <span className="small">{example[0]} <Arrow direction="right" /></span>
             </Link>
           ) : (
-            <Link to="/contact/" className="link">Discuss your shop <Arrow direction="right" /></Link>
+            <Link to="/contact/?service=shopify" className="link">Discuss your shop <Arrow direction="right" /></Link>
           )}
         </section>
       ))}
+      <ProjectGuide />
       <div className="services__more">
         <a href="/editions/" className="link">Lovelace Editions <Arrow direction="right" /></a>
         <Link to="/the-brief/" className="link">Writing a brief <Arrow direction="right" /></Link>
