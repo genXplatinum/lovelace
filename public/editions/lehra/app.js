@@ -1,6 +1,6 @@
 'use strict';
 const perfumes=[
- ['Bitter Sun','orange','The sharp spray you get when you dig a thumb into a grapefruit. A little salt stays on your skin.','Pink grapefruit · Neroli · Sea salt',[350,3900,6100]],
+ ['Bitter Sun','orange','The scent of grapefruit peel stays on your fingers long after the fruit is gone.','Pink grapefruit · Neroli · Sea salt',[350,3900,6100]],
  ['Fig Club','green','Snap a fig leaf in half. That green, milky smell is where this one starts.','Fig leaf · Green tea · Cedar',[350,4200,6500]],
  ['After Nine','night','You’ve left the bonfire. A trace of woodsmoke hangs on your shirt all the way home.','Saffron · Sandalwood · Smoke',[400,4600,6900]],
 ];
@@ -11,16 +11,16 @@ const cart=new Map();
 let index=0,size=1;
 function chooseSize(i){
   size=i;options.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
-  $('add').querySelector('span').textContent=cash(perfumes[index][4][i])+'  +';
+  $('add').querySelector('span').textContent=cash(perfumes[index][4][i]);
 }
 function select(i){
   index=(i+3)%3;
   const [name,asset,line,notes]=perfumes[index];
   document.body.dataset.scent=index;
-  $('name').replaceChildren(name.split(' ')[0]+' ',document.createElement('br'),name.split(' ')[1]);
+  $('name').textContent=name;
   $('desc').textContent=line;$('notes').textContent=notes;
-  $('number').textContent='0'+(index+1)+' / 03';
-  $('poster').src=asset+'.webp';$('poster').alt='Lehra '+name+' perfume';
+  document.querySelectorAll('.campaign img').forEach((img,k)=>img.setAttribute('aria-hidden',String(k!==index)));
+
   chooseSize(size);
 }
 function topOfPage(){window.scrollTo({top:0});}
@@ -28,12 +28,6 @@ options.forEach((el,i)=>el.onclick=()=>chooseSize(i));
 document.querySelector('.prev').onclick=()=>select(index-1);
 document.querySelector('.next').onclick=()=>select(index+1);
 document.querySelectorAll('.shelf button').forEach((b,i)=>b.onclick=()=>{select(i);topOfPage()});
-let sx,sy;
-$('poster').ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
-$('poster').ontouchend=e=>{
-  const x=sx-e.changedTouches[0].clientX,y=sy-e.changedTouches[0].clientY;
-  if(Math.abs(x)>60&&Math.abs(x)>Math.abs(y))select(index+Math.sign(x));
-};
 const element=(tag,txt,fn)=>{
  const node=document.createElement(tag);node.textContent=txt||'';if(fn)node.onclick=fn;return node;
 };

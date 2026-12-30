@@ -1,20 +1,46 @@
+import { useEffect, useRef } from 'react';
 import { services } from '../data/site';
-import Arrow from './Icon';
 import './Editions.css';
 
+const labels={
+  varro:['Varro','Automotive','The S1 Coupé','Varro S1 forged wheel'],
+  nayira:['Nayira','High jewellery','The Panna Suite','Bagh emerald ring'],
+  lehra:['Lehra','Fine fragrance','Lehra Parfums','Lehra perfume bottle']
+};
+
 export default function Editions(){
-  return <section className="container studio-editions" id="editions">
-    <div className="editions-heading">
-      <div><h2>Lovelace Editions</h2><p>Three fictional brands. Try the websites we made for them.</p></div>
-      <a className="link" href="/editions/">See all three <Arrow /></a>
+  const container=useRef(null);
+  useEffect(()=>{
+    const root=container.current;
+    let active=true,dispose;
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      observer.disconnect();
+      const url=window.location.origin+'/editions/atelier.js';
+      const module=import.meta.env.DEV ? import('../editions/viewer.js') : import(/* @vite-ignore */ url);
+      module.then(({mount})=>{if(active)dispose=mount(root)});
+    },{rootMargin:'240px'});
+    observer.observe(root);
+    return ()=>{active=false;observer.disconnect();dispose?.()};
+  },[]);
+  return <section className="container studio-editions" id="editions" ref={container}>
+    <link rel="stylesheet" href="/editions/exhibit.css" />
+    <div className="edition-intro">
+      <div><h2>Lovelace Editions</h2><p>Three fictional brands. Drag to rotate, or select a product to visit its site.</p></div>
+      <div><button data-play="">Pause motion</button><a href="/editions/">View collection &nbsp; ↗</a></div>
     </div>
-    <div className="editions-row">
-      {services.filter(item => item.edition).map(({ edition:{ slug, product, cta, alt } }) =>
-        <a key={slug} href={'/editions/'+slug+'/'}>
-          <figure><img src={'/editions/'+slug+'/share.jpg'} width="1200" height="630" alt={alt} loading="lazy" /></figure>
-          <h3>{product}</h3><span className="small">{cta} <Arrow /></span>
-        </a>
-      )}
+    <div className="showpieces">
+      {services.filter(item => item.edition).map(({edition:{slug}})=>{
+        const [name,industry,title,subject]=labels[slug];
+        const url='/editions/'+slug+'/';
+        return <article key={slug} className={'display '+slug}>
+          <h3><a href={url}>{name}</a></h3>
+          <div className="object" data-model={slug} role="group" tabIndex={0} aria-label={subject+'. Drag or use the arrow keys to rotate. Home resets the view.'}>
+            <img alt="" draggable={false} loading="lazy" src={url+'pose.webp'}/>
+          </div>
+          <a className="display-title" href={url}><span><small>{industry}</small>{title}</span><i aria-hidden="true">↗</i></a>
+        </article>
+      })}
     </div>
   </section>;
 }

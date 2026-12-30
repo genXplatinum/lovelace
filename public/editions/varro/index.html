@@ -17,25 +17,41 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lovelace.co.in/editions/varro/share.jpg">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../objects.css">
 <link rel="stylesheet" href="art.css">
+<script type="module" src="/editions/atelier.js"></script>
 <script src="app.js" defer></script></head>
 <body>
 <main id="top">
 <section class="drive">
-  <img class="road" src="road.webp" fetchpriority="high" alt="An orange Varro S1 on a mountain road">
-  <header><a class="word" href="#top"><img src="mark.svg" alt="">VARRO</a>
-    <a class="toindex" href="/editions/">← Lovelace Editions</a><a class="build" href="#studio">Configure <span>↗</span></a>
+  <img class="road" src="road.webp" srcset="road-sm.webp 860w, road.webp 1672w" sizes="(max-width:800px) 160vw,100vw" fetchpriority="high" alt="The orange Varro S1 on a mountain road at dusk">
+  <header><a class="word" href="#top"><img src="varro.svg" alt="Varro"></a>
+    <nav><a href="#detail">Engineering</a><a href="#mechanical">Specifications</a><a href="/editions/">Editions</a></nav>
+    <a class="build" href="#studio">Configure <span>↗</span></a>
   </header>
-  <div class="designation"><span class="micro">01 &nbsp; / &nbsp; Road series</span>
-    <h1>VARRO <i>S1</i></h1><p>Six speeds. Three pedals.<br>You can take it from here.</p>
+  <div class="designation">
+    <h1><img src="strada.svg" alt="S1 Strada"></h1>
+    <p>4.0 litre V8 &nbsp; / &nbsp; Six speed manual</p>
   </div>
-  <div class="spec"><a href="#detail">Explore the S1 &nbsp; ↓</a><p>4.0 L &nbsp; V8</p><p>1,180 KG</p><p>60 CARS</p></div>
+  <div class="spec"><a href="#detail"><span>↓</span> Explore the wheel in 3D</a>
+    <dl><div><dt>Displacement</dt><dd>4.0 <small>L</small></dd></div>
+    <div><dt>Output</dt><dd>520 <small>bhp</small></dd></div>
+    <div><dt>Dry weight</dt><dd>1,180 <small>kg</small></dd></div></dl>
+  </div>
 </section>
-<section class="detail" id="detail"><h2>A shorter route<br>to <em>redline.</em></h2>
-<div><p>The engine sits just behind your shoulders. At 8,400 rpm, you’ll know when to reach for the next gear.</p><p>We kept the gate open so you can see the lever travel. First is down to the left. Second and third sit opposite each other, right where you need them on the way out of a bend.</p></div>
+<section class="detail" id="detail" data-showroom>
+  <article><p class="micro">S1 &nbsp; / &nbsp; Engineering</p>
+  <h2>Forged alloy<br> wheel</h2>
+  <p>Five spokes split into ten at the rim. Through the gap you can see the drilled disc and a flash of orange on the caliper.</p>
+  <button data-detail="Separate the parts" data-back="Reassemble wheel" aria-pressed="false">Separate the parts</button>
+  <a href="#studio">Choose your paint &nbsp; ↓</a></article>
+  <div class="rotor">
+    <div class="drawing"><div class="object" data-model="varro" role="group" tabindex="0" aria-label="Varro S1 forged wheel. Drag or use the arrow keys to rotate. Home resets the view."><img alt="" draggable="false" loading="lazy" src="/editions/varro/pose.webp"></div></div>
+    <div class="moves"><span>↔ &nbsp; Drag to rotate</span><button data-pause>Pause motion</button></div>
+  </div>
 </section>
 <section class="studio" id="studio">
-  <div class="topline"><span class="micro">S1 &nbsp; / &nbsp; Paint studio</span><span>01 &nbsp;–&nbsp; 05</span></div>
+  <div class="topline"><span class="micro">S1 &nbsp; / &nbsp; Paint studio</span><span>01 &nbsp;/&nbsp; 05</span></div>
   <div class="shell"><img src="studio.webp" loading="lazy" alt="Varro S1 in Corsa orange, side view" id="vehicle"></div>
   <div class="palette"><h2 id="finish" aria-live="polite">Corsa orange</h2>
     <div role="group" aria-label="Paint colour" class="chips">
@@ -48,7 +64,7 @@
   </div>
 </section>
 <section class="mechanical" id="mechanical">
-  <h2>Under the skin</h2>
+  <h2>Specifications</h2>
   <div><details open><summary>Engine</summary><p>4.0 litre V8, naturally aspirated. Peak power of 520 bhp at 8,400 rpm.</p></details>
   <details><summary>Transmission</summary><p>Six speed manual gearbox. Rear wheel drive with a mechanical limited slip differential.</p></details>
   <details><summary>Body</summary><p>Two seats, aluminium bodywork and a dry weight of 1,180 kg. Each of the 60 cars has a numbered sill plate.</p></details></div>

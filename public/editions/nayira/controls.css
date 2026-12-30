@@ -1,0 +1,14 @@
+dialog{background:var(--paper);width:min(960px,94%)}.cross{color:var(--ruby);background:var(--paper);border-radius:50%}
+.inspect{display:grid;grid-template-columns:1fr 1fr}.inspect article{padding:70px 10% 28px;display:flex;flex-direction:column;justify-content:center}
+.inspect h2,#appointment h2{font-size:clamp(40px,4.5vw,72px);margin:20px 0}.inspect article .saved{text-decoration:underline;text-underline-offset:5px}
+#zoom{position:relative;cursor:zoom-in;overflow:hidden;background:#280004}#zoom img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+#zoom[aria-pressed=true]{cursor:zoom-out}#zoom[aria-pressed=true] img{transform:scale(2.1)}
+#zoom span{position:absolute;left:24px;bottom:20px;color:white}
+#keep,#make{background:var(--ruby);color:var(--paper);padding:15px 20px;margin:28px 0 18px;width:100%}
+.pair{margin-top:22px;display:flex;justify-content:space-between;font-size:26px}
+#appointment{width:min(94%,520px);padding:38px}#pieces>div{display:flex;align-items:center;gap:14px;margin:12px 0}
+#pieces img{width:58px}#pieces button{margin-left:auto;text-decoration:underline;font-size:14px}
+#booking h3{font-size:32px;margin:28px 0 20px}
+#booking label{display:inline-flex;flex-direction:column;width:48%;font-size:15px}
+#booking select{background:var(--paper);padding:10px 2px;border:none;border-bottom:1px solid}
+#summary{margin:16px 0}

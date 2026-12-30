@@ -232,7 +232,7 @@ export const serviceDetails = [
     "edition": {
       "slug": "nayira",
       "product": "Nayira",
-      "alt": "An emerald earring from the fictional Nayira collection",
+      "alt": "The Bagh emerald ring in a gold and diamond setting",
       "cta": "Explore the jewellery"
     }
   },
@@ -282,7 +282,7 @@ export const serviceDetails = [
     "edition": {
       "slug": "lehra",
       "product": "Lehra Parfums",
-      "alt": "Lehra perfume balanced on a cut grapefruit against a blue sky",
+      "alt": "A woman holding citrus peel beside the Bitter Sun bottle from Lehra",
       "cta": "Find a fragrance"
     }
   }

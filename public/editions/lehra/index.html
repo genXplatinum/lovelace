@@ -17,30 +17,40 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lovelace.co.in/editions/lehra/share.jpg">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../objects.css">
 <link rel="stylesheet" href="art.css">
+<script type="module" src="/editions/atelier.js"></script>
 <script src="app.js" defer></script></head>
 <body>
 <header>
- <a class="logo" href="./">LEHRA<sup>✳</sup></a>
- <nav><a href="#collection">All scents</a><a href="/editions/">All editions ↗</a><button class="quiz">Find my scent</button></nav>
- <button id="bag">Bag (<span id="count">0</span>)</button>
+<a class="logo" href="./"><img src="lehra.svg" alt="Lehra"></a>
+<nav><a href="#collection">Fragrances</a><button class="quiz">Find my scent</button><a href="/editions/">All editions ↗</a></nav>
+<button id="bag">Bag (<span id="count">0</span>)</button>
 </header>
 <main>
-<section class="hero" aria-label="Featured fragrance">
- <figure class="stage"><img src="orange.webp" id="poster" alt="Grapefruit and a red bottle of Lehra" fetchpriority="high">
- <button class="quiz burst" aria-label="Start scent finder"><span>Find my<br>scent ↗</span></button>
- <div class="arrows"><button class="prev" aria-label="Previous scent">←</button><button class="next" aria-label="Next scent">→</button></div></figure>
- <article>
-  <div class="line"><span>EAU DE PARFUM</span><span id="number">01 / 03</span></div>
-  <div aria-live="polite"><h1 id="name">Bitter<br>Sun</h1><p id="desc"></p></div>
-  <div class="order">
-   <p id="notes"></p>
-   <div class="sizes" role="group" aria-label="Choose size"><button aria-pressed="false">2 ml sample</button><button aria-pressed="true">50 ml</button><button aria-pressed="false">100 ml</button></div>
-   <button id="add">Add to bag <span></span></button>
+<section class="hero" data-showroom aria-label="Featured fragrance">
+  <div class="campaign">
+    <img src="citrus.webp" srcset="citrus-sm.webp 640w, citrus.webp 1122w" sizes="(max-width:760px) 100vw,50vw" fetchpriority="high" alt="A woman breathing in the oil from a curl of citrus peel">
+    <img src="fig.webp" srcset="fig-sm.webp 640w, fig.webp 1122w" sizes="(max-width:760px) 100vw,50vw" fetchpriority="low" alt="A woman in the shade of a fig tree">
+    <img src="smoke.webp" srcset="smoke-sm.webp 640w, smoke.webp 1122w" sizes="(max-width:760px) 100vw,50vw" fetchpriority="low" alt="A woman turning towards a fire at night">
+    <p id="desc"></p>
   </div>
- </article>
+  <div class="counter">
+    <figure class="stage">
+      <div class="object" data-model="lehra" role="group" tabindex="0" aria-label="Lehra fragrance bottle. Drag or use the arrow keys to rotate. Home resets the view."><img alt="" draggable="false" loading="eager" src="/editions/lehra/pose.webp"></div>
+      <div class="arrows"><button class="prev" aria-label="Previous scent"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="m13 2-11 10 11 10M2 12h40"/></svg></button><button class="next" aria-label="Next scent"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="m31 2 11 10-11 10M42 12H2"/></svg></button></div>
+    </figure>
+    <div class="motion"><span>Drag to turn</span><span aria-hidden="true">/</span><button data-pause>Pause motion</button></div>
+    <article class="order">
+      <div class="product" aria-live="polite"><h1 id="name">Bitter Sun</h1><span>Eau de parfum</span></div>
+      <p id="notes"></p>
+      <div class="sizes" role="group" aria-label="Choose size"><button aria-pressed="false">2 ml sample</button><button aria-pressed="true">50 ml</button><button aria-pressed="false">100 ml</button></div>
+      <button id="add">Add to bag <span></span></button>
+      <button class="quiz burst">Find my scent &nbsp; ↗</button>
+    </article>
+  </div>
 </section>
-<section id="collection"><div><h2>What's your sort?</h2><button class="quiz">Take the scent test ↗</button></div>
+<section id="collection"><div><h2>All fragrances</h2><button class="quiz">Find my scent &nbsp; ↗</button></div>
 <div class="shelf">
 <button data-item="0"><img loading="lazy" src="orange-sm.webp" alt="" width="720" height="900"><span>Bitter Sun<small>Citrus ↗</small></span></button><button data-item="1"><img loading="lazy" src="green-sm.webp" alt="" width="720" height="900"><span>Fig Club<small>Green ↗</small></span></button><button data-item="2"><img loading="lazy" src="night-sm.webp" alt="" width="720" height="900"><span>After Nine<small>Woods ↗</small></span></button>
 </div></section>

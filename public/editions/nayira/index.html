@@ -17,29 +17,36 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lovelace.co.in/editions/nayira/share.jpg">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../objects.css">
 <link rel="stylesheet" href="art.css">
+<script type="module" src="/editions/atelier.js"></script>
 <script src="app.js" defer></script></head>
 <body>
 <header>
- <nav><a href="/editions/">Lovelace Editions</a><a href="#collection">The collection</a></nav>
- <a class="name" href="./">NAYIRA<small>JAIPUR</small></a>
- <button class="saved">My selection <span>0</span></button>
+  <nav><a href="/editions/">All editions</a><a href="#collection">The collection</a></nav>
+  <a class="name" href="./">NAYIRA<small>JAIPUR</small></a>
+  <button class="saved">My selection &nbsp; ♡ <span>0</span></button>
 </header>
 <main>
- <section class="folio">
-  <figure><img src="jewel.webp" srcset="jewel-sm.webp 720w, jewel.webp 1122w" sizes="(max-width:720px) 100vw,50vw" alt="A gold flower and an emerald drop, worn with deep red silk" fetchpriority="high"></figure>
-  <article><img src="mark.svg" width="78" height="78" alt="">
-   <p class="label">High jewellery &nbsp; · &nbsp; Jaipur</p>
-   <h1>The <i>Panna</i><br>Suite</h1>
-   <p>Three ways to wear an emerald.<br>At the ear, at the throat, on the hand.</p>
-   <a href="#collection">See the pieces <span>↓</span></a>
-  </article>
- </section>
- <section id="collection">
-   <div class="about"><p class="label">The collection</p><h2>Look a little <i>closer.</i></h2>
-    <p>Open a piece to study the setting. Keep the ones you’d like to try on together.</p>
-   </div>
-   <div class="gems"><article><button class="piece" data-piece="0"><img alt="Emerald drops below white diamond rosettes" src="drops-sm.webp" width="720" height="900" loading="lazy"><b>The Jheel Drops</b><span>Earrings &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="0" aria-label="Save The Jheel Drops" aria-pressed="false">♡</button></article><article><button class="piece" data-piece="1"><img alt="An oval emerald on three fine strands of pearls" src="collar-sm.webp" width="720" height="900" loading="lazy"><b>The Panna Collar</b><span>Necklace &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="1" aria-label="Save The Panna Collar" aria-pressed="false">♡</button></article><article><button class="piece" data-piece="2"><img alt="A step cut emerald above an engraved gold band" src="ring-sm.webp" width="720" height="900" loading="lazy"><b>The Bagh Ring</b><span>Ring &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="2" aria-label="Save The Bagh Ring" aria-pressed="false">♡</button></article></div>
+<section class="folio" data-showroom>
+  <div class="window">
+    <div class="arch">
+    <div class="object" data-model="nayira" role="group" tabindex="0" aria-label="Bagh emerald ring. Drag or use the arrow keys to rotate. Home resets the view."><img alt="" draggable="false" loading="eager" src="/editions/nayira/pose.webp"></div>
+    </div>
+    <div class="adjust"><button data-detail="Magnify" data-back="Full view" aria-pressed="false">Magnify</button><span>Drag to turn</span><button data-pause>Pause motion</button></div>
+  </div>
+  <article><h1>The Bagh Ring</h1><a href="#collection">View the Panna Suite <span>↓</span></a></article>
+</section>
+<section class="story">
+  <img loading="lazy" src="jewel.webp" srcset="jewel-sm.webp 720w, jewel.webp 1122w" sizes="(max-width:720px) 100vw,50vw" alt="The Jheel Drops worn with deep red silk">
+  <div><img src="mark.svg" width="53" alt=""><p class="label">Emeralds and diamonds</p><h2>The Jheel Drops</h2>
+  <p>Between the diamonds and the emerald sits a single gold link. Turn your head and the stone catches the light a second later.</p>
+  <button id="look">View the earrings &nbsp; ↗</button></div>
+</section>
+<section id="collection">
+  <div class="about"><p class="label">Nayira &nbsp; · &nbsp; Jaipur</p><h2>The <i>Panna</i> Suite</h2>
+  <p>Choose the pieces you’d like to try on together.</p></div>
+  <div class="gems"><article><button class="piece" data-piece="0"><img alt="Emerald drops below white diamond rosettes" src="drops-sm.webp" width="720" height="900" loading="lazy"><b>The Jheel Drops</b><span>Earrings &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="0" aria-label="Save The Jheel Drops" aria-pressed="false">♡</button></article><article><button class="piece" data-piece="1"><img alt="An oval emerald on three fine strands of pearls" src="collar-sm.webp" width="720" height="900" loading="lazy"><b>The Panna Collar</b><span>Necklace &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="1" aria-label="Save The Panna Collar" aria-pressed="false">♡</button></article><article><button class="piece" data-piece="2"><img alt="A step cut emerald above an engraved gold band" src="ring-sm.webp" width="720" height="900" loading="lazy"><b>The Bagh Ring</b><span>Ring &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="2" aria-label="Save The Bagh Ring" aria-pressed="false">♡</button></article></div>
  </section>
  <section class="visit"><img src="mark.svg" width="64" alt=""><h2>A private <i>viewing</i></h2><p>Choose a time to see the pieces in Jaipur.</p><button class="saved">Plan your visit</button></section>
 </main>

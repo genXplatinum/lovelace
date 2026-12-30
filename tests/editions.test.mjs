@@ -41,3 +41,26 @@ test('concept sites ship local assets and no remote forms or analytics',()=>{
     }
   }
 });
+
+test('All three editions include a keyboard accessible viewer with local fallback views',()=>{
+  const slugs=['varro','nayira','lehra'];
+  const script=join('dist','editions','atelier.js');
+  assert.ok(existsSync(script));
+  for (const dir of ['work','editions',...slugs.map(s=>'editions/'+s)]){
+    const nodes=[...elements(parse(html(dir)))];
+    const models=nodes.filter(n=>attr(n,'data-model'));
+    const names=dir.includes('/') ? [dir.split('/')[1]] : slugs;
+    assert.deepEqual(models.map(n=>attr(n,'data-model')).sort(),[...names].sort());
+    for (const n of models){
+      assert.equal(attr(n,'tabindex'),'0');
+      assert.match(attr(n,'aria-label'),/arrow keys/i);
+    }
+  }
+  for(const [slug,count] of [['varro',2],['nayira',1],['lehra',3]]){
+    for(let i=0;i<count;i++){
+      for(const type of ['pose','angles']){
+        assert.ok(existsSync(join('dist','editions',slug,type+(i||'')+'.webp')));
+      }
+    }
+  }
+});

@@ -1,3 +1,4 @@
+import { buildEditions } from './build-editions.mjs';
 import { writeInventory } from './portal-map.mjs';
 import { writeBrandKit } from './brand-kit.mjs';
 import { filmSharing } from './film-sharing.mjs';
@@ -163,5 +164,6 @@ writeFileSync(join(DIST_DIR, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-
 console.log(
   `postbuild: created ${SEO_ROUTES.length} crawlable route documents, 404.html and .nojekyll`,
 );
+await buildEditions();
 writeBrandKit();
 writeInventory();

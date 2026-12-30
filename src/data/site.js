@@ -77,7 +77,7 @@ export const services = [
       "slug": "nayira",
       "product": "Nayira",
       "cta": "Explore the jewellery",
-      "alt": "An emerald earring from the fictional Nayira collection"
+      "alt": "The Bagh emerald ring in a gold and diamond setting"
     }
   },
   {
@@ -90,7 +90,7 @@ export const services = [
       "slug": "lehra",
       "product": "Lehra Parfums",
       "cta": "Find a fragrance",
-      "alt": "Lehra perfume balanced on a cut grapefruit against a blue sky"
+      "alt": "A woman holding citrus peel beside the Bitter Sun bottle from Lehra"
     }
   },
 ];

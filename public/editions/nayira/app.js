@@ -74,3 +74,4 @@ $('make').onclick=()=>{
   const revise=document.createElement('button');revise.textContent='Change time ↗';revise.onclick=selection;$('summary').append(revise);$('summary').scrollIntoView({block:'nearest'});
 };
 sync();
+$('look').onclick=()=>show(0);

@@ -1,0 +1,25 @@
+.studio{color:#141414;background:#b2b2b2;padding:3.5vw var(--edge);position:relative;isolation:isolate;overflow:hidden}
+.shell{position:relative;width:calc(100% + var(--edge)*2);margin:0 calc(-1 * var(--edge));z-index:-1;aspect-ratio:2.64;overflow:hidden}
+.shell img{width:100%;height:100%;object-fit:cover;object-position:center 62%;mask-image:linear-gradient(transparent,#000 13%,#000 93%,transparent)}
+#vehicle{transition:filter .6s ease}
+[data-paint="1"]{filter:hue-rotate(190deg) saturate(.95)}
+[data-paint="2"]{filter:hue-rotate(58deg) saturate(.67) brightness(.91)}
+[data-paint="3"]{filter:grayscale(1) brightness(1.27)}
+[data-paint="4"]{filter:hue-rotate(-32deg) saturate(.83) brightness(.77)}
+.palette{padding-top:2.2vw;border-top:1px solid #10101050}
+.palette h2{font-size:clamp(32px,3.5vw,70px);min-width:27vw}
+.chips{display:flex;gap:12px}
+.chips button{width:clamp(33px,3vw,58px);aspect-ratio:1;border-radius:50%;background:#e04e0b;box-shadow:inset 0 1px 3px #0003}
+.chips button:nth-child(2){background:#105ea2}.chips button:nth-child(3){background:#737626}.chips button:nth-child(4){background:#e8e7e1}.chips button:nth-child(5){background:#8a1827}
+.chips button[aria-pressed=true]{outline:2px solid;outline-offset:4px}
+#save,#download{padding:17px 30px;background:#161616;color:white;font-weight:450}
+#save:hover,#download:hover{background:#b3320c}
+.mechanical h2{font-size:clamp(40px,4.6vw,85px)}
+details{border-top:1px solid #696967;padding:18px 0}
+details:last-child{border-bottom:1px solid #696967}summary{cursor:pointer;list-style:none;font-size:22px}
+summary:after{content:'+';float:right;color:var(--fire)}details[open] summary:after{content:'−'}
+details p{margin:12px 0}
+footer{padding:30px var(--edge);border-top:1px solid #ffffff45;font-size:14px}footer p{color:#b6b5ae}
+dialog{background:#f1eee6;color:#171716;width:min(94%,530px);padding:28px}
+dialog img{margin:18px auto;max-height:30vh}dialog h2{font-size:42px;margin-bottom:16px}dialog p{margin:.45em 0}
+#download{width:100%;margin:22px 0 12px}#selection{font-size:23px}
