@@ -23,7 +23,7 @@ export const SEO_ROUTES = [
     'Play a cassette with Purani Dhun, visit the Petvet Care courtyard and see how Digithrive Institute manages student records in Cohort.',
     'work', 'A Purani Dhun cassette beside an illustrated Petvet Care postcard.', 'CollectionPage'),
   route('/services', 'Design and development services', 'Web Design, Brand Identity & 3D Services | Lovelace',
-    'Work with Lovelace on a website, visual identity, web application or online shop. See examples of our work in 3D, motion and technical SEO.',
+    'Explore web design, branding, 3D, online shops and launch campaigns from Lovelace. Try a product configurator, a digital lookbook and a shopping guide.',
     'services', 'What we make at Lovelace, with the studio’s green chrome sculpture.', 'CollectionPage'),
   route('/about', 'The studio', 'About Lovelace Design Studio & Founder Lovepreet Singh',
     'Meet Lovepreet Singh and the team behind Lovelace. We design and build websites in Mohali for clients across India, London and Dubai.',
@@ -46,6 +46,9 @@ export const SEO_ROUTES = [
 ];
 
 const serviceCopy = {
+  "product-launches": ["Product Launch Websites & Configurators | Lovelace","Show the product in use. Let people try the finishes, compare options and take their choices to a dealer.","The orange Varro S1 coupé on a mountain road"],
+  "art-direction": ["Campaign Art Direction & Digital Lookbooks | Lovelace","Plan the images, type and copy for a collection. Give buyers a way to save pieces and bring their shortlist to a fitting.","An emerald earring from the fictional Nayira collection"],
+  "product-finders": ["Product Finders & Shopping Quizzes | Lovelace","Turn the questions your best salesperson asks into a short guide that helps shoppers choose a product, size or sample.","Lehra perfume balanced on a cut grapefruit against a blue sky"],
   'web-design-mohali': ['Website Design & Development in Mohali | Lovelace', 'Responsive website design and browser-based application development from Lovelace in Mohali, Punjab. See the process and a real dashboard project.', 'Website design: responsive websites and web apps.'],
   branding: ['Brand Identity & Logo Design in Mohali | Lovelace', 'Visual identity, logo and wordmark design, typography, colour and brand guidelines for businesses in Mohali and beyond. Explore our KERBOLT studio study.', 'Brand identity: marks, type and visual systems.'],
   '3d-websites': ['3D & WebGL Website Design in India | Lovelace', 'Interactive 3D web design, WebGL, animation and product configurators. See how Lovelace built the Petvet Care courtyard around practical usability.', '3D and WebGL websites: interactive scenes and motion.'],

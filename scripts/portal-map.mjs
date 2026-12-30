@@ -6,6 +6,7 @@ import { serviceMeta } from '../src/data/service-meta.js';
 // Use every built HTML document. The XML sitemap intentionally excludes client previews.
 export function buildInventory(root) {
   const labels = new Map([
+    ['/editions/', 'Lovelace Editions'],
     ['/', 'Lovelace Design Studio'], ['/work/', 'Work'], ['/about/', 'Studio'],
     ['/services/', 'Services'], ['/notes/', 'Notes'], ['/the-brief/', 'The brief'],
     ['/method/', 'How we work'], ['/contact/', 'Contact'], ['/admin/', 'Studio admin'],
@@ -43,7 +44,7 @@ export function buildInventory(root) {
     const { path, group } = row;
     const parent = rows.filter(p => p !== row && p.group === group && p.path.endsWith('/') && path.startsWith(p.path))
       .sort((a,b) => b.path.length - a.path.length)[0];
-    row.parent = parent?.path || null;
+    row.parent = path === '/editions/' ? '/work/' : parent?.path || null;
     if ((path === '/client-preview/directors-cut/' || path === '/client-preview/lovelight/') && rows.some(candidate => candidate.path === gallery)) row.parent = gallery;
     if (path.startsWith(gallery) && /-(about|work|services)\.html$/.test(path)) {
       const concept = path.replace(/-(about|work|services)\.html$/, '.html');

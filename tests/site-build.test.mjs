@@ -153,7 +153,7 @@ test('the legacy Start Here alias works without scripts and has one non-indexabl
 });
 
 test('new service and privacy routes are complete public pages, with honest structured data', () => {
-  const paths=['web-design-mohali','branding','3d-websites','shopify'];
+  const paths=['web-design-mohali','branding','3d-websites','shopify','product-launches','art-direction','product-finders'];
   for(const p of paths){
     const path='/services/'+p+'/';
     const page=html('services/'+p+'/index.html');

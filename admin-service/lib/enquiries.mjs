@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { checkSession } from './sessions.mjs';
 import { headers, gate, readJson, reject as response, requestError } from './http.mjs';
 
-const types = new Set(['','Website','Visual identity','3D & motion','Online shop','Web application','Something else']);
+const types = new Set(['','Website','Visual identity','3D & motion','Online shop','Web application','Product launch','Art direction','Product finder','Something else']);
 const limits = { name:100, email:240, type:45, budget:90, message:2500 };
 
 function validate(data) {

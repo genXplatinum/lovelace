@@ -19,5 +19,20 @@ export const serviceMeta = [
     "id": "shopify",
     "name": "Online shops & search",
     "heading": "Shopify store design & development"
+  },
+  {
+    "id": "product-launches",
+    "name": "Product launches & configurators",
+    "heading": "Product launch sites & configurators"
+  },
+  {
+    "id": "art-direction",
+    "name": "Art direction & lookbooks",
+    "heading": "Art direction & digital lookbooks"
+  },
+  {
+    "id": "product-finders",
+    "name": "Product finders & guided shopping",
+    "heading": "Product finders & shopping quizzes"
   }
 ];

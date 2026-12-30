@@ -54,6 +54,45 @@ export const services = [
     summary: 'We plan how people find a product, compare options and check out on a phone. If you already have a shop, we can review where orders fall through.',
     scope: 'Shopify, technical SEO, analytics and campaign pages',
   },
+  {
+    "id": "product-launches",
+    "page": "/services/product-launches/",
+    "title": "Product launches & configurators",
+    "summary": "Show the product in use. Let people try the finishes, compare options and take their choices to a dealer.",
+    "scope": "Launch sites, finish selectors and downloadable build sheets",
+    "edition": {
+      "slug": "varro",
+      "product": "Varro S1",
+      "cta": "Choose a paint finish",
+      "alt": "The orange Varro S1 coupé on a mountain road"
+    }
+  },
+  {
+    "id": "art-direction",
+    "page": "/services/art-direction/",
+    "title": "Art direction & lookbooks",
+    "summary": "Plan the images, type and copy for a collection. Give buyers a way to save pieces and bring their shortlist to a fitting.",
+    "scope": "Campaign concepts, shoot briefs, lookbooks and appointment flows",
+    "edition": {
+      "slug": "nayira",
+      "product": "Nayira",
+      "cta": "Explore the jewellery",
+      "alt": "An emerald earring from the fictional Nayira collection"
+    }
+  },
+  {
+    "id": "product-finders",
+    "page": "/services/product-finders/",
+    "title": "Product finders & guided shopping",
+    "summary": "Turn the questions your best salesperson asks into a short guide that helps shoppers choose a product, size or sample.",
+    "scope": "Shopping quizzes, recommendations, sample sets and cart design",
+    "edition": {
+      "slug": "lehra",
+      "product": "Lehra Parfums",
+      "cta": "Find a fragrance",
+      "alt": "Lehra perfume balanced on a cut grapefruit against a blue sky"
+    }
+  },
 ];
 
 /* ---------- Selected work (Purani Dhun, Petvet Care & Digithrive are real, shipped builds; the rest are samples) ---------- */

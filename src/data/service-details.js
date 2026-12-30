@@ -135,5 +135,155 @@ export const serviceDetails = [
       ['Do I need all the product photos before starting?', 'Existing photos, descriptions and a catalogue help us establish realistic layouts. We can agree how missing content will be supplied before the store goes live.'],
       ['Can you review a shop before a redesign?', 'Share its URL and what you would like to improve. We can discuss an appropriate review and the scope of subsequent changes without assuming that every store needs a full rebuild.']
     ]
+  },
+  {
+    "id": "product-launches",
+    "name": "Product launches & configurators",
+    "heading": "Product launch sites & configurators",
+    "intro": "What does it look like in blue? A customer should be able to answer that without a phone call.",
+    "lead": "Start with the decisions your buyer actually makes.",
+    "context": "A car has paint and trim. A kitchen has doors, handles and worktops. Send us your product list and the combinations you can actually make. We’ll build a configurator around those limits.",
+    "sections": [
+      {
+        "heading": "What we need",
+        "paragraphs": [
+          "One product, a list of options and a clear idea of what happens next. We can start with approved photographs and colour samples. If an angle matters, we’ll plan the additional shots or model it in 3D."
+        ]
+      },
+      {
+        "heading": "What the customer keeps",
+        "paragraphs": [
+          "On Varro, you can download the car and its paint choice on one sheet. For a manufacturer, we can add the part numbers a dealer needs to quote the job."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "Can we launch with one model?",
+        "Yes. A single model is enough to test the full journey from first look to enquiry."
+      ],
+      [
+        "Can you show exact paint colours?",
+        "Screens vary. We can show the finish in different lighting and offer a physical sample before the customer orders."
+      ],
+      [
+        "Can you work with existing product renders?",
+        "Yes. Matching camera angles and lighting make it easier to switch finishes without the product jumping on screen."
+      ],
+      [
+        "What if two options cannot be ordered together?",
+        "We map those rules before we build. If an option rules another out, the customer sees why and what they can choose instead."
+      ],
+      [
+        "Where do enquiries go?",
+        "We can send the chosen specification to your sales inbox or connect it to a dealer or CRM system you already use."
+      ]
+    ],
+    "edition": {
+      "slug": "varro",
+      "product": "Varro S1",
+      "alt": "The orange Varro S1 coupé on a mountain road",
+      "cta": "Choose a paint finish"
+    }
+  },
+  {
+    "id": "art-direction",
+    "name": "Art direction & lookbooks",
+    "heading": "Art direction & digital lookbooks",
+    "intro": "An earring on velvet tells you how it’s made. An earring on someone’s ear tells you how it hangs.",
+    "lead": "The first image gets attention. The second answers a question.",
+    "context": "Before a shoot, we plan which details matter at full size and which need a close view. Then we lay out the collection so a buyer can move from the campaign to an individual piece.",
+    "sections": [
+      {
+        "heading": "Before the shoot",
+        "paragraphs": [
+          "We map the shots, crops, light and materials. The photographer knows where the type will sit. Your team knows which pieces need to be in the room."
+        ]
+      },
+      {
+        "heading": "After the shoot",
+        "paragraphs": [
+          "We build a lookbook that works on a phone and prepare matching launch artwork. For private sales, we can carry a shortlist into the appointment request."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "Can you use our existing campaign images?",
+        "Yes. We’ll look through the originals and flag any missing details before asking for another shoot."
+      ],
+      [
+        "Do we need a checkout?",
+        "No. A collection can end with a private viewing, a catalogue request or a conversation with the store."
+      ],
+      [
+        "Can buyers save a shortlist?",
+        "Yes. The Nayira study shows how someone can collect pieces for a viewing. We can also add a shareable list for a stylist or buyer."
+      ],
+      [
+        "Can we update it each season?",
+        "We can build reusable layouts and set up an editor so your team can add pieces and change the running order."
+      ],
+      [
+        "Can one campaign work for print and web?",
+        "We plan both from the start so a portrait has enough room to work on a phone, a catalogue page and a shop window."
+      ]
+    ],
+    "edition": {
+      "slug": "nayira",
+      "product": "Nayira",
+      "alt": "An emerald earring from the fictional Nayira collection",
+      "cta": "Explore the jewellery"
+    }
+  },
+  {
+    "id": "product-finders",
+    "name": "Product finders & guided shopping",
+    "heading": "Product finders & shopping quizzes",
+    "intro": "A first time buyer may have no idea what neroli is. They know whether they like the smell of orange peel.",
+    "lead": "Ask questions people can answer.",
+    "context": "We start with the questions customers already ask your staff. Together we decide which answers rule a product in or out. The shopper sees a recommendation and the reason behind it.",
+    "sections": [
+      {
+        "heading": "Make the choice clear",
+        "paragraphs": [
+          "We map the catalogue, write the questions and test awkward cases. If two products suit the same person, we show the difference."
+        ]
+      },
+      {
+        "heading": "Keep the next step small",
+        "paragraphs": [
+          "Lehra lets someone try a 2 ml sample before buying a bottle. A clothing shop might suggest two sizes to compare. We design the result around what your customer is ready to do."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "Can you use an existing shop?",
+        "Yes. We check the catalogue and the cart first, then connect the guide to the right products."
+      ],
+      [
+        "Does the quiz need customer data?",
+        "The guide can run in the browser without asking for a name or an email address."
+      ],
+      [
+        "Who decides which product wins?",
+        "You do. We write down the rules with your product team and run sample answers past them before launch."
+      ],
+      [
+        "What happens if the product sells out?",
+        "With a stock feed we can hide unavailable products or offer the closest option."
+      ],
+      [
+        "Can we tell where people drop out?",
+        "Yes. With your analytics setup we can track completed questions and clicks through to the product page."
+      ]
+    ],
+    "edition": {
+      "slug": "lehra",
+      "product": "Lehra Parfums",
+      "alt": "Lehra perfume balanced on a cut grapefruit against a blue sky",
+      "cta": "Find a fragrance"
+    }
   }
 ];

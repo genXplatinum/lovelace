@@ -5,7 +5,7 @@ import Arrow from '../components/Icon';
 import BusinessAddress from '../components/BusinessAddress';
 import './Contact.css';
 
-const projectTypes = ['Website', 'Visual identity', '3D & motion', 'Online shop', 'Web application', 'Something else'];
+const projectTypes = ['Website', 'Visual identity', '3D & motion', 'Online shop', 'Web application', 'Product launch', 'Art direction', 'Product finder', 'Something else'];
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', type: '', budget: '', message: '' });
@@ -13,7 +13,12 @@ export default function Contact() {
   const [enabled, setEnabled] = useState(false);
   const pending = useRef(false);
   const busy = status === 'sending';
-  useEffect(() => setEnabled(true), []);
+  useEffect(() => {
+    const options = {'product-launches':'Product launch', 'art-direction':'Art direction', 'product-finders':'Product finder'};
+    const service = new URLSearchParams(location.search).get('service');
+    if (Object.hasOwn(options, service)) setForm(old => ({...old, type:options[service]}));
+    setEnabled(true);
+  }, []);
   const field = key => ({
     id: key, name: key, value: form[key], disabled: busy,
     onChange: e => {

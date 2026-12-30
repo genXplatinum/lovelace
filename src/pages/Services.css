@@ -15,6 +15,7 @@
 .service__example[href*="/work/petvet"] img { aspect-ratio:1.5; object-position:center; }
 .service__example span { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
 .service__example:hover span { text-decoration: underline; }
+.service__example[href^="/editions/"] img { aspect-ratio:1200/630; }
 .services__more { display: flex; flex-wrap: wrap; gap: 28px; border-top: 1px solid var(--line); padding-top: 35px; }
 @media(max-width:850px) {
   .service { grid-template-columns: 1fr 30%; gap: 18px 38px; }

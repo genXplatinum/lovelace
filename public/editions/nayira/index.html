@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Nayira · The Panna Suite | Lovelace Editions</title>
+<meta name="description" content="Three emerald pieces from an imagined Jaipur jewellery house. Explore the settings and plan a private viewing.">
+<meta property="og:title" content="Nayira · The Panna Suite">
+<meta property="og:description" content="Three emerald pieces from an imagined Jaipur jewellery house. Explore the settings and plan a private viewing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lovelace.co.in/editions/nayira/">
+<meta property="og:image" content="https://lovelace.co.in/editions/nayira/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nayira · The Panna Suite">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lovelace.co.in/editions/nayira/share.jpg">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="art.css">
+<script src="app.js" defer></script></head>
+<body>
+<header>
+ <nav><a href="/editions/">Lovelace Editions</a><a href="#collection">The collection</a></nav>
+ <a class="name" href="./">NAYIRA<small>JAIPUR</small></a>
+ <button class="saved">My selection <span>0</span></button>
+</header>
+<main>
+ <section class="folio">
+  <figure><img src="jewel.webp" srcset="jewel-sm.webp 720w, jewel.webp 1122w" sizes="(max-width:720px) 100vw,50vw" alt="A gold flower and an emerald drop, worn with deep red silk" fetchpriority="high"></figure>
+  <article><img src="mark.svg" width="78" height="78" alt="">
+   <p class="label">High jewellery &nbsp; · &nbsp; Jaipur</p>
+   <h1>The <i>Panna</i><br>Suite</h1>
+   <p>Three ways to wear an emerald.<br>At the ear, at the throat, on the hand.</p>
+   <a href="#collection">See the pieces <span>↓</span></a>
+  </article>
+ </section>
+ <section id="collection">
+   <div class="about"><p class="label">The collection</p><h2>Look a little <i>closer.</i></h2>
+    <p>Open a piece to study the setting. Keep the ones you’d like to try on together.</p>
+   </div>
+   <div class="gems"><article><button class="piece" data-piece="0"><img alt="Emerald drops below white diamond rosettes" src="drops-sm.webp" width="720" height="900" loading="lazy"><b>The Jheel Drops</b><span>Earrings &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="0" aria-label="Save The Jheel Drops" aria-pressed="false">♡</button></article><article><button class="piece" data-piece="1"><img alt="An oval emerald on three fine strands of pearls" src="collar-sm.webp" width="720" height="900" loading="lazy"><b>The Panna Collar</b><span>Necklace &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="1" aria-label="Save The Panna Collar" aria-pressed="false">♡</button></article><article><button class="piece" data-piece="2"><img alt="A step cut emerald above an engraved gold band" src="ring-sm.webp" width="720" height="900" loading="lazy"><b>The Bagh Ring</b><span>Ring &nbsp; · &nbsp; View details</span></button><button class="pin" data-pin="2" aria-label="Save The Bagh Ring" aria-pressed="false">♡</button></article></div>
+ </section>
+ <section class="visit"><img src="mark.svg" width="64" alt=""><h2>A private <i>viewing</i></h2><p>Choose a time to see the pieces in Jaipur.</p><button class="saved">Plan your visit</button></section>
+</main>
+<footer><a href="/editions/">← All editions</a><p>Fictional jewellery house by Lovelace Design Studio.</p><a href="../lehra/">Lehra Parfums ↗</a></footer>
+<dialog id="loupe" aria-labelledby="jewelTitle">
+ <button class="cross" aria-label="Close viewer">×</button>
+ <div class="inspect">
+  <button id="zoom" aria-pressed="false" aria-label="Magnify the jewellery"><img id="detail" alt=""><span>＋ Zoom</span></button>
+  <article><p id="index" class="label"></p><h2 id="jewelTitle"></h2><p id="story"></p><button id="keep"></button><button class="saved">My selection</button>
+  <div class="pair"><button id="prev" aria-label="Previous piece">←</button><button id="next" aria-label="Next piece">→</button></div></article>
+ </div>
+</dialog>
+<dialog id="appointment" aria-labelledby="your">
+ <button class="cross" aria-label="Close selection">×</button>
+ <h2 id="your">My selection</h2>
+ <div id="pieces"></div>
+ <button class="browse">Browse the collection</button>
+ <div id="booking">
+ <h3>Private viewing in Jaipur</h3>
+ <label>Day<select id="day"></select></label>
+ <label>Time in India<select id="hour"><option>11 am</option><option>2 pm</option><option>4 pm</option></select></label>
+ <button id="make">Preview appointment</button>
+ </div>
+ <p id="summary" role="status"></p>
+ <small>Studio demo. No appointment will be booked.</small>
+</dialog>
+</body></html>

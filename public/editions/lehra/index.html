@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lehra Parfums | Lovelace Editions</title>
+<meta name="description" content="Find a fragrance, try a sample size and build a discovery set at a fictional perfume house by Lovelace Design Studio.">
+<meta property="og:title" content="Lehra Parfums">
+<meta property="og:description" content="Find a fragrance, try a sample size and build a discovery set at a fictional perfume house by Lovelace Design Studio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lovelace.co.in/editions/lehra/">
+<meta property="og:image" content="https://lovelace.co.in/editions/lehra/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lehra Parfums">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lovelace.co.in/editions/lehra/share.jpg">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="art.css">
+<script src="app.js" defer></script></head>
+<body>
+<header>
+ <a class="logo" href="./">LEHRA<sup>✳</sup></a>
+ <nav><a href="#collection">All scents</a><a href="/editions/">All editions ↗</a><button class="quiz">Find my scent</button></nav>
+ <button id="bag">Bag (<span id="count">0</span>)</button>
+</header>
+<main>
+<section class="hero" aria-label="Featured fragrance">
+ <figure class="stage"><img src="orange.webp" id="poster" alt="Grapefruit and a red bottle of Lehra" fetchpriority="high">
+ <button class="quiz burst" aria-label="Start scent finder"><span>Find my<br>scent ↗</span></button>
+ <div class="arrows"><button class="prev" aria-label="Previous scent">←</button><button class="next" aria-label="Next scent">→</button></div></figure>
+ <article>
+  <div class="line"><span>EAU DE PARFUM</span><span id="number">01 / 03</span></div>
+  <div aria-live="polite"><h1 id="name">Bitter<br>Sun</h1><p id="desc"></p></div>
+  <div class="order">
+   <p id="notes"></p>
+   <div class="sizes" role="group" aria-label="Choose size"><button aria-pressed="false">2 ml sample</button><button aria-pressed="true">50 ml</button><button aria-pressed="false">100 ml</button></div>
+   <button id="add">Add to bag <span></span></button>
+  </div>
+ </article>
+</section>
+<section id="collection"><div><h2>What's your sort?</h2><button class="quiz">Take the scent test ↗</button></div>
+<div class="shelf">
+<button data-item="0"><img loading="lazy" src="orange-sm.webp" alt="" width="720" height="900"><span>Bitter Sun<small>Citrus ↗</small></span></button><button data-item="1"><img loading="lazy" src="green-sm.webp" alt="" width="720" height="900"><span>Fig Club<small>Green ↗</small></span></button><button data-item="2"><img loading="lazy" src="night-sm.webp" alt="" width="720" height="900"><span>After Nine<small>Woods ↗</small></span></button>
+</div></section>
+</main>
+<footer><a href="/editions/">← All editions</a><p>Lehra is a fictional perfume house by Lovelace Design Studio.</p><a href="../varro/">Varro S1 ↗</a></footer>
+<dialog id="test" aria-labelledby="question">
+ <div class="line">LEHRA / Scent finder<button aria-label="Close scent finder" class="close">×</button></div>
+ <h2 id="question"></h2><div id="answers"></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="your-bag">
+ <div class="line"><h2 id="your-bag">Your bag</h2><button class="close" aria-label="Close bag">×</button></div>
+ <div id="rows"></div>
+ <p id="total" role="status"></p>
+ <button id="more">Keep exploring ↗</button>
+ <small>This is a demo. No orders or payments are taken.</small>
+</dialog>
+</body></html>

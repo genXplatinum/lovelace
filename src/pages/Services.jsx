@@ -9,9 +9,10 @@ export default function Services() {
     <div className="container services">
       <div className="page-head">
         <h1>Design & development services</h1>
-        <p>Bring us an existing site, a new name or a product that’s still on paper.</p>
+        <div><p>Bring us an existing site, a new name or a product that’s still on paper.</p>
+        <a className="link service__details" href="/editions/">Try three concept sites <Arrow direction="right" /></a></div>
       </div>
-      {services.map(({ id, page, title, summary, scope, example }) => (
+      {services.map(({ id, page, title, summary, scope, example, edition }) => (
         <section className="service" id={id} key={id}>
           <h2>{title}</h2>
           <div>
@@ -19,7 +20,12 @@ export default function Services() {
             <p className="small">{scope}</p>
             <Link className="link service__details" to={page}>Explore this service <Arrow direction="right" /></Link>
           </div>
-          {example ? (
+          {edition ? (
+            <a className="service__example" href={'/editions/' + edition.slug + '/'}>
+              <img src={'/editions/' + edition.slug + '/share.jpg'} alt={edition.alt} loading="lazy" width="1200" />
+              <span className="small">{edition.product} · Concept <Arrow direction="right" /></span>
+            </a>
+          ) : example ? (
             <Link className="service__example" to={example[1]}>
               <ProjectArtwork kind={'cover-' + example[2]} sizes="(max-width: 680px) 260px, 24vw" />
               <span className="small">{example[0]} <Arrow direction="right" /></span>
@@ -30,6 +36,7 @@ export default function Services() {
         </section>
       ))}
       <div className="services__more">
+        <a href="/editions/" className="link">Lovelace Editions <Arrow direction="right" /></a>
         <Link to="/the-brief/" className="link">Writing a brief <Arrow direction="right" /></Link>
         <Link to="/method/" className="link">How we work <Arrow direction="right" /></Link>
       </div>

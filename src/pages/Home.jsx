@@ -39,7 +39,8 @@ export default function Home() {
         <StoryPreview />
       </section>
       <section className="container section home-services">
-        <h2>Services</h2>
+        <div className="home-service-heading"><h2>Services</h2>
+          <a className="link" href="/editions/">Try our concept sites <Arrow direction="right" /></a></div>
         <div>
           {services.map(service => (
             <Link to={service.page} key={service.id}>

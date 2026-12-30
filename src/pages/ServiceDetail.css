@@ -1,6 +1,6 @@
 /* Uses the studio's existing typography, spacing and editorial rules. */
 .service-detail__head { margin-top: clamp(30px, 4vw, 80px); }
-.service-detail .page-head h1 { max-width: 16ch; font-size: clamp(48px,7vw,128px); }
+.service-detail .page-head h1 { max-width: 17ch; letter-spacing: -.046em; word-spacing: .055em; font-size: clamp(48px,7vw,128px); }
 .service-detail .page-head p { max-width: 50ch; }
 .service-detail__opening { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(32px,6vw,100px); align-items: start; }
 .service-detail__opening > div { max-width: 63ch; }
