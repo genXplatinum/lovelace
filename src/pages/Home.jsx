@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import Reel from '../components/Reel';
 import Sculpture from '../components/Sculpture';
 import Arrow from '../components/Icon';
-import { RichImage } from '../components/ProjectArtwork';
+import StudioPhoto from '../components/StudioPhoto';
 import Gallery from '../components/Gallery';
 import { StoryPreview } from '../components/StoryLine';
 import { services } from '../data/site';
@@ -31,7 +31,7 @@ export default function Home() {
       <Gallery home />
       <section className="container studio-intro" id="story">
         <figure>
-          <RichImage file="studio-portrait.webp" alt="Lovepreet Singh, founder of Lovelace" />
+          <StudioPhoto name="portrait" sizes="(max-width: 760px) 90vw, min(31vw,590px)" />
           <figcaption className="small">Lovepreet Singh, founder
             <Link to="/about/" className="link">Meet the studio <Arrow direction="right" /></Link>
           </figcaption>

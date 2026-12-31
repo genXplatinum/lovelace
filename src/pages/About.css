@@ -5,7 +5,7 @@
   gap: clamp(48px, 6vw, 120px);
 }
 .about img { width: 100%; object-fit: cover; border-radius: 4px; }
-.about__opening img { aspect-ratio: 1.4; }
+.about__opening img { aspect-ratio: 3/2; }
 .about__opening p + p, .about__founder p + p { margin-top: 1.3em; }
 .about .link { margin-top: 2em; }
 .about__reading { display:flex; column-gap:1.8em; flex-wrap:wrap; }
@@ -14,7 +14,7 @@
   grid-template-columns: 1fr .75fr;
   width: 85%;
 }
-.about__founder img { aspect-ratio: 4/5; filter: grayscale(1); }
+.about__founder img { aspect-ratio: 4/5; }
 .about__founder h2 { margin: .26em 0 .6em; }
 .about__founder .small { color: var(--muted); }
 .about__quote {
@@ -28,8 +28,11 @@
   text-wrap: balance;
 }
 .about__quote figcaption { margin-top: 26px; }
-.about__album { display: grid; grid-template-columns: 2.2fr 1fr 1fr; gap: 16px; }
+.about__photos, .about__album, .about__archive { display: grid; gap: 16px; }
+.about__album { grid-template-columns: 2.2fr 1fr 1fr; }
 .about__album img { height: min(31vw, 536px); object-position: center 42%; }
+.about__archive { grid-template-columns: 2.36fr .56fr .8fr .56fr 1.79fr; }
+.about__archive img { min-width: 0; height: 100%; }
 .about__facts { margin-top: 42px; border-block: 1px solid var(--line); }
 .about__facts summary { padding-block: 22px; }
 .about__facts p { max-width: 70ch; margin-bottom: 24px; color: var(--muted); }
@@ -37,9 +40,12 @@
   .about__opening, .about__founder { grid-template-columns: 1fr; gap: 32px; width: 100%; }
   .about__founder img { width: 80%; max-width: 380px; order: -1; }
   .about__quote { width: 100%; }
-  .about__album { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .about__photos, .about__album, .about__archive { gap: 10px; }
+  .about__album { grid-template-columns: 1fr 1fr; }
   .about__album img { height: 56vw; }
-  .about__album img:first-child { grid-column: 1/-1; }
+  .about__album img:first-child { grid-column: 1/-1; height: auto; }
+  .about__archive { grid-template-columns: .56fr .8fr .56fr; }
+  .about__archive img:is(:first-child, :last-child) { grid-column: 1/-1; height: auto; }
 }
 
 .about__facts { padding-block: 30px; }

@@ -27,7 +27,7 @@ export const SEO_ROUTES = [
     'services', 'What we make at Lovelace, with the studio’s green chrome sculpture.', 'CollectionPage'),
   route('/about', 'The studio', 'About Lovelace Design Studio & Founder Lovepreet Singh',
     'Meet Lovepreet Singh and the team behind Lovelace. We design and build websites in Mohali for clients across India, London and Dubai.',
-    'about', 'The Lovelace team at a meeting table.', 'AboutPage'),
+    'about', 'Lovepreet Singh reviewing a design in the studio.', 'AboutPage'),
   route('/contact', 'Start a project', 'Contact Lovelace Design Studio | Start a Project',
     'Send a project enquiry to our Mohali studio. Tell us what you would like to make, share a link or ask a question in English, Hindi or Punjabi.',
     'contact', 'Start a project with Lovelace. Email ceo@lovelace.co.in.', 'ContactPage'),
@@ -141,7 +141,7 @@ const brand = {
 };
 const person = {
   '@type': 'Person', ...founder, name: 'Lovepreet Singh', url: home + 'about/',
-  image: home + 'projects/studio-portrait.webp', jobTitle: 'Founder & Managing Director', worksFor: studio,
+  image: home + 'media/studio-portrait-1120.webp', jobTitle: 'Founder & Managing Director', worksFor: studio,
   sameAs: ['https://misterlove.in/', ...businessContact.social.map(item => item.href)],
 };
 const itemList = items => ({

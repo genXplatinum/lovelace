@@ -193,14 +193,38 @@ test('indexable links use canonical trailing slashes, and preview routes are kep
   assert.match(html('client-preview/film-portfolios/index.html'),/noindex/);
 });
 
-test('responsive About sources retain the full-size originals and all selected small assets exist',()=>{
-  const nodes=[...elements(parse(html('about/index.html')))].filter(n=>n.tagName==='img');
-  const total=nodes.filter(n=>attr(n,'src')?.includes('/media/')||attr(n,'src')?.includes('studio-portrait')).length;
-  assert.equal(total,5);
-  for(const n of nodes.filter(n=>attr(n,'src')?.includes('/media/')||attr(n,'src')?.includes('studio-portrait'))){
-    assert.ok(attr(n,'srcset') && attr(n,'width') && attr(n,'height'));
-    for(const item of attr(n,'srcset').split(', ')) assert.ok(statSync('dist'+item.split(' ')[0]).size>1000);
+test('studio photographs render responsively on the founder and process pages',()=>{
+  const sections = {
+    'index.html': ['portrait'],
+    'about/index.html': ['listening', 'portrait', 'briefing', 'board-notes', 'proofs'],
+    'method/index.html': ['team'],
+    'story/index.html': ['team'],
+  };
+  for (const [file, shots] of Object.entries(sections)) {
+    const images = [...elements(parse(html(file)))].filter(n => n.tagName === 'img');
+    for (const shot of shots) {
+      const src = '/media/studio-' + shot;
+      const image = images.find(n => attr(n,'src') === src + '-480.webp');
+      assert.ok(image, file + ' is missing ' + shot);
+      for (const key of ['alt','width','height','sizes','srcset']) assert.ok(attr(image,key), shot + ' needs ' + key);
+      const sources = attr(image,'srcset').split(', ');
+      assert.ok(sources.length >= 3);
+      assert.ok(sources.at(-1).endsWith(' ' + attr(image,'width') + 'w'));
+      for (const item of sources) assert.ok(statSync('dist' + item.split(' ')[0]).size > 1000);
+      assert.ok(statSync('dist' + attr(image,'src')).size < 35000);
+    }
   }
-  assert.ok(statSync('dist/media/g-boardroom-480.webp').size<20000);
-  assert.ok(statSync('dist/media/g-boardroom.jpg').size>100000);
+});
+
+test('the Studio gallery keeps all five earlier photos alongside the new work',()=>{
+  const gallery = [...elements(parse(html('about/index.html')))].find(n=>attr(n,'id')==='studio-photos');
+  assert.ok(gallery);
+  const photos = [...elements(gallery)].filter(n=>n.tagName==='img');
+  assert.equal(photos.length,8);
+  for (const file of ['media/g-boardroom','media/g-desk','projects/studio-portrait','media/g-advisory','media/g-keynote']) {
+    const photo = photos.find(n=>attr(n,'src')==='/'+file+'-480.webp');
+    assert.ok(photo && attr(photo,'alt'), file);
+    assert.equal(attr(photo,'loading'),'lazy');
+    for(const source of attr(photo,'srcset').split(', ')) assert.ok(statSync('dist'+source.split(' ')[0]).size>1000);
+  }
 });

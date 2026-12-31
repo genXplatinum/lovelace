@@ -14,7 +14,6 @@ const detail = {
   'petvet-screen.webp': [1440, 1080],
   'tape-screen.webp': [1800, 1224],
   'courtyard-screen.webp': [1800, 1224],
-  'studio-portrait.webp': [1200, 1500],
 };
 
 export function ProjectArtwork({
@@ -63,8 +62,6 @@ export function RichImage({ file, alt, className = '' }) {
     <img
       className={className}
       src={base + file}
-      srcSet={file === 'studio-portrait.webp' ? '/projects/studio-portrait-480.webp 480w, /projects/studio-portrait-760.webp 760w, /projects/studio-portrait.webp 1200w' : undefined}
-      sizes={file === 'studio-portrait.webp' ? '(max-width: 760px) 90vw, min(32vw,640px)' : undefined}
       fetchPriority="low"
       alt={alt}
       width={width}

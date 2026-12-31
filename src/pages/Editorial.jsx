@@ -1,6 +1,7 @@
 import Arrow from '../components/Icon';
 import { Link, useParams } from 'react-router-dom';
 import { ProjectArtwork } from '../components/ProjectArtwork';
+import StudioPhoto from '../components/StudioPhoto';
 import { process } from '../data/site';
 import { caseStudies, notes } from '../data/edition';
 import { noteBodies } from '../data/note-bodies';
@@ -53,7 +54,10 @@ export function Brief() {
 export function Method() {
   return (
     <article className="studio-detail content">
-      <h1 className="display">How we work</h1>
+      <div className="method-opening">
+        <h1 className="display">How we work</h1>
+        <StudioPhoto name="team" sizes="(max-width: 760px) 92vw, min(48vw,910px)" priority />
+      </div>
       <ol className="steps">
         {process.map((s) => (
           <li key={s.step}>

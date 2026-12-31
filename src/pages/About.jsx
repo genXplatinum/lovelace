@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { founder, founderGallery } from '../data/site';
+import { founder } from '../data/site';
+import StudioPhoto from '../components/StudioPhoto';
 import Arrow from '../components/Icon';
 import './About.css';
 
@@ -12,10 +13,7 @@ export default function About() {
       </div>
       <div className="about__opening">
         <figure>
-          <img src="/media/g-boardroom-1200.webp"
-            srcSet="/media/g-boardroom-480.webp 480w, /media/g-boardroom-800.webp 800w, /media/g-boardroom-1200.webp 1200w, /media/g-boardroom.jpg 2000w"
-            sizes="(max-width: 820px) 150vw, min(88vw,1745px)" width="2000" height="848"
-            alt="Lovepreet and colleagues around a meeting table" fetchPriority="high" />
+          <StudioPhoto name="listening" sizes="(max-width: 820px) 92vw, min(52vw,995px)" priority />
         </figure>
         <div>
           <p className="lead">In our first conversation, we’ll probably ask you to show us how you work.</p>
@@ -33,24 +31,39 @@ export default function About() {
             <a className="link" href="https://misterlove.in/" target="_blank" rel="noreferrer">misterlove.in <Arrow /></a>
           </div>
         </div>
-        <img src="/projects/studio-portrait-480.webp"
-          srcSet="/projects/studio-portrait-480.webp 480w, /projects/studio-portrait-760.webp 760w, /projects/studio-portrait.webp 1200w"
-          sizes="(max-width: 820px) min(72vw,380px), min(32vw,650px)" width="1200" height="1500" alt={founder.name} loading="lazy" decoding="async" />
+        <StudioPhoto name="portrait" sizes="(max-width: 820px) min(74vw,380px), min(32vw,610px)" />
       </section>
       <figure className="about__quote">
         <blockquote>“{founder.quote}”</blockquote>
         <figcaption>{founder.name}</figcaption>
       </figure>
-      <div className="about__album">
-        {[0, 5, 3].map((i, index) => {
-          const f = founderGallery[i], base = '/' + f.src.replace(/\.jpg$/, '');
-          const sizes = index === 0 ? '(max-width: 820px) 90vw, min(45vw,940px)' : '(max-width: 820px) 43vw, min(22vw,440px)';
-          const [width, height] = index === 0 ? [1600,893] : [768,1376];
-          return <img key={i} loading="lazy" decoding="async" src={base + '-480.webp'}
-            srcSet={base + '-480.webp 480w, ' + (index === 0 ? base + '-800.webp 800w, ' + base + '-1200.webp 1200w, ' + base + '.jpg 1600w' : base + '.jpg 768w')}
-            sizes={sizes} width={width} height={height} alt={f.caption} />;
-        })}
-      </div>
+      <section className="about__photos" id="studio-photos" aria-label="Studio photographs">
+        <div className="about__album">
+          <StudioPhoto name="briefing" sizes="(max-width: 820px) 92vw, min(48vw,930px)" />
+          <StudioPhoto name="board-notes" sizes="(max-width: 820px) 44vw, min(22vw,420px)" />
+          <StudioPhoto name="proofs" sizes="(max-width: 820px) 44vw, min(22vw,420px)" />
+        </div>
+        <div className="about__archive">
+          <img src="/media/g-boardroom-480.webp"
+            srcSet="/media/g-boardroom-480.webp 480w, /media/g-boardroom-800.webp 800w, /media/g-boardroom-1200.webp 1200w, /media/g-boardroom.jpg 2000w"
+            sizes="(max-width: 820px) 92vw, min(36vw,680px)" width="2000" height="848"
+            alt="Lovepreet and colleagues around a meeting table" loading="lazy" decoding="async" />
+          <img src="/media/g-desk-480.webp" srcSet="/media/g-desk-480.webp 480w, /media/g-desk.jpg 768w"
+            sizes="(max-width: 820px) 26vw, min(9vw,160px)" width="768" height="1376"
+            alt="Lovepreet working at his desk" loading="lazy" decoding="async" />
+          <img src="/projects/studio-portrait-480.webp"
+            srcSet="/projects/studio-portrait-480.webp 480w, /projects/studio-portrait-760.webp 760w, /projects/studio-portrait.webp 1200w"
+            sizes="(max-width: 820px) 38vw, min(12vw,230px)" width="1200" height="1500"
+            alt="Lovepreet Singh seated in a blue armchair" loading="lazy" decoding="async" />
+          <img src="/media/g-advisory-480.webp" srcSet="/media/g-advisory-480.webp 480w, /media/g-advisory.jpg 768w"
+            sizes="(max-width: 820px) 26vw, min(9vw,160px)" width="768" height="1376"
+            alt="Lovepreet in a one to one conversation" loading="lazy" decoding="async" />
+          <img src="/media/g-keynote-480.webp"
+            srcSet="/media/g-keynote-480.webp 480w, /media/g-keynote-800.webp 800w, /media/g-keynote-1200.webp 1200w, /media/g-keynote.jpg 1600w"
+            sizes="(max-width: 820px) 92vw, min(27vw,510px)" width="1600" height="893"
+            alt="Lovepreet speaking at SecurityVerse" loading="lazy" decoding="async" />
+        </div>
+      </section>
       <div className="about__facts" id="lovepreet-singh-net-worth">
         <h2>What are you working on?</h2>
         <p>Send us a page you want to change or a photograph of something you make. Tell us what a customer asked you about it this week.</p>

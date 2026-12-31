@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters } from '../data/story';
 import { StoryIndex } from '../components/StoryLine';
+import StudioPhoto from '../components/StudioPhoto';
 import Arrow from '../components/Icon';
 import './Story.css';
 
@@ -59,10 +60,14 @@ function FirstPage() {
   );
 }
 
+const chapterSize = '(max-width: 760px) 92vw, min(44vw,840px)';
 const pictures = {
-  college: ['media/g-desk.jpg','Lovepreet at his desk',768,1376,'/media/g-desk-480.webp 480w, /media/g-desk.jpg 768w'],
-  mohali: ['media/g-boardroom.jpg','Lovepreet with colleagues at a meeting',2000,848,'/media/g-boardroom-480.webp 480w, /media/g-boardroom-800.webp 800w, /media/g-boardroom-1200.webp 1200w, /media/g-boardroom.jpg 2000w'],
-  today: ['projects/digithrive-screen-1000.webp','Cohort, the student records application for Digithrive Institute',1000,681,'/projects/digithrive-screen-720.webp 720w, /projects/digithrive-screen-1000.webp 1000w'],
+  college: <img src="/media/g-desk.jpg" alt="Lovepreet at his desk" width="768" height="1376"
+    srcSet="/media/g-desk-480.webp 480w, /media/g-desk.jpg 768w" sizes={chapterSize} loading="lazy" decoding="async" />,
+  mohali: <StudioPhoto name="team" sizes={chapterSize} />,
+  today: <img src="/projects/digithrive-screen-1000.webp" alt="Cohort, the student records application for Digithrive Institute"
+    width="1000" height="681" srcSet="/projects/digithrive-screen-720.webp 720w, /projects/digithrive-screen-1000.webp 1000w"
+    sizes={chapterSize} loading="lazy" decoding="async" />,
 };
 
 export default function Story() {
@@ -90,9 +95,7 @@ export default function Story() {
       <StoryIndex active={active} />
       {chapters.map(({id,title,body,link}) => (
         <section key={id} className="chapter" id={id} aria-labelledby={id+'-title'} tabIndex={-1}>
-          {pictures[id] ?
-            <figure><img src={'/'+pictures[id][0]} alt={pictures[id][1]} width={pictures[id][2]} height={pictures[id][3]} srcSet={pictures[id][4]} sizes="(max-width: 760px) 92vw, min(42vw,720px)" loading="lazy" decoding="async" /></figure>
-            : <FirstPage />}
+          {pictures[id] ? <figure>{pictures[id]}</figure> : <FirstPage />}
           <div>
             <h2 id={id+'-title'}>{title}</h2>
             {body.map(text => <p key={text}>{text}</p>)}

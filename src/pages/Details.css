@@ -77,6 +77,18 @@
 .disclosures summary::after { content: '+'; }
 .disclosures [open] summary::after { content: '−'; }
 .disclosures p { margin-top: 1.15em; max-width: 52ch; }
+.method-opening {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: var(--grid-gap);
+  margin-bottom: clamp(36px, 4vw, 74px);
+}
+.method-opening .display { margin-bottom: 0; text-wrap: balance; }
+.method-opening img { width: 100%; border-radius: 4px; }
+@media (max-width: 760px) {
+  .method-opening { grid-template-columns: 1fr; gap: 28px; }
+}
 .steps li { display: grid; grid-template-columns: .34fr 1.4fr 1.8fr; gap: var(--grid-gap); }
 .steps li h2 { font-size: clamp(26px, 2.35vw, 42px); }
 .steps li span { color: var(--muted); }
