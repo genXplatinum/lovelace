@@ -54,3 +54,9 @@
 .about__facts { padding-block: 30px; }
 .about__facts h2 { font-size: clamp(29px,3vw,48px); margin-bottom: 16px; }
 .about__facts .link { margin-top: 0; }
+
+/* Keep the heading and introduction in one row while the display face loads. */
+@media (min-width: 1180px) {
+  .about .page-head { flex-wrap: nowrap; }
+  .about .page-head h1 { white-space: nowrap; }
+}
