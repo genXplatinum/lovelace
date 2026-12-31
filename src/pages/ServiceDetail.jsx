@@ -21,7 +21,7 @@ export default function ServiceDetail() {
       <div>
         <h1>{service.heading}</h1>
         <p>{service.intro}</p>
-        <Link className="btn" to={enquiryFor(id)}>{project.cta} <Arrow direction="right" /></Link>
+        <Link className="btn" to={enquiryFor(id)} reloadDocument>{project.cta} <Arrow direction="right" /></Link>
       </div>
       <ServicePrint id={entry.id} priority />
     </header>
@@ -42,7 +42,7 @@ export default function ServiceDetail() {
       <div>
         <h2>What affects the estimate?</h2>
         <p>{project.cost}</p>
-        <Link className="link" to={enquiryFor(id)}>Ask for an estimate <Arrow direction="right" /></Link>
+        <Link className="link" to={enquiryFor(id)} reloadDocument>Ask for an estimate <Arrow direction="right" /></Link>
       </div>
       <div className="estimate__note">
         <span className="small">Example enquiry</span>

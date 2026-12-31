@@ -71,7 +71,7 @@ export default function About() {
       <div className="about__facts" id="lovepreet-singh-net-worth">
         <h2>What are you working on?</h2>
         <p>Send us a page you want to change or a photograph of something you make. Tell us what a customer asked you about it this week.</p>
-        <Link className="link" to="/contact/">Write to the studio <Arrow direction="right" /></Link>
+        <Link className="link" to="/contact/" reloadDocument>Write to the studio <Arrow direction="right" /></Link>
       </div>
     </article>
   );

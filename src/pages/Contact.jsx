@@ -88,7 +88,7 @@ export default function Contact() {
           <details className="contact__reply">
             <summary>What happens after I write?</summary>
             <p>We’ll ask about anything we need to see, such as an existing site or a product list. Once we agree on the work, we’ll send you a fee and a timetable to review.</p>
-            <Link to="/the-brief/" className="link">Help with your brief <Arrow direction="right" /></Link>
+            <Link to="/the-brief/" reloadDocument className="link">Help with your brief <Arrow direction="right" /></Link>
           </details>
         </div>
         {status === 'received' ? (
@@ -129,7 +129,7 @@ export default function Contact() {
             <textarea {...field('message')} aria-describedby="message-hint" rows="4" required maxLength={2500}
               onInput={event => event.target.setCustomValidity(event.target.value.trim() ? '' : 'Please add a few words about the project.')} />
           </div>
-          <p className="small">Your details are used to respond to your project enquiry. Read the <Link className="link" to="/privacy/">privacy notice</Link>.</p>
+          <p className="small">Your details are used to respond to your project enquiry. Read the <Link className="link" to="/privacy/" reloadDocument>privacy notice</Link>.</p>
           <noscript><p>JavaScript is needed to send this form. You can still <a className="link" href={'mailto:' + site.email}>email the studio directly</a>.</p></noscript>
           <div className="enquiry__actions">
             <button type="submit" value="send" className="btn" disabled={!enabled || busy}>{busy ? 'Sending…' : 'Send enquiry'} <Arrow direction="right" /></button>

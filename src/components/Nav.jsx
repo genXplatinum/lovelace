@@ -6,7 +6,8 @@ import { nav, site } from '../data/site';
 import './Nav.css';
 
 export default function Nav() {
-  const { key } = useLocation();
+  const { key, pathname } = useLocation();
+  const fromContact = pathname.replace(/\/$/, '') === '/contact';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
@@ -49,14 +50,14 @@ export default function Nav() {
   }, [open]);
 
   const clear = !scrolled && !open;
-  const links = nav.map(({ to, label }) => <NavLink to={to} key={to}>{label}</NavLink>);
+  const links = nav.map(({ to, label }) => <NavLink to={to} key={to} reloadDocument={fromContact}>{label}</NavLink>);
   return (
     <header ref={header} className={'nav' + (scrolled ? ' nav--fixed' : '')}
       data-clear={clear} onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
       <div className="container nav__inner">
-        <Link to="/" aria-label="Lovelace home"><Logo /></Link>
+        <Link to="/" reloadDocument={fromContact} aria-label="Lovelace home"><Logo /></Link>
         <nav className="nav__links" aria-label="Primary">{links}</nav>
-        <Link to="/contact/" className="nav__cta">Get in touch <Arrow /></Link>
+        <Link to="/contact/" reloadDocument className="nav__cta">Get in touch <Arrow /></Link>
         <button type="button" ref={toggle} className="nav__burger"
           aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
           aria-controls="menu" onClick={() => setOpen(!open)}>
@@ -65,7 +66,7 @@ export default function Nav() {
       </div>
       <nav id="menu" className="nav__menu container" aria-label="Mobile" hidden={!open}>
         {links}
-        <NavLink to="/contact/">Contact</NavLink>
+        <NavLink to="/contact/" reloadDocument>Contact</NavLink>
         <a className="link" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
       </nav>
     </header>

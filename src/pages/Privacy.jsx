@@ -5,7 +5,7 @@ import './ServiceDetail.css';
 
 export default function Privacy() {
   return <article className="studio-detail content service-detail">
-    <div className="page-head"><h1>Privacy notice</h1><p>How Lovelace handles information you share with the studio. Updated 29 December 2026.</p></div>
+    <div className="page-head"><h1>Privacy notice</h1><p>How Lovelace handles information you share with the studio. Updated 31 December 2026.</p></div>
     <div className="notice-layout">
       <nav aria-label="In this notice">
         <a href="#studio"><span>01</span>Studio contact</a>
@@ -23,8 +23,8 @@ export default function Privacy() {
         <p>Name, email and project description are needed to submit the form. The budget and project type are optional. Please do not include passwords, payment card details or other sensitive information.</p>
       </section>
       <section id="hosting"><h2>Website and hosting</h2>
-        <p>The public website is hosted on GitHub Pages. Form submissions are sent to a Netlify service and stored in the studio's access-controlled inbox. Email is handled through the studio's email service. These infrastructure providers may process technical request information such as an IP address or browser details to deliver and secure their services.</p>
-        <p>The public studio website does not currently load advertising pixels or a third-party analytics script. Links to other websites take you outside this website and those services have their own privacy practices.</p>
+        <p>The public website is hosted on GitHub Pages and delivered through Cloudflare. Form submissions are sent to a Netlify service and stored in the studio's access-controlled inbox. Email is handled through the studio's email service. These infrastructure providers may process technical request information such as an IP address or browser details to deliver and secure their services.</p>
+        <p>We use Cloudflare Web Analytics on public studio pages to measure visits and page performance. It does not use advertising pixels or track people across other websites. The analytics script is not installed on the enquiry form, admin portal or client previews, and it does not receive the contents of enquiries. Links to other websites take you outside this website and those services have their own privacy practices.</p>
       </section>
       <section id="requests"><h2>Access, correction and deletion requests</h2>
         <p>If you would like to know what enquiry information the studio holds about you, correct it, ask for its deletion or withdraw your enquiry, email the contact address above. Please give enough detail for us to identify your enquiry without sending sensitive documents. We may need to confirm your identity or retain information where required by applicable law.</p>
@@ -32,6 +32,6 @@ export default function Privacy() {
       </section>
       </div>
     </div>
-    <Link className="link" to="/contact/">Contact the studio <Arrow direction="right" /></Link>
+    <Link className="link" to="/contact/" reloadDocument>Contact the studio <Arrow direction="right" /></Link>
   </article>;
 }

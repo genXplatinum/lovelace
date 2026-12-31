@@ -18,7 +18,7 @@ export function ProjectGuide() {
     <div aria-live="polite" aria-atomic="true">
       <p>{project.start}</p>
       <p className="small">{project.cost}</p>
-      <Link className="link" to={enquiryFor(id)}>{project.cta} <Arrow direction="right" /></Link>
+      <Link className="link" to={enquiryFor(id)} reloadDocument>{project.cta} <Arrow direction="right" /></Link>
     </div>
   </section>;
 }
@@ -27,7 +27,7 @@ export function Invitation({id, question, children}) {
   return <section className="project-invitation">
     <h2>{question}</h2>
     <div><p>{children}</p>
-      <Link className="link" to={id ? enquiryFor(id) : '/contact/'}>
+      <Link className="link" to={id ? enquiryFor(id) : '/contact/'} reloadDocument>
         {id ? commissions[id].cta : 'Ask for an estimate'} <Arrow direction="right" />
       </Link>
     </div>

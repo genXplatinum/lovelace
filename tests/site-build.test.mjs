@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { parse, elements, attr } from '../scripts/html-tree.mjs';
 import { canonicalForPath, SEO_ROUTES } from '../src/data/seo.js';
+import { analyticsFor, analyticsLoader, loaderIntegrity, beaconIntegrity } from '../scripts/analytics.mjs';
 
 const html = (path) => readFileSync(join('dist', path), 'utf8');
 
@@ -21,7 +22,7 @@ test('each indexable route has static content, one canonical, and a sitemap entr
     assert.match(page, /<footer class="footer"/);
     for(const el of elements(parse(page))){
       assert.ok(!el.attrs?.some(a=>a.name==='style'||a.name.startsWith('on')),path);
-      if(el.tagName==='script')assert.ok(attr(el,'src')||(attr(el,'id')==='seo-structured-data'&&attr(el,'type')==='application/ld+json'),path);
+      if(el.tagName==='script')assert.ok(attr(el,'src')||(attr(el,'id')==='seo-structured-data'&&attr(el,'type')==='application/ld+json')||(attr(el,'id')==='studio-analytics'&&analyticsFor({path})&&el.childNodes[0].value===analyticsLoader),path);
       if(el.tagName==='template')assert.equal(attr(el,'data-msg'),undefined,path);
     }
   }
@@ -34,7 +35,8 @@ test('static documents ship a restricted browser policy before asset tags', () =
     const policy = page.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
     assert.ok(policy && policy.index < page.indexOf('<link'), name);
     for (const directive of ["script-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]) {
-      assert.ok(policy[1].split('; ').includes(directive), directive);
+      const expected=name==='index.html'&&directive==="script-src 'self'" ? directive+" '"+loaderIntegrity+"' '"+beaconIntegrity+"'" : directive;
+      assert.ok(policy[1].split('; ').includes(expected), expected);
     }
     assert.match(page, /name="referrer" content="strict-origin-when-cross-origin"/);
   }

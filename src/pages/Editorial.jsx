@@ -28,7 +28,7 @@ export function Brief() {
       <div>
         <h1 className="display">The brief</h1>
         <p className="lead">A few lines about the last customer who called you can give us enough to start.</p>
-        <Link className="btn" to="/contact/">Send your brief <Arrow direction="right" /></Link>
+        <Link className="btn" to="/contact/" reloadDocument>Send your brief <Arrow direction="right" /></Link>
       </div>
       <aside className="example-letter">
         <Stamp />

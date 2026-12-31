@@ -2,6 +2,7 @@ import { buildEditions } from './build-editions.mjs';
 import { writeInventory } from './portal-map.mjs';
 import { writeBrandKit } from './brand-kit.mjs';
 import { filmSharing } from './film-sharing.mjs';
+import { analyticsFor, analyticsPolicy, analyticsLoader } from './analytics.mjs';
 // Runs automatically after `npm run build`.
 // Emits a crawlable HTML entry for every public route and a noindex 404 fallback.
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -56,7 +57,7 @@ const policy = [
   "connect-src 'self' https://lovelace-studio-admin.netlify.app",
   "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-src 'none'",
 ].join('; ');
-const securityMeta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '" />\n' +
+const securityMeta = page => '<meta http-equiv="Content-Security-Policy" content="' + (analyticsFor(page) ? analyticsPolicy(policy) : policy) + '" />\n' +
   '    <meta name="referrer" content="strict-origin-when-cross-origin" />';
 
 function escapeHtml(value) {
@@ -134,7 +135,8 @@ async function renderDocument(page) {
     hints += '<link rel="modulepreload" href="/assets/' + homeScript + '" crossorigin />';
   }
   return document
-    .replace('<!-- SECURITY:BUILD -->', securityMeta)
+    .replace('<!-- SECURITY:BUILD -->', securityMeta(page))
+    .replace('</body>', () => analyticsFor(page) ? '<script id="studio-analytics">' + analyticsLoader + '</script>\n  </body>' : '</body>')
     .replace(HEAD_PATTERN, renderHead(page))
     .replace('<!-- HOME:PRELOAD -->', () => hints)
     .replace(ROOT_PATTERN, () => `<div id="root">${markup}</div>`);
