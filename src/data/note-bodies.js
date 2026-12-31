@@ -11,15 +11,15 @@ export const noteBodies = {
     "We kept the phone number and WhatsApp button above it. If you are calling about a sick animal, you should never have to wait for the courtyard to load."
   ],
   "website-or-app": [
-    "Before asking for a design quote, write down what one visitor or member of staff needs to do. A person comparing business services may need a well organised public page and a clear contact route. A registrar checking attendance or fees needs something different: a place to find and change records.",
-    "This distinction matters because the two projects have different technical requirements. A public website can usually be built with a straightforward publishing workflow. An application may need accounts, permissions, data storage, validation and a reliable way to recover from errors.",
-    "At Digithrive Institute, Cohort brings enrolment, fee and attendance tasks into a student-management dashboard. The dashboard and its record views are designed around repeated staff tasks. The public project screenshots use demonstration records.",
-    "Ask yourself three questions before requesting a build: who is using it, what are they allowed to see or change, and what happens after they complete the task? The answers make a useful starting brief. They also help you avoid paying for an elaborate application when a simple public website would do."
+    "A parent wants to know the course fee. A registrar needs to record that half of it was paid on Tuesday. Both are looking at the same number.",
+    "The parent needs a page they can find and share. The registrar needs to sign in, find the right student and save a payment. If they enter the wrong amount, someone needs a way to correct it.",
+    "In Cohort, the application we built for Digithrive Institute, staff can open a student’s record from the dashboard and check the outstanding balance. The screen shown here uses sample records.",
+    "Finish this sentence for each person who will use the site. “When I open this page, I need to…” If someone needs to change a record, tell us who else should see that change."
   ],
   "when-3d-helps": [
-    "There is a tempting moment in a digital design project when a rotating object or a dramatic scene begins to look like the main reason for the website. Before adding it, ask what it gives the visitor that a static image does not.",
-    "A product visualisation could reveal a finish or a shape. A scene could convey a place. But a visitor who simply needs opening information or a way to get in touch should not have to wait on graphics before finding that information.",
-    "Petvet Care is a useful example. People arranging a home visit can find the contact options near the Mithila illustration, and they can choose to explore the interactive courtyard afterwards. The 3D experience adds to the design without becoming the only route to the contact task.",
-    "For a new brief, describe the purpose of the interaction, what devices your audience uses and which information must stay available without it. A still image or a small animated element may be enough. The right question is not how much movement can we add, but whether the movement helps the visitor understand or do something."
+    "A family in Darbhanga opens a vet’s website. The first thing they need to know is whether the doctor will come to their house.",
+    "On Petvet Care, the phone number and WhatsApp link sit beside the welcome painting. You can call Dr Singh while the courtyard is still loading.",
+    "For someone who stays, the courtyard gives a sense of the place. On a product page, movement might answer a different question. How far does that chair recline? Where does the cable plug in?",
+    "Tell us what someone needs to see from a second angle. Then tell us what they should still be able to do on a slow connection."
   ]
 };

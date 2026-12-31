@@ -44,3 +44,7 @@
   .chapter p { margin-top:.88em; }
   .terminal span { font-size:clamp(12px,3vw,15px); }
 }
+.chapter-date { display:block; margin-bottom:1em; color:#ac351b; }
+@media(min-width:761px) {
+  .chapter:nth-of-type(even) figure { order:1; }
+}

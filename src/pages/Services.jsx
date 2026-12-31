@@ -1,41 +1,43 @@
-import { Link } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { services } from '../data/site';
-import { ProjectArtwork } from '../components/ProjectArtwork';
+import ServicePrint from '../components/ServicePrint';
 import Arrow from '../components/Icon';
 import { ProjectGuide } from '../components/ProjectGuide';
 import './Services.css';
 
 export default function Services() {
+  const {hash} = useLocation();
+  useLayoutEffect(() => {
+    const item = document.getElementById(hash.slice(1));
+    if (item?.matches('details.service')) item.open = true;
+  }, [hash]);
+
   return (
     <div className="container services">
       <div className="page-head">
-        <h1>Design & development services</h1>
-        <div><p>What do customers ask before they buy? That question can tell us whether you need a new website, a clearer product page or a better way to show the work.</p>
-        <a className="link service__details" href="#plan">Find a starting point <Arrow direction="right" /></a></div>
+        <h1>Studio services</h1>
+        <div><p>Pick a service to see an example. If you’re deciding where to spend your budget, start with the question your customers keep asking.</p>
+        <a className="link service__details" href="#plan">Find a starting point <Arrow direction="down" /></a></div>
       </div>
-      {services.map(({ id, page, title, summary, scope, example, edition }) => (
-        <section className="service" id={id} key={id}>
-          <h2>{title}</h2>
-          <div>
-            <p>{summary}</p>
-            <p className="small">{scope}</p>
-            <Link className="link service__details" to={page}>Explore this service <Arrow direction="right" /></Link>
-          </div>
-          {edition ? (
-            <a className="service__example" href={'/editions/' + edition.slug + '/'}>
-              <img src={'/editions/' + edition.slug + '/share.jpg'} alt={edition.alt} loading="lazy" width="1200" />
-              <span className="small">{edition.product} · Concept <Arrow direction="right" /></span>
-            </a>
-          ) : example ? (
-            <Link className="service__example" to={example[1]}>
-              <ProjectArtwork kind={'cover-' + example[2]} sizes="(max-width: 680px) 260px, 24vw" />
-              <span className="small">{example[0]} <Arrow direction="right" /></span>
-            </Link>
-          ) : (
-            <Link to="/contact/?service=shopify" className="link">Discuss your shop <Arrow direction="right" /></Link>
-          )}
-        </section>
-      ))}
+      <div className="service-folio">
+        {services.map(({ id, page, title, summary }, i) => (
+          <details name="portfolio" className="service" id={id} key={id} open={i === 0}
+            onToggle={event => {
+              const row = event.currentTarget;
+              if (row.open && matchMedia('(max-width:800px)').matches && row.getBoundingClientRect().top < parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - 2) {
+                row.scrollIntoView({ block:'start', behavior:'instant' });
+              }
+            }}>
+            <summary><h2><span className="small" aria-hidden="true">0{i+1}</span>{title}<Arrow direction="right" /></h2></summary>
+            <div className="service__preview">
+              <ServicePrint id={id} priority={i===0} />
+              <p>{summary}</p>
+              <Link className="link" to={page}>Explore {title.toLowerCase().replace('3d','3D')} <Arrow direction="right" /></Link>
+            </div>
+          </details>
+        ))}
+      </div>
       <ProjectGuide />
       <div className="services__more">
         <a href="/editions/" className="link">Lovelace Editions <Arrow direction="right" /></a>

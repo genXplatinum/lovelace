@@ -5,25 +5,20 @@ export const serviceDetails = [
     id: 'web-design-mohali',
     name: 'Website design',
     heading: 'Website design & development in Mohali',
-    intro: 'Responsive websites and digital products for people who need to get something done, not just see something attractive.',
-    lead: 'Start with the task your customer needs to complete.',
-    context: 'Lovelace is an independent design and engineering studio based in Mohali, Punjab. We design websites and browser-based applications together, from the first sketch to working screens. If your organisation needs a new site, tell us what visitors or staff cannot do easily with the one they have today.',
-    example: { href: '/work/digithrive/', label: 'Digithrive Institute: Cohort student-management software', art: 'cover-cohort', alt: 'Cohort dashboard shown with demonstration data' },
+    intro: "A listener remembers the barber’s shop where he heard a song. What can he click if he can’t remember the title? That was our starting point for Purani Dhun.",
+    example: { href: '/work/digithrive/', label: 'See Cohort at Digithrive Institute', art: 'cover-cohort', alt: 'Cohort dashboard shown with demonstration data' },
     sections: [
-      { heading: 'A website or a product?', paragraphs: [
-        'A local business may need a clear explanation of its services, the area it covers and a way to request an appointment. A training institute may instead need its team to manage admissions, fees and attendance. The first is a public website; the second is a tool someone uses repeatedly. Each needs a different design brief.',
-        'We can work on a responsive business website, publishing system, interactive portfolio or a custom browser-based product. We discuss what your team needs to edit, what data a system must handle and which integrations are necessary before agreeing the scope. A brochure site should not be made unnecessarily complicated by a full application stack.'
+      { heading: "A website or an application?", paragraphs: [
+        "A public page can show opening hours, prices and how to book. If your staff need to look up a payment, move a booking or give different people access to different records, we’ll map that work separately."
       ]},
-      { heading: 'The work behind the screen', paragraphs: [
-        'We draw the information hierarchy first: pages, navigation and the actions a visitor should be able to take. We then develop the interface with its real content, test the small-screen layouts and account for keyboard navigation, loading and error states. Searchable public pages need useful titles, descriptions and content, not just a convincing hero image.',
-        'If the work involves a form or a dashboard, we also map the data and what happens after submission. Where a project needs sign-in, we discuss access rules and account management separately. Features and hosting choices should follow the requirements rather than be assumed from a reference site.'
+      { heading: "What will visitors see?", paragraphs: [
+        "We sketch the shortest route through the site using your real products, photographs and words. Then we build the key pages and check the layout on phones, including what happens when a form is incomplete."
       ]},
-      { heading: 'From a brief to release', paragraphs: [
-        'Our process begins with a conversation about your audience, current material and the one or two outcomes that matter most. We agree a scope, fee and timetable, then sketch the screens. A working preview gives you an opportunity to test it with realistic content on your own devices.',
-        'Before launch we check navigation, forms where included, responsiveness and loading. For a redesign, we consider existing URLs and important content so visitors have a route to the new pages. The handover is based on the chosen publishing workflow and what your team expects to maintain.'
+      { heading: "Review and handover", paragraphs: [
+        "You get a working link to try with your team. Before launch we check forms, keyboard navigation, page titles, loading times and links from the old site. We also show you how to update the content."
       ]},
-      { heading: 'An example: Cohort', paragraphs: [
-        'Digithrive Institute needed to see the same student across enrolment, attendance, payment plans and fees. Cohort starts with an overview, then leads into the student record. Staff can compare a fee payment against an enrolment and see what remains due. Its public case study uses demonstration data; the structure of the interface illustrates how the work follows a real task.'
+      { heading: "Inside Cohort", paragraphs: [
+        "At Digithrive Institute, one student might have paid in three instalments. Cohort brings the payments and the original enrolment together so a member of staff can check the balance. The public screens use sample records."
       ]}
     ],
     faqs: [
@@ -38,26 +33,20 @@ export const serviceDetails = [
     id: 'branding',
     name: 'Brand identity',
     heading: 'Brand identity & logo design in Mohali',
-    intro: 'Naming, marks, typography, colour and the rules that help a business look recognisable at every size.',
-    lead: 'A brand needs to work in the place people actually encounter it.',
-    context: 'Lovelace designs visual identities as part of a wider studio practice. Start with a new name, a logo that is not working, or a business whose website and printed materials no longer feel like the same organisation. Together we can define what needs to stay recognisable and what needs to change.',
-    example: { href: '/work/kerbolt/', label: 'KERBOLT: a studio lettering study', art: 'cover-kerbolt', alt: 'KERBOLT lettering in black on yellow and red vinyl' },
+    intro: "Would you recognise the sign above your door on a receipt in your pocket? We try the lettering in both places before you choose a direction.",
+    example: { href: '/work/kerbolt/', label: 'View the lettering study', art: 'cover-kerbolt', alt: 'KERBOLT lettering in black on yellow and red vinyl' },
     sections: [
-      { heading: 'What an identity needs to do', paragraphs: [
-        'A mark can look convincing at the centre of an artboard and become difficult to read on a product label, an invoice or a mobile header. At the start of a project we ask where the identity will be seen, who will apply it and which existing recognisable features are worth keeping.',
-        'Our visual identity scope can include work on the name, logo or wordmark, type and colour choices, and the guidelines that describe how they fit together. The aim is a coherent set of choices rather than a collection of unrelated decorations. Exact deliverables depend on the materials and use cases agreed for your project.'
+      { heading: "What should stay familiar?", paragraphs: [
+        "Bring the sign, the oldest bag in the shop and the version of your logo people still ask for. If customers already know a particular shape or colour, we’ll see how much of it we can keep."
       ]},
-      { heading: 'The identity in use', paragraphs: [
-        'We consider the hierarchy of the written name alongside the mark. At a small size, a simple wordmark may have to work without a large illustration. A high-contrast colour combination might matter more on a sign than the most subtle colour available on a screen.',
-        'Applications are useful test conditions. We can consider the identity on a mobile website, a printed piece, product packaging or social image as part of the agreed design scope. Looking at the same design at different scales exposes problems earlier, when it is easier to change the lettering or spacing.'
+      { heading: "Naming and lettering", paragraphs: [
+        "We look at how the name sounds, how it reads at a distance and what happens when it has to fit a small space. We agree which parts you need, from a wordmark to a full set of printed pieces."
       ]},
-      { heading: 'A studio study: KERBOLT', paragraphs: [
-        'For KERBOLT we explored a lettering system for cycling stickers using the width of a bicycle frame bag and two colours of vinyl as constraints. Broad black lettering and narrow gaps make the word hold together against the yellow and red backgrounds. We imagined different placements for the two colourways.',
-        'KERBOLT is a studio study, not a claim of a commercial client result. It demonstrates how a specific material and dimension can affect the design of a name. You can see the study and its two colour applications in our work.'
+      { heading: "Files for your team", paragraphs: [
+        "We agree on the formats your printer, sign maker and web team need. The handover can include artwork, type and colour references, plus examples of how to use them."
       ]},
-      { heading: 'How we agree the brief', paragraphs: [
-        'Bring the current assets, examples of where they appear and any restrictions you already know about. We begin with the audience, goals and contexts of use, then agree what we will design, how feedback will work and what the handover needs to contain.',
-        'If the identity also needs a website, we can discuss both parts together. The visual decisions should support the navigation, text and experience of the digital product rather than compete with them.'
+      { heading: "A bicycle bag for KERBOLT", paragraphs: [
+        "For this studio study we set ourselves a limit. The letters had to fit across a bicycle frame bag and hold together in black ink on two colours of vinyl."
       ]}
     ],
     faqs: [
@@ -72,27 +61,20 @@ export const serviceDetails = [
     id: '3d-websites',
     name: '3D & WebGL websites',
     heading: '3D & WebGL website design',
-    intro: 'Interactive browser experiences, motion and product visualisation from a design and engineering studio in Mohali.',
-    lead: 'Make motion serve the story. Keep the essential information within reach.',
-    context: 'A browser scene can invite someone into a place, help them understand a product or give a portfolio a sense of depth. It is not a reason to make the rest of a website hard to use. Our approach is to decide what the interaction explains before building the scene.',
-    example: { href: '/work/petvet/', label: 'Petvet Care: an illustrated Mithila courtyard', art: 'cover-courtyard', alt: 'Mithila courtyard illustration with a cow, puppy and peacock' },
+    intro: "Let a buyer turn a product over, test a finish or see how a hinge folds. The first thing we ask is what they need to see from the other side.",
+    example: { href: '/work/petvet/', label: 'See the illustrated courtyard', art: 'cover-courtyard', alt: 'Mithila courtyard illustration with a cow, puppy and peacock' },
     sections: [
-      { heading: 'When 3D makes sense', paragraphs: [
-        'We work with interactive 3D websites, WebGL, product configurators and animation. A configurable object might need to show proportions or alternative finishes. A place-based experience might use an explorable scene to give visitors a stronger sense of where they are. A visual effect is most effective when it has a purpose suited to the brief.',
-        'Some projects need only a short piece of motion, not a fully interactive scene. We would rather choose a lighter interaction that communicates the idea than add a large download or a difficult control simply because the technology is available.'
+      { heading: "The movement", paragraphs: [
+        "A few photographs can show the colours of a chair. A moving model earns its place when a buyer needs to see how the back curves into the arm or how the legs fold away."
       ]},
-      { heading: 'Design for real devices', paragraphs: [
-        'A 3D experience lives alongside headings, images, contact links and navigation. We consider the sequence in which those elements become available. Key information should not be hidden behind a loading indicator, and a phone with limited graphics resources should be able to reach the essential content.',
-        'The technical plan depends on the scene, device support and required interactions. Three.js and React Three Fiber are part of our demonstrated web work. We discuss model and texture preparation, interaction controls, alternative layouts or fallbacks, and performance checks as appropriate to a project.',
-        'Motion should respect users who prefer less of it, and browser controls should remain understandable without an elaborate interaction. The presence of WebGL by itself is not a guarantee of a useful website, so we test the experience as part of the whole page.'
+      { heading: "Models and materials", paragraphs: [
+        "Send a drawing, a photograph or the model you already use. We’ll check the geometry and decide which surfaces need detail, how close the camera should get and what the visitor can move."
       ]},
-      { heading: 'An example: Petvet Care', paragraphs: [
-        'Petvet Care is a bilingual site for a veterinarian who visits animals at home in Darbhanga. A Mithila painting welcomes families: a cow lowers her head towards a puppy, a peacock stands nearby and a tiled house frames the courtyard. Further down the page, a visitor can step into a 3D version of that scene.',
-        'The telephone and WhatsApp contact options are available before the interactive courtyard. A family seeking help for a sick animal does not have to wait for the scene to understand how to request a home visit. The project illustrates our balance of visual character and practical usability.'
+      { heading: "Phones and slower connections", paragraphs: [
+        "We check the controls on a phone and keep essential information available while the scene loads. A still view gives people a way through if their browser cannot run the scene."
       ]},
-      { heading: 'Plan an interactive project', paragraphs: [
-        'Show us the product, place or story you want to present. Existing photographs, models or sketches help us understand what is available. We then discuss the interactions, fidelity, devices and deliverables before agreeing the scope, fee and timetable.',
-        'A working preview lets you test the interaction instead of judging the concept only from a still image. The launch checks depend on the chosen experience, the website around it and what your team will need to update afterwards.'
+      { heading: "Inside Petvet Care", paragraphs: [
+        "A Mithila painting opens into a courtyard you can explore. Families who need a home visit can call the vet straight from the opening screen."
       ]}
     ],
     faqs: [
@@ -107,25 +89,19 @@ export const serviceDetails = [
     id: 'shopify',
     name: 'Online shops & search',
     heading: 'Shopify store design & development',
-    intro: 'Online shops and technical search work for businesses that need a clearer route from product discovery to checkout.',
-    lead: 'A customer should know what they are buying and how to buy it.',
-    context: 'Lovelace offers Shopify, technical SEO, analytics and campaign-page work from Mohali. Bring a catalogue, an existing store or a proposal for a new one. We start by looking at product information, navigation and the actions a visitor takes before they make a decision.',
+    intro: "If customers keep asking which size to order, a better fit guide might do more for the shop than a new homepage.",
     sections: [
-      { heading: 'How people find and choose a product', paragraphs: [
-        'An online shop needs more than a convincing homepage. A visitor looking for a particular product may arrive directly on a product or collection page from search or a campaign. In that context they need to understand the product, its options, its price and relevant delivery or return information without having to reconstruct the rest of the site.',
-        'We can discuss how to organise categories, write and present product information, lay out collections, and make the route towards the cart clearer on both phones and larger screens. The work should fit the inventory and content your business can actually maintain.'
+      { heading: "Follow one order", paragraphs: [
+        "Pick a product and show us how people find it. We follow it from search to checkout on a phone, looking for the first moment a shopper has to leave the page to ask for help."
       ]},
-      { heading: 'Building on Shopify', paragraphs: [
-        'Shopify provides store administration and commerce features. The design and development scope depends on the existing theme, catalogue, integrations and checkout requirements. Before agreeing a build, we review which parts need custom design and which existing platform features already meet your needs.',
-        'For a store redesign, it is important to understand existing products, pages, links and search visibility. A replacement page should not leave useful old links pointing nowhere. We can discuss the technical SEO requirements, including page titles, descriptions, crawlable navigation and redirects where appropriate.'
+      { heading: "The catalogue", paragraphs: [
+        "We plan collections, filters, variants and product pages around the way customers compare items. Existing themes, apps and fulfilment arrangements help determine what needs to be built."
       ]},
-      { heading: 'Useful improvements, not guessed results', paragraphs: [
-        'If you already have a store, we can review the journey from product discovery to checkout and consider where visitors may be encountering friction. If you have consent-aware analytics and relevant reports, those can guide decisions; otherwise a traffic or conversion claim would be guesswork.',
-        'We do not publish a promise of a particular revenue increase, conversion percentage or ranking. This page describes our offered services, not an invented Shopify case study. To see how we approach interaction and information hierarchy, explore our public portfolio of websites and digital products.'
+      { heading: "Search and measurement", paragraphs: [
+        "We check page titles, product information and links. If you use analytics, we can agree which steps to measure and what would count as an improvement."
       ]},
-      { heading: 'Starting and maintaining the shop', paragraphs: [
-        'We begin by discussing the types of products you sell, images and descriptions that already exist, your market and the operational details customers need. Payments, shipping, taxes and policy wording depend on the business and platform configuration, so they need to be confirmed rather than assumed.',
-        'After agreeing the design scope, fee and timetable, we test a working version. We consider the product and collection views, mobile navigation, key links and any agreed integrations. The handover should account for the people who will make catalogue and content changes after launch.'
+      { heading: "Keeping the shop current", paragraphs: [
+        "Before handover we check how your team adds a product, changes a price or takes a variant off sale. A new store and a small change to an existing theme have different scopes."
       ]}
     ],
     faqs: [
@@ -141,7 +117,6 @@ export const serviceDetails = [
     "name": "Product launches & configurators",
     "heading": "Product launch sites & configurators",
     "intro": "What does it look like in blue? A customer should be able to answer that without a phone call.",
-    "lead": "Start with the decisions your buyer actually makes.",
     "context": "A car has paint and trim. A kitchen has doors, handles and worktops. Send us your product list and the combinations you can actually make. We’ll build a configurator around those limits.",
     "sections": [
       {
@@ -191,7 +166,6 @@ export const serviceDetails = [
     "name": "Art direction & lookbooks",
     "heading": "Art direction & digital lookbooks",
     "intro": "An earring on velvet tells you how it’s made. An earring on someone’s ear tells you how it hangs.",
-    "lead": "The first image gets attention. The second answers a question.",
     "context": "Before a shoot, we plan which details matter at full size and which need a close view. Then we lay out the collection so a buyer can move from the campaign to an individual piece.",
     "sections": [
       {
@@ -241,7 +215,6 @@ export const serviceDetails = [
     "name": "Product finders & guided shopping",
     "heading": "Product finders & shopping quizzes",
     "intro": "A first time buyer may have no idea what neroli is. They know whether they like the smell of orange peel.",
-    "lead": "Ask questions people can answer.",
     "context": "We start with the questions customers already ask your staff. Together we decide which answers rule a product in or out. The shopper sees a recommendation and the reason behind it.",
     "sections": [
       {

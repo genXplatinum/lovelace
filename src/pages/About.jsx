@@ -18,7 +18,10 @@ export default function About() {
         <div>
           <p className="lead">In our first conversation, we’ll probably ask you to show us how you work.</p>
           <p>A vet in Darbhanga makes house calls. At a training institute, the team has to match each payment to a student. Knowing what happens before someone opens a website changes what we put on the screen.</p>
-          <Link className="link" to="/method/">How we work <Arrow direction="right" /></Link>
+          <div className="about__reading">
+            <Link className="link" to="/method/">How we work <Arrow direction="right" /></Link>
+            <a className="link" href="#studio-photos">Studio photographs <Arrow direction="down" /></a>
+          </div>
         </div>
       </div>
       <section className="about__founder" id="lovepreet-singh">
@@ -38,6 +41,7 @@ export default function About() {
         <figcaption>{founder.name}</figcaption>
       </figure>
       <section className="about__photos" id="studio-photos" aria-label="Studio photographs">
+        <h2>Inside the studio</h2>
         <div className="about__album">
           <StudioPhoto album name="briefing" sizes="(max-width: 820px) 92vw, min(48vw,930px)" />
           <StudioPhoto album name="board-notes" sizes="(max-width: 820px) 44vw, min(22vw,420px)" />

@@ -46,7 +46,6 @@ export function CaseStudy() {
         <div>
           <h2>The design</h2>
           <p>{p.decision}</p>
-          {p.detail?.map(text => <p className="case-detail-text" key={text}>{text}</p>)}
         </div>
         <aside>
           <h2>Scope</h2>
@@ -105,7 +104,7 @@ export function CaseStudy() {
       )}
       <div className="case-next content">
         <span>Next project</span>
-        <Link to={'/work/' + next.id + '/'}>{next.name} <Arrow direction="right" /></Link>
+        <Link to={'/work/' + next.id + '/'}><ProjectCover project={next} thumb />{next.name} <Arrow direction="right" /></Link>
       </div>
     </article>
   );

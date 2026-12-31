@@ -93,10 +93,11 @@ export default function Story() {
         <p>How a boy who built a website at ten came to open a design studio in Mohali, Punjab.</p>
       </header>
       <StoryIndex active={active} />
-      {chapters.map(({id,title,body,link}) => (
+      {chapters.map(({id,when,title,body,link}) => (
         <section key={id} className="chapter" id={id} aria-labelledby={id+'-title'} tabIndex={-1}>
           {pictures[id] ? <figure>{pictures[id]}</figure> : <FirstPage />}
           <div>
+            <span className="chapter-date small">{when}</span>
             <h2 id={id+'-title'}>{title}</h2>
             {body.map(text => <p key={text}>{text}</p>)}
             {link && (link[1].startsWith('/') ?

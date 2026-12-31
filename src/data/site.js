@@ -27,7 +27,7 @@ export const services = [
     id: 'web',
     page: '/services/web-design-mohali/',
     title: 'Websites & digital products',
-    summary: 'A customer looking for a vet and a registrar checking a fee payment need very different screens. We start with the task, then draw the shortest route through it.',
+    summary: 'How do you find a song when you’ve forgotten its name? For Purani Dhun, we built nine listening rooms. You can start with a place you remember.',
     scope: 'Website design, development, content management and web apps',
     example: ['Digithrive Institute', '/work/digithrive/', 'cohort'],
   },

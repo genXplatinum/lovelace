@@ -4,6 +4,7 @@ import { commissions } from '../data/enquiry';
 import { site } from '../data/site';
 import Arrow from '../components/Icon';
 import BusinessAddress from '../components/BusinessAddress';
+import Stamp from '../components/Stamp';
 import './Contact.css';
 
 const choices = Object.values(commissions);
@@ -75,15 +76,20 @@ export default function Contact() {
 
   return (
     <div className="container contact">
-      <h1>Start a project</h1>
       <div className="contact__grid">
         <div className="contact__intro">
-          <p className="lead">What happens after you write?</p>
-          <p>We’ll read your message and reply by email, usually within two working days. If we need more detail, we’ll ask. Once the scope is clear, we’ll send a fee and a timetable for you to review.</p>
-          <a className="contact__email" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
-          <p className="small">You can write in English, Hindi or Punjabi.</p>
-          <BusinessAddress id="business-address" />
-          <Link to="/the-brief/" className="link">Help with your brief <Arrow direction="right" /></Link>
+          <div className="letterhead">
+            <Stamp />
+            <h1>Start a project</h1>
+            <p>Write in English, Hindi or Punjabi. We usually reply by email within two working days.</p>
+            <a className="contact__email" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
+            <BusinessAddress id="business-address" />
+          </div>
+          <details className="contact__reply">
+            <summary>What happens after I write?</summary>
+            <p>We’ll ask about anything we need to see, such as an existing site or a product list. Once we agree on the work, we’ll send you a fee and a timetable to review.</p>
+            <Link to="/the-brief/" className="link">Help with your brief <Arrow direction="right" /></Link>
+          </details>
         </div>
         {status === 'received' ? (
           <div className="enquiry-receipt" role="status">

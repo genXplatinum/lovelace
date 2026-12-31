@@ -77,7 +77,7 @@ export default function Gallery({ home = false }) {
           </>
         ) : (
           <>
-            <h1>Selected design work</h1>
+            <h1>Selected work</h1>
             <div className="views" role="group" aria-label="Project layout">
               <button aria-pressed={!list} onClick={() => setList(false)}>Gallery</button>
               <button aria-pressed={list} onClick={() => setList(true)}>Index</button>
@@ -85,16 +85,21 @@ export default function Gallery({ home = false }) {
           </>
         )}
       </div>
+      {!home && !digital && <nav aria-label="Browse work" className="work-chapters">
+        <a href="#projects" className="link">Client projects <Arrow direction="down" /></a>
+        <a href="#studies" className="link">Studio studies <Arrow direction="down" /></a>
+        <a href="#editions" className="link">Lovelace Editions <Arrow direction="down" /></a>
+      </nav>}
       {digital &&
         <Link className="link clear-selection" to="/work/">Show all work <Arrow /></Link>}
-      <div className={list ? 'pieces pieces--list' : 'pieces'}>
+      <div id={home ? undefined : "projects"} className={list ? 'pieces pieces--list' : 'pieces'}>
         {shipped.map((p, i) => <Project key={p.id} project={p} home={home} priority={i < 2} list={list} />)}
       </div>
       {!home && !digital && (
-        <section className="studies">
+        <section className="studies" id="studies">
           <h2>Studio studies</h2>
-          <div className="pieces pieces--list">
-            {studies.map(p => <Project key={p.id} project={p} list />)}
+          <div className={list ? "pieces pieces--list" : "study-preview"}>
+            {studies.map(p => <Project key={p.id} project={p} list={list} />)}
           </div>
         </section>
       )}
