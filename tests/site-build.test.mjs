@@ -66,6 +66,23 @@ test('the homepage preloads only the first finish and ships the reel on demand',
   assert.ok(reel.length < 5000000);
 });
 
+test('native pages start with small controls and the same two variable font families', () => {
+  for (const file of ['index.html', 'about/index.html', 'method/index.html', 'privacy/index.html', 'the-brief/index.html', 'notes/index.html']) {
+    const page = html(file);
+    assert.match(page, /<script [^>]*src="\/assets\/landing-[^"]+\.js"/, file);
+    assert.doesNotMatch(page, /<script [^>]*src="\/assets\/index-/, file);
+    for (const family of ['hanken','fraunces']) {
+      assert.ok(page.includes('rel="preload" href="/fonts/' + family + '-core.woff2"'));
+      assert.ok(page.includes('/fonts/' + family + '.woff2'), 'keep full character coverage');
+    }
+  }
+  for (const file of ['contact/index.html','story/index.html','work/index.html','services/index.html']) {
+    assert.match(html(file), /<script [^>]*src="\/assets\/index-/, file);
+  }
+  const bytes = ['hanken','fraunces'].reduce((sum,name)=>sum+statSync('dist/fonts/'+name+'-core.woff2').size,0);
+  assert.ok(bytes < 74000);
+});
+
 test('the live scene stays small and out of the startup bundle', () => {
   const page = html('index.html');
   const assets = readdirSync('dist/assets');
@@ -221,6 +238,8 @@ test('the Studio gallery keeps all five earlier photos alongside the new work',(
   assert.ok(gallery);
   const photos = [...elements(gallery)].filter(n=>n.tagName==='img');
   assert.equal(photos.length,8);
+  const deferred = [...elements(gallery)].filter(n=>n.tagName==='source' && attr(n,'media')==='(scripting: enabled)');
+  assert.equal(deferred.length, photos.length);
   for (const file of ['media/g-boardroom','media/g-desk','projects/studio-portrait','media/g-advisory','media/g-keynote']) {
     const photo = photos.find(n=>attr(n,'src')==='/'+file+'-480.webp');
     assert.ok(photo && attr(photo,'alt'), file);

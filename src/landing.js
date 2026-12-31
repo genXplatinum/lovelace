@@ -1,7 +1,24 @@
 import { mountOpening } from './components/opening';
 
-// The homepage is already complete HTML. Only the controls need JavaScript.
-mountOpening(document.querySelector('.opening'));
+// The static pages share the same navigation. Only Home has a live sculpture.
+const opening = document.querySelector('.opening');
+if (opening) mountOpening(opening);
+
+const photos = document.querySelectorAll('.album-photo img');
+if (photos.length) {
+  const reveal = img => img.parentElement.querySelector('source')?.remove();
+  if ('IntersectionObserver' in window) {
+    const nearby = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        nearby.unobserve(entry.target);
+        reveal(entry.target);
+      }
+    }, { rootMargin: '760px 0px' });
+    photos.forEach(img => nearby.observe(img));
+    window.addEventListener('beforeprint', () => photos.forEach(reveal), { once:true });
+  } else photos.forEach(reveal);
+}
 const header = document.querySelector('.nav');
 const menu = header.querySelector('#menu');
 const button = header.querySelector('.nav__burger');

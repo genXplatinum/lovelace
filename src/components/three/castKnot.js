@@ -16,13 +16,14 @@ export function castKnot() {
   const radius = .397;
   const geo = new TubeGeometry(curve, turns, radius, sides, true);
   const samples = curve.getPoints(80).slice(0, -1);
-  const p = new Vector3(), n = new Vector3(), ray = new Vector3();
+  const p = new Vector3(), n = new Vector3();
   const { position, normal } = geo.attributes;
   const shade = new Float32Array(position.count);
 
   for (let i = 0; i <= turns; ++i) {
     const t = i * 2 * Math.PI / turns;
     const origin = curve.getPointAt(i / turns);
+    const tubeRadius = radius + .036 * Math.sin(3 * t + .4);
     for (let j = 0; j <= sides; ++j) {
       const k = i * (sides + 1) + j;
       const a = j * Math.PI * 2 / sides;
@@ -30,15 +31,20 @@ export function castKnot() {
       // Twist each soft triangular cross-section, then cut shallow flutes into one edge.
       const edge = Math.pow((1 + Math.cos(twist - .4)) * .5, 5);
       const ribs = edge * Math.sin(18 * twist) * .007;
-      const width = radius + .036 * Math.sin(3 * t + .4) + .028 * Math.sin(3 * twist) + ribs;
+      const width = tubeRadius + .028 * Math.sin(3 * twist) + ribs;
       n.fromBufferAttribute(normal, k);
       p.copy(origin).addScaledVector(n, width);
       position.setXYZ(k, p.x, p.y, p.z);
       let occlusion = 0;
-      for (const q of samples) {
-        ray.subVectors(q, p);
-        const d2 = ray.lengthSq();
-        if (d2 < 4) occlusion += Math.max(0, ray.dot(n) + .18) / (d2 * d2 + .02);
+      // Keep all 80 samples in order. Avoid writing a temporary Vector3 for
+      // every ray and skip division for contributions that clamp to zero.
+      for (let s = 0; s < samples.length; s++) {
+        const q = samples[s];
+        const x = q.x - p.x, y = q.y - p.y, z = q.z - p.z;
+        const d2 = x*x + y*y + z*z;
+        if (d2 >= 4) continue;
+        const facing = x*n.x + y*n.y + z*n.z + .18;
+        if (facing > 0) occlusion += facing / (d2 * d2 + .02);
       }
       shade[k] = Math.exp(-occlusion * .038);
     }

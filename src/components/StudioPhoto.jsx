@@ -25,12 +25,29 @@ const photos = {
   },
 };
 
-export default function StudioPhoto({ name, sizes, priority = false }) {
+// Native lazy loading can fetch the entire album several screens early.
+// Keep the real responsive image as the default for no-script visitors and
+// client-side navigation. The static entry removes the spacer before scrolling
+// reaches the photo. Its aspect ratio matches the original even before decode.
+export function AlbumPhoto({ width, height, ...props }) {
+  const spacer = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '"/>'
+  );
+  return (
+    <picture className="album-photo">
+      {import.meta.env.SSR && <source media="(scripting: enabled)" srcSet={spacer} />}
+      <img {...props} width={width} height={height} loading="lazy" decoding="async" />
+    </picture>
+  );
+}
+
+export default function StudioPhoto({ name, sizes, priority = false, album = false }) {
   const { alt, widths, height } = photos[name];
   const width = widths.at(-1);
   const file = w => '/media/studio-' + name + '-' + w + '.webp';
+  const Image = album ? AlbumPhoto : 'img';
   return (
-    <img src={file(480)} srcSet={widths.map(w => file(w) + ' ' + w + 'w').join(', ')}
+    <Image src={file(480)} srcSet={widths.map(w => file(w) + ' ' + w + 'w').join(', ')}
       sizes={sizes} width={width} height={height} alt={alt}
       loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}
       decoding="async" />

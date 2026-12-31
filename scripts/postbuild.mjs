@@ -34,13 +34,13 @@ await build({
   },
 });
 const { renderRoute } = await import(pathToFileURL(join(outDir, 'render.mjs')).href);
-// Inline the small shared stylesheet on the landing page only. Other routes
-// reuse the cacheable CSS file. Keep CSP limited to this exact stylesheet.
+// Pages with no React-only interactions can use the existing native controls.
+// Keep the allowlist explicit so new interactive routes still hydrate by default.
+const nativePages = new Set(['/', '/about', '/method', '/the-brief', '/privacy', '/notes']);
+// Inline the small shared stylesheet on native pages. Keep CSP limited to this exact stylesheet.
 const cssTag = /<link rel="stylesheet" crossorigin href="\/([^"]+)">/;
 const css = readFileSync(join(DIST_DIR, template.match(cssTag)[1]), 'utf8').replace(/\r\n?/g, '\n');
 const cssHash = createHash('sha256').update(css).digest('base64');
-// The homepage uses native controls on the prerendered HTML. Inner pages
-// still hydrate React for routing, filters, contact and note interactions.
 await build({
   logLevel: 'error', publicDir: false,
   build: {
@@ -106,8 +106,7 @@ ${jsonLd}
 const hero = artwork('iris');
 const preload = '<link rel="preload" href="' + hero.src + '" as="image" imagesrcset="' + hero.srcSet +
   '" imagesizes="' + hero.sizes + '" fetchpriority="high" />\n    ' +
-  '<link rel="preload" href="/studio-type.svg" as="image" />\n    ' +
-  '<link rel="modulepreload" href="/assets/' + homeScript + '" crossorigin />';
+  '<link rel="preload" href="/studio-type.svg" as="image" fetchpriority="high" />';
 
 async function renderDocument(page) {
   if (!HEAD_PATTERN.test(template)) {
@@ -119,16 +118,25 @@ async function renderDocument(page) {
 
   let markup = await renderRoute(page.path === "/" ? "/" : page.path + "/");
   let document = template;
-  if (page.path === '/') {
+  let hints = '';
+  if (nativePages.has(page.path)) {
     // Canonical directory links avoid an extra redirect when following a project.
     markup = markup.replace(/href="(\/[a-z0-9/-]*[a-z0-9])(#[^"]*)?"/g, 'href="$1/$2"');
     document = template.replace(cssTag, () => '<style>' + css + '</style>')
       .replace(/src="\/assets\/index-[^"]+\.js"/, 'src="/assets/' + homeScript + '"');
+    // Move React's image hints ahead of the inline style. Don't request a WebP
+    // fallback for the AVIF portfolio cover, or preload the same image twice.
+    markup = markup.replace(/<link rel="preload" as="image" [^>]*\/>/g, tag => {
+      if (page.path !== '/' || tag.includes('reel-thumb')) hints += tag + '\n    ';
+      return '';
+    });
+    if (page.path === '/') hints = preload + '\n    ' + hints;
+    hints += '<link rel="modulepreload" href="/assets/' + homeScript + '" crossorigin />';
   }
   return document
     .replace('<!-- SECURITY:BUILD -->', securityMeta)
     .replace(HEAD_PATTERN, renderHead(page))
-    .replace('<!-- HOME:PRELOAD -->', page.path === '/' ? preload : '')
+    .replace('<!-- HOME:PRELOAD -->', () => hints)
     .replace(ROOT_PATTERN, () => `<div id="root">${markup}</div>`);
 }
 

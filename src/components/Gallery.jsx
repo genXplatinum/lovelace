@@ -27,6 +27,7 @@ export function ProjectCover({ project, priority, thumb = false, detail = false 
     thumb ? '155px' : '(max-width: 730px) 90vw, (min-width: 1920px) 890px, 46vw';
   const cover = (
     <ProjectArtwork kind={'cover-' + hero} alt={coverAlt || imageAlt} priority={priority}
+      critical={priority && hero === 'tape'}
       sizes={sizes} />
   );
   if (thumb || !project.mobile) return cover;

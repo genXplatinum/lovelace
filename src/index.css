@@ -30,6 +30,7 @@ body {
 }
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
+.album-photo { display: block; min-width: 0; }
 button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
 button, summary { cursor: pointer; }
 button { border: 0; padding: 0; background: none; }

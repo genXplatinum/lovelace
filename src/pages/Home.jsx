@@ -31,7 +31,7 @@ export default function Home() {
       <Gallery home />
       <section className="container studio-intro" id="story">
         <figure>
-          <StudioPhoto name="portrait" sizes="(max-width: 760px) 90vw, min(31vw,590px)" />
+          <StudioPhoto album name="portrait" sizes="(max-width: 760px) 90vw, min(31vw,590px)" />
           <figcaption className="small">Lovepreet Singh, founder
             <Link to="/about/" className="link">Meet the studio <Arrow direction="right" /></Link>
           </figcaption>
