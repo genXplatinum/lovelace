@@ -12,6 +12,10 @@ export const caseNarratives = {
     "brief": "An enrolment changes more than the class list. It affects fees, payment plans and attendance. The team needed to see the same student across these daily tasks.",
     "decision": "The dashboard gives an overview, then leads into individual records. Staff can match a payment on a bank statement to an enrolment and check what the student still owes."
   },
+  "misterlove": {
+    "brief": "Our founder, Lovepreet Singh, writes as MisterLove. His series Why I Don’t Believe runs to 28 parts. A list of titles works if you’re looking for part seven. What do you put on the first page for someone who’s never read him?",
+    "decision": "We opened with a question. ‘What makes a belief true?’ Pick another subject and the question changes along with the book cover. Under Power, ‘Who gives money its power?’ takes you straight into The Architecture of Money."
+  },
   "kerbolt": {
     "brief": "How wide can the letters get before a name stops being legible? For this study, we gave ourselves the width of a bicycle frame bag and two colours of vinyl.",
     "decision": "We drew the letters wide and kept the gaps tight. Black ink holds the word together on both colours of glossy vinyl. We imagined the yellow sticker in a welcome pack and the red one on a night ride."

@@ -17,7 +17,7 @@ export function ProjectCover({ project, priority, thumb = false, detail = false 
         <div className="cohort-device">
           <img src="/projects/digithrive-screen.webp" width="1440" height="980"
             srcSet="/projects/digithrive-screen-720.webp 720w, /projects/digithrive-screen-1000.webp 1000w, /projects/digithrive-screen.webp 1440w"
-            sizes="(max-width: 730px) 82vw, min(58vw,1160px)" fetchPriority={priority ? 'auto' : 'low'}
+            sizes={detail ? '(max-width: 730px) 82vw, min(58vw,1160px)' : '(max-width: 730px) 82vw, min(39vw,740px)'} fetchPriority={priority ? 'auto' : 'low'}
             alt={imageAlt} loading={priority ? 'eager' : 'lazy'} />
         </div>
       </div>
@@ -86,7 +86,7 @@ export default function Gallery({ home = false }) {
         )}
       </div>
       {!home && !digital && <nav aria-label="Browse work" className="work-chapters">
-        <a href="#projects" className="link">Client projects <Arrow direction="down" /></a>
+        <a href="#projects" className="link">Projects <Arrow direction="down" /></a>
         <a href="#studies" className="link">Studio studies <Arrow direction="down" /></a>
         <a href="#editions" className="link">Lovelace Editions <Arrow direction="down" /></a>
       </nav>}

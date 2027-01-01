@@ -56,6 +56,25 @@ export const caseStudies = [
     ]
   },
   {
+    "id": "misterlove",
+    "name": "MisterLove",
+    "discipline": "Editorial website",
+    "hero": "misterlove",
+    "coverAlt": "A forest green MisterLove book with fine gold rings on the cover",
+    "image": "misterlove-screen",
+    "imageAlt": "The MisterLove homepage with Lovepreet Singh’s 28 part collection Why I Don’t Believe",
+    "mobile": "misterlove-mobile",
+    "caption": "The opening page of misterlove.in on desktop and mobile.",
+    "headline": "Where do you start with 28 essays on belief?",
+    "intro": "An online home for our founder Lovepreet Singh’s books and essays.",
+    "facts": [
+      "Art direction",
+      "Editorial design",
+      "Web development"
+    ],
+    "live": "https://misterlove.in/"
+  },
+  {
     "id": "kerbolt",
     "name": "KERBOLT",
     "discipline": "Studio study",

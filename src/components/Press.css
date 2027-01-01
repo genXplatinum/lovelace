@@ -1,0 +1,97 @@
+#press {
+  margin-top:calc(var(--section-space) * .8);
+  padding-inline:0;
+  --ribbon-height:clamp(204px, 22vw, 407px);
+}
+.press-strip { position:relative; }
+.press-window {
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+}
+.mastheads {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  width:max-content;
+  height:var(--ribbon-height);
+  font-size:clamp(12.5px,1.16vw,19px);
+  gap:4em;
+  padding-inline:var(--gutter);
+}
+.press-ribbon { display:none; }
+.press-ribbon img { width:100%; height:100%; }
+.press-strip[data-loop] .press-window {
+  overflow:clip;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+}
+.press-strip[data-loop] .mastheads {
+  width:max(780px, calc(100% - 2 * var(--gutter)));
+  left:50%;
+  transform:translateX(-50%);
+  padding:0;
+}
+.press-strip[data-loop] .press-ribbon {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.mastheads a {
+  display:flex;
+  align-items:center;
+  flex:none;
+  height:4.4em;
+  padding-inline:.5em;
+}
+.press-strip[data-loop] a { position:absolute; left:0; top:0; transform-origin:0 0; }
+.mastheads a:focus-visible { outline-offset:0; }
+.mastheads a img {
+  height:3.35em;
+  object-fit:contain;
+  max-width:none;
+  opacity:.9;
+  transition:opacity .2s;
+}
+.mastheads a:is(:hover,:focus-visible) img { opacity:1; }
+/* Optical sizes account for the amount of ink as well as the shape of each mark. */
+.masthead-economic-times { width:15.5em; }
+.masthead-yourstory { width:6.25em; }
+.masthead-ap { width:3.1em; }
+.masthead-medium { width:8.7em; }
+.masthead-growth-business { width:11.8em; }
+.masthead-tech-times-india { width:7.4em; }
+.masthead-the-leader { width:11.25em; }
+.masthead-national-law-review { width:8.45em; }
+.masthead-news-channel-asia { width:6.55em; }
+.masthead-ein-presswire { width:9.15em; }
+.press-toggle {
+  position:absolute;
+  right:var(--gutter);
+  bottom:-32px;
+  z-index:1;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  color:var(--muted);
+  transition:color .2s;
+}
+.press-toggle svg {
+  box-sizing:content-box;
+  padding:7px;
+  margin:auto;
+  border:1px solid var(--line);
+  border-radius:50%;
+}
+.press-toggle:is(:hover,:focus-visible) { color:var(--ink); }
+.press-toggle:is(:hover,:focus-visible) svg { border-color:currentColor; }
+.press-toggle:not([data-paused]) .press-play, .press-toggle[data-paused] .press-pause { display:none; }
+@media (max-width:840px) {
+  #press { --ribbon-height:clamp(200px, 26vw, 220px); }
+  .press-strip[data-loop] .mastheads { width:max(780px, 135vw); }
+  .press-toggle { right:calc(var(--gutter) - 5px); bottom:-27px; }
+}

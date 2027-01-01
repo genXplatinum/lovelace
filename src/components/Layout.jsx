@@ -2,6 +2,7 @@ import { Suspense, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import Nav from './Nav';
 import Footer from './Footer';
+import SocialLinks from './SocialLinks';
 import Seo from './Seo';
 import './Layout.css';
 import '../pages/Details.css';
@@ -39,6 +40,7 @@ export default function Layout() {
         <Suspense fallback={<div role="status" className="loading" aria-label="Loading page" />}>
           <Page key={pathname}><Outlet /></Page>
         </Suspense>
+        <div className="social-margin"><SocialLinks variant="rail" /></div>
       </main>
       <Footer />
     </>

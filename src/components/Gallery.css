@@ -22,12 +22,14 @@
 .piece__text p { display:none; }
 .piece__text .icon { width:clamp(24px,2.16vw,40px); height:auto; transition:transform .3s var(--ease); }
 .piece:hover .icon { transform:translate(8%,-8%); color:var(--signal); }
-.pieces:not(.pieces--list) .piece--digithrive { grid-column:1/-1; }
-.pieces:not(.pieces--list) .piece--digithrive .piece__art { aspect-ratio:2.34; }
 .cohort-poster { container-type:inline-size; position:relative; background:#2535bc; color:white; overflow:hidden; }
-.cohort-poster > span { position:absolute; top:50%; left:6%; transform:translateY(-50%); font:500 9.25cqw/1 var(--font-body); letter-spacing:-.07em; }
-.cohort-device { position:absolute; width:61%; left:42%; top:13%; background:#121212; border-radius:1.6cqw; padding:.78cqw; transform:rotate(-7deg); box-shadow:0 2cqw 4cqw #02064680,inset 0 0 0 .13cqw #ffffff65; }
+.cohort-poster > span { position:absolute; top:21%; left:9%; transform:translateY(-50%); font:500 14cqw/1 var(--font-body); letter-spacing:-.07em; }
+.cohort-device { position:absolute; width:85%; left:14%; top:37%; background:#121212; border-radius:1.6cqw; padding:.78cqw; transform:rotate(-7deg); box-shadow:0 2cqw 4cqw #02064680,inset 0 0 0 .13cqw #ffffff65; }
 .cohort-device img { width:100%; border-radius:.86cqw; }
+@media(min-width:731px) {
+  .case-art .cohort-poster > span { top:50%; left:6%; font-size:9.25cqw; }
+  .case-art .cohort-device { width:61%; left:42%; top:13%; }
+}
 .pieces--list { display:block; }
 .pieces--list .piece,.pieces--list .piece__text { display:grid; align-items:center; gap:clamp(24px,4vw,88px); }
 .pieces--list .piece { grid-template-columns: 14% 1fr; padding-block:clamp(18px,2.2vw,42px); border-top:1px solid var(--line); }
@@ -45,9 +47,6 @@
 }
 @media(max-width:730px) {
  .pieces { grid-template-columns:1fr; }
- .pieces:not(.pieces--list) .piece--digithrive .piece__art { aspect-ratio:1.5; }
- .cohort-poster > span { top:21%; left:9%; font-size:14cqw; }
- .cohort-device { width:85%; left:14%; top:37%; }
  .pieces--list .piece { grid-template-columns:23% 1fr; gap:14px; }
  .pieces--list .piece__text { gap:6px; }
  .pieces--list .piece__text :is(h2,h3) { font-size:clamp(18px,4.8vw,25px); }
@@ -72,6 +71,7 @@
     pointer-events:none;
   }
   .piece--petvet .piece-preview { background:#15503e; }
+  .piece--misterlove .piece-preview { background:#d4b070; }
   .piece-preview img { width:100%; box-shadow:0 1.3cqw 2.5cqw #1113; border-radius:.7cqw; transform:translateY(13%); transition:transform .5s var(--ease); }
   .piece-preview img:last-child { border: .42cqw solid #191919; border-radius:2cqw; }
   .piece:is(:hover,:focus-visible) .piece-preview { clip-path:inset(0); transition-duration:.6s; transition-delay:.34s; }

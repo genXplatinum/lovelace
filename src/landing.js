@@ -1,8 +1,11 @@
 import { mountOpening } from './components/opening';
+import { mountPress } from './components/press-ticker';
 
 // The static pages share the same navigation. Only Home has a live sculpture.
 const opening = document.querySelector('.opening');
 if (opening) mountOpening(opening);
+const press = document.querySelector('#press');
+if (press) mountPress(press);
 
 const photos = document.querySelectorAll('.album-photo img');
 if (photos.length) {

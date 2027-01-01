@@ -31,7 +31,7 @@ export function ProjectArtwork({
   const file = base + kind;
   const tile = kind.startsWith('tile-') ? tiles[kind.slice(5)] : null;
   const cover = kind.startsWith('cover-');
-  const modernCover = ['cover-tape','cover-courtyard'].includes(kind);
+  const modernCover = ['cover-tape','cover-courtyard','cover-misterlove'].includes(kind);
   const [width, height] = modernCover ? [1536,1024] : tile ?? (cover ? [1500, 1050] : []);
   const srcSet = tile
     ? file + '-compact.webp 256w, ' + file + '-medium.webp 512w, ' + file + '.webp ' + width + 'w'

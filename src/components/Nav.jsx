@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Arrow from './Icon';
 import Logo from './Logo';
+import SocialLinks from './SocialLinks';
 import { nav, site } from '../data/site';
 import './Nav.css';
 
@@ -50,7 +51,11 @@ export default function Nav() {
   }, [open]);
 
   const clear = !scrolled && !open;
-  const links = nav.map(({ to, label }) => <NavLink to={to} key={to} reloadDocument={fromContact}>{label}</NavLink>);
+  const links = nav.map(({ to, label }, i) => (
+    <NavLink to={to} key={to} reloadDocument={fromContact}>
+      <span className="nav__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{label}
+    </NavLink>
+  ));
   return (
     <header ref={header} className={'nav' + (scrolled ? ' nav--fixed' : '')}
       data-clear={clear} onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
@@ -66,8 +71,13 @@ export default function Nav() {
       </div>
       <nav id="menu" className="nav__menu container" aria-label="Mobile" hidden={!open}>
         {links}
-        <NavLink to="/contact/" reloadDocument>Contact</NavLink>
-        <a className="link" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
+        <NavLink to="/contact/" reloadDocument>
+          <span className="nav__number" aria-hidden="true">{String(nav.length + 1).padStart(2, '0')}</span>Contact
+        </NavLink>
+        <div className="nav__contact">
+          <a className="link" href={'mailto:' + site.email}>{site.email} <Arrow /></a>
+          <SocialLinks variant="menu" />
+        </div>
       </nav>
     </header>
   );

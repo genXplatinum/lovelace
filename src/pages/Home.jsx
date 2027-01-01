@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { mountOpening } from '../components/opening';
 import { Link } from 'react-router-dom';
 import Reel from '../components/Reel';
+import SocialLinks from '../components/SocialLinks';
 import Sculpture from '../components/Sculpture';
 import Arrow from '../components/Icon';
 import StudioPhoto from '../components/StudioPhoto';
 import Gallery from '../components/Gallery';
+import Press from '../components/Press';
 import { StoryPreview } from '../components/StoryLine';
 import { services } from '../data/site';
 import './Home.css';
@@ -25,7 +27,10 @@ export default function Home() {
         </div>
         <div className="opening__info">
           <p>We design websites, apps and visual identities from our studio in Mohali, India.</p>
-          <Reel />
+          <div className="opening__actions">
+            <Reel />
+            <SocialLinks variant="intro" />
+          </div>
         </div>
       </section>
       <Gallery home />
@@ -38,6 +43,7 @@ export default function Home() {
         </figure>
         <StoryPreview />
       </section>
+      <Press />
       <section className="container section home-services">
         <div className="home-service-heading"><h2>Services</h2>
           <p>Already have a site? Send us the page your customers get stuck on. We can start there.</p>

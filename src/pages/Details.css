@@ -26,7 +26,7 @@
 .case-art { max-width: 1460px; }
 .case-art .cohort-poster { aspect-ratio:2.08; }
 .case-art.art-digithrive { max-width: var(--content-max); }
-.case-art.art-purani-dhun, .case-art.art-petvet, .case-art.art-kerbolt { max-width: min(1470px, 135svh); }
+.case-art:not(.art-digithrive) { max-width: min(1470px, 135svh); }
 .studio-detail.case-page { padding-top: clamp(22px,3.8vw,72px) !important; }
 .case-brief { margin:0 auto; }
 .case-brief {
@@ -42,6 +42,7 @@
 .case-screen { padding: clamp(32px, 6vw, 126px) var(--gutter); background: #eceeea; }
 .screen-digithrive { background: #e5e7f4; }
 .screen-petvet { background: #ecdfc4; }
+.screen-misterlove { background: #d4b070; }
 .case-screen img { width: min(100%, 1220px); margin: auto; }
 .case-screen figcaption { text-align: center; margin-top: 18px; font-size: .92em; }
 .case-palette-lead h2 { margin-bottom: .6em; }

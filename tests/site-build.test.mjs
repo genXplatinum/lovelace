@@ -117,10 +117,37 @@ test('client options stay out of public navigation and privacy notice is linked'
     assert.doesNotMatch(main, /client-preview|film studio|film concepts|film portfolios|film-picture/i);
     assert.doesNotMatch(page, /href="\/client-preview\//);
     assert.match(page, /<footer[\s\S]*href="\/privacy\/"/);
-    for (const id of ['purani-dhun','petvet','digithrive']) assert.ok(main.includes('href="/work/' + id + '/"'));
+    for (const id of ['purani-dhun','petvet','digithrive','misterlove']) assert.ok(main.includes('href="/work/' + id + '/"'));
   }
   assert.match(html('work/index.html'), /Studio studies[\s\S]*KERBOLT/);
   assert.doesNotMatch(html('index.html'), /href="\/work\/kerbolt\/"/);
+});
+
+test('MisterLove has its own project page, responsive artwork and share card', () => {
+  const page = html('work/misterlove/index.html');
+  assert.match(page, /href="https:\/\/misterlove\.in\/"/);
+  assert.match(page, /share-misterlove\.jpg/);
+  for (const file of ['misterlove-screen.webp','misterlove-mobile.webp','cover-misterlove.webp','misterlove-816.avif']) {
+    assert.ok(page.includes('/projects/' + file), file);
+    assert.ok(statSync('dist/projects/' + file).size > 1000);
+  }
+});
+
+test('the homepage press marks are local images with labelled source links', () => {
+  const section = [...elements(parse(html('index.html')))].find(n => attr(n,'id') === 'press');
+  assert.ok(section);
+  const links = [...elements(section)].filter(n => n.tagName === 'a');
+  assert.ok(links.length > 0);
+  assert.equal(new Set(links.map(n => attr(n,'href'))).size, links.length);
+  for (const link of links) {
+    const href = attr(link,'href');
+    assert.equal(new URL(href).protocol, 'https:');
+    const img = [...elements(link)].find(n => n.tagName === 'img');
+    assert.ok(attr(img,'alt'), href);
+    const path = attr(img,'src');
+    assert.match(path, /^\/press\/[a-z-]+\.png$/, href);
+    assert.ok(statSync('dist' + path).size > 0, href);
+  }
 });
 
 test('Purani Dhun shows the current tape player in the gallery, notes and project', () => {

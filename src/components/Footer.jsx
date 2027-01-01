@@ -3,6 +3,7 @@ import { nav, site } from '../data/site';
 import BusinessAddress from './BusinessAddress';
 import Arrow from './Icon';
 import Logo from './Logo';
+import SocialLinks from './SocialLinks';
 import './Footer.css';
 
 export default function Footer() {
@@ -32,11 +33,7 @@ export default function Footer() {
             <Link to="/method/" reloadDocument={fromContact}>How we work</Link>
             <Link to="/contact/" reloadDocument>Contact</Link>
           </nav>
-          <div>
-            {site.social.map(({ label, href }) =>
-              <a key={href} href={href} target="_blank" rel="noreferrer">{label} <Arrow /></a>
-            )}
-          </div>
+          <SocialLinks variant="footer" />
         </div>
         <div className="footer__base small">
           <span suppressHydrationWarning>© {new Date().getFullYear()} Lovelace Design Studio</span>

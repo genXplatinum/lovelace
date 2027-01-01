@@ -1,0 +1,71 @@
+.social, .social a, .social a span { display:flex; align-items:center; }
+.social a { justify-content:center; }
+.social__mark { flex:none; width:19px; height:19px; }
+.social a span { gap:.32em; }
+.social--rail a, .social--intro a, .social--menu a {
+  position:relative;
+  width:42px; height:44px;
+  transition:color .22s;
+}
+.social:not(.social--footer) a span { display:none; }
+.social:not(.social--footer) a:hover { color:#bb351a; }
+.social--footer a { gap:.63em; }
+.social--footer .social__mark { width:1em; height:1em; }
+.page { position:relative; }
+.social-margin { display:none; }
+.opening__actions { display:flex; align-items:center; flex-shrink:0; gap:clamp(14px,2vw,38px); }
+.social--intro { border-left:1px solid var(--line); padding-left:12px; }
+@media (min-width:1180px) and (min-height:530px) {
+  .social--intro { display:none; }
+  .social-margin {
+    display:block;
+    position:absolute;
+    inset:0 max(0px, (100% - var(--content-max))/2) 0 auto;
+    width:var(--gutter);
+    pointer-events:none;
+  }
+  .social--rail {
+    position:sticky;
+    top:calc(50vh - 90px);
+    width:100%;
+    flex-direction:column;
+    padding-bottom:20px;
+  }
+  .social--rail a { pointer-events:auto; width:min(100%,44px); }
+  .page:has(.screen-purani-dhun) .social--rail {
+    color:#e8e8ea;
+    mix-blend-mode:difference;
+  }
+  .social--rail .social__mark { width:17px; height:17px; }
+  .social--rail .social__follow {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:8px;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-size:14px;
+    font-weight:550;
+  }
+  .social__follow::after { content:''; height:34px; width:1px; background:currentColor; }
+  .social.social--rail a span {
+    display:flex; position:absolute; right:calc(100% + 4px);
+    padding:.48em .85em;
+    border-radius:3px;
+    background:var(--ink);
+    color:var(--paper);
+    font-size:14px; font-weight:550;
+    pointer-events:none;
+    opacity:0; visibility:hidden; translate:5px 0;
+    transition:opacity .18s, translate .22s var(--ease), visibility .18s;
+  }
+  .social--rail a:is(:hover,:focus-visible) span { opacity:1; visibility:visible; translate:0; }
+}
+@media(max-width:760px) {
+  .opening__actions { width:100%; justify-content:space-between; gap:8px; }
+  .social--intro { margin-right:-10px; border:0; padding:0; }
+  .social--menu { margin-inline:-10px; }
+}
+@media(max-width:365px) {
+  .opening__actions .reel-length { display:block; margin-left:0; }
+}

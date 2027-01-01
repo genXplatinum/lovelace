@@ -79,6 +79,7 @@ export const caseEnquiries = {
   'purani-dhun': ['web-design-mohali', 'What would you like people to find in your catalogue?', 'Tell us what you collect and how people look for it today. A few examples will help us plan the search.'],
   petvet: ['3d-websites', 'Could a visitor explore your space before they arrive?', 'Send a photograph or a link and tell us which part of the place you want them to remember.'],
   digithrive: ['web-application', 'Which spreadsheet does your team open every morning?', 'Describe one task your staff repeat. We can work out what a first version of the tool needs to do.'],
+  misterlove: ['web-design-mohali', 'What would you like people to read first?', 'Send us a few pieces of your writing and tell us who reads them. We can plan the first page together.'],
   kerbolt: ['branding', 'Where will your logo have to earn its place?', 'A photo of a bag, a label or a shopfront gives us a useful first brief.'],
 };
 
