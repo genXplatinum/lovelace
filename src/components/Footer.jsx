@@ -23,6 +23,7 @@ export default function Footer() {
           <div>
             <Link to="/" reloadDocument={fromContact} aria-label="Lovelace home"><Logo /></Link>
             <BusinessAddress className="small" />
+            <p className="footer__registration small">Udyam-registered micro enterprise</p>
           </div>
           <nav aria-label="Explore">
             {nav.map(({ label, to }) => <Link key={to} to={to} reloadDocument={fromContact}>{label}</Link>)}

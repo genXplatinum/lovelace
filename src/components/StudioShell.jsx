@@ -142,7 +142,7 @@ function SiteFooter() {
         </div>
       )}
       <div className="footer-meta">
-        <span>Lovelace IT Solutions · Mohali, India</span>
+        <span>{site.businessName} · Mohali, India</span>
         <Link className="film-portfolios" to="/privacy/">Privacy notice</Link>
         <div>
           {site.social.map((s) => (

@@ -19,7 +19,7 @@
   gap: var(--grid-gap);
 }
 .footer__columns > * { display: flex; flex-direction: column; align-items: start; gap: 12px; }
-.footer address, .footer__base { color: var(--silver); }
+.footer address, .footer__registration, .footer__base { color: var(--silver); }
 .footer address { margin-top: 12px; }
 .footer__base {
   border-top: 1px solid #ffffff35;

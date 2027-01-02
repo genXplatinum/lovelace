@@ -1,5 +1,5 @@
 export const businessContact = {
-  businessName: 'Lovelace IT Solutions',
+  businessName: 'Lovelace Design Studio',
   email: 'ceo@lovelace.co.in',
   address: {
     street: 'SCO-23, IT Block, Kharar',

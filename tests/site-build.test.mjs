@@ -20,6 +20,8 @@ test('each indexable route has static content, one canonical, and a sitemap entr
     assert.equal(page.match(/<h1(?:\s|>)/g)?.length, 1, path);
     assert.match(page, /<main[^>]*>[\s\S]*<h1[^>]*>[^<]+[\s\S]*<\/h1>/);
     assert.match(page, /<footer class="footer"/);
+    assert.equal(page.match(/Udyam-registered micro enterprise/g)?.length, 1, path);
+    assert.doesNotMatch(page, /Lovelace IT Solutions/, path);
     for(const el of elements(parse(page))){
       assert.ok(!el.attrs?.some(a=>a.name==='style'||a.name.startsWith('on')),path);
       if(el.tagName==='script')assert.ok(attr(el,'src')||(attr(el,'id')==='seo-structured-data'&&attr(el,'type')==='application/ld+json')||(attr(el,'id')==='studio-analytics'&&analyticsFor({path})&&el.childNodes[0].value===analyticsLoader),path);

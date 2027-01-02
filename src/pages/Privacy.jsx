@@ -5,7 +5,7 @@ import './ServiceDetail.css';
 
 export default function Privacy() {
   return <article className="studio-detail content service-detail">
-    <div className="page-head"><h1>Privacy notice</h1><p>How Lovelace handles information you share with the studio. Updated 31 December 2026.</p></div>
+    <div className="page-head"><h1>Privacy notice</h1><p>How Lovelace handles information you share with the studio. Updated 2 January 2027.</p></div>
     <div className="notice-layout">
       <nav aria-label="In this notice">
         <a href="#studio"><span>01</span>Studio contact</a>
@@ -15,7 +15,7 @@ export default function Privacy() {
       </nav>
       <div>
       <section id="studio"><h2>Who we are</h2>
-        <p>Lovelace Design Studio operates as {businessContact.businessName} in Mohali, Punjab, India.</p>
+        <p>{businessContact.businessName} is a Udyam-registered sole proprietorship based in Mohali, Punjab, India.</p>
         <p>For questions about this notice or your information, email <a className="link" href={'mailto:' + businessContact.email}>{businessContact.email}</a>.</p>
       </section>
       <section id="enquiries"><h2>Your project enquiries</h2>
