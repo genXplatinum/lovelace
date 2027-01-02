@@ -2,3 +2,15 @@
 
 .edition-enquiry{display:flex;justify-content:space-between;align-items:center;gap:18px 48px;flex-wrap:wrap;margin-top:clamp(30px,3vw,56px)}
 .edition-enquiry p{max-width:50ch}
+
+/* Keep the same card dimensions and typography; fetch the artwork near the viewport.
+   No-script and print users still receive the complete original composition. */
+@media screen and (scripting: enabled) {
+  .studio-editions[data-assets-pending] .showpieces .display.nayira,
+  .studio-editions[data-assets-pending] .showpieces .display.varro :is(h2,h3),
+  .studio-editions[data-assets-pending] .showpieces .display.lehra :is(h2,h3),
+  .studio-editions[data-assets-pending] .showpieces .display.varro :is(h2,h3) a:before,
+  .studio-editions[data-assets-pending] .showpieces .display.lehra :is(h2,h3) a:before {
+    background-image:none;
+  }
+}

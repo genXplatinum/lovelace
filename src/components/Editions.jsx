@@ -12,18 +12,40 @@ export default function Editions(){
   const container=useRef(null);
   useEffect(()=>{
     const root=container.current;
-    let active=true,dispose;
-    const observer=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.isIntersecting))return;
-      observer.disconnect();
+    let active=true,dispose,artworkObserver,observer;
+    const revealArtwork=()=>{
+      artworkObserver?.disconnect();
+      root.removeAttribute('data-assets-pending');
+    };
+    const mountViewer=()=>{
+      observer?.disconnect();
+      revealArtwork();
       const url=window.location.origin+'/editions/atelier.js';
       const module=import.meta.env.DEV ? import('../editions/viewer.js') : import(/* @vite-ignore */ url);
       module.then(({mount})=>{if(active)dispose=mount(root)});
-    },{rootMargin:'240px'});
-    observer.observe(root);
-    return ()=>{active=false;observer.disconnect();dispose?.()};
+    };
+    if ('IntersectionObserver' in window) {
+      artworkObserver=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))revealArtwork();
+      },{rootMargin:'760px'});
+      artworkObserver.observe(root);
+      observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))mountViewer();
+      },{rootMargin:'240px'});
+      observer.observe(root);
+    } else mountViewer();
+    root.addEventListener('focusin',revealArtwork);
+    window.addEventListener('beforeprint',revealArtwork);
+    return ()=>{
+      active=false;
+      artworkObserver?.disconnect();
+      observer?.disconnect();
+      root.removeEventListener('focusin',revealArtwork);
+      window.removeEventListener('beforeprint',revealArtwork);
+      dispose?.();
+    };
   },[]);
-  return <section className="container studio-editions" id="editions" ref={container}>
+  return <section className="container studio-editions" id="editions" ref={container} data-assets-pending="">
     <link rel="stylesheet" href="/editions/exhibit.css" />
     <div className="edition-intro">
       <div><h2>Lovelace Editions</h2><p>Three fictional brands. Drag to rotate, or select a product to visit its site.</p></div>

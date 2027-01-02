@@ -26,6 +26,33 @@ function ribbonFrames(width, height, length, bend) {
 }
 
 export function mountPress(section) {
+  let nearby, dispose, revealed = false;
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    nearby?.disconnect();
+    section.removeEventListener('focusin', reveal);
+    window.removeEventListener('beforeprint', reveal);
+    section.querySelectorAll('[data-ribbon-placeholder]').forEach(source => source.remove());
+    dispose = startPress(section);
+  }
+  if ('IntersectionObserver' in window) {
+    nearby = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) reveal();
+    }, { rootMargin:'760px 0px' });
+    nearby.observe(section);
+    section.addEventListener('focusin', reveal);
+    window.addEventListener('beforeprint', reveal);
+  } else reveal();
+  return () => {
+    nearby?.disconnect();
+    section.removeEventListener('focusin', reveal);
+    window.removeEventListener('beforeprint', reveal);
+    dispose?.();
+  };
+}
+
+function startPress(section) {
   const strip = section.querySelector('.press-strip');
   const band = strip.querySelector('.mastheads');
   const toggle = strip.querySelector('button');

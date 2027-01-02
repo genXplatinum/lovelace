@@ -5,6 +5,12 @@ import './Press.css';
 // The founder links open the saved clippings. The studio links go to the
 // publishers' copies of the release, with its origin identified on each link.
 const archive = 'https://misterlove.in/press/';
+// Reserve the full ribbon height without decoding its artwork several screens early.
+// Without scripting the browser falls straight through to the original images.
+function WaitForRibbon() {
+  return <source data-ribbon-placeholder="" media="(scripting: enabled)"
+    srcSet="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='1'%20height='1'/%3E" />;
+}
 const story = 'lovepreet-singh-connects-technology-and-design-at-five-rivers-inc-and-lovelace';
 const placements = [
   ['economic-times', 'The Economic Times, Lovepreet Singh on cybersecurity, archived excerpt',
@@ -44,6 +50,7 @@ export default function Press() {
         <div className="press-window">
           <div className="mastheads">
             <picture className="press-ribbon">
+              <WaitForRibbon />
               <source type="image/avif" srcSet="/press/ribbon-1680.avif 1680w, /press/ribbon-2800.avif 2800w"
                 sizes="(max-width:840px) max(780px, 135vw), min(93vw, 1800px)" />
               <img src="/press/ribbon.webp" alt="" loading="lazy" width="2800" height="667"
@@ -51,8 +58,11 @@ export default function Press() {
             </picture>
             {placements.map(([mark, label, href]) => (
               <a key={mark} href={href} title={label} target="_blank" rel="noopener noreferrer" draggable="false">
-                <img className={'masthead-' + mark} src={'/press/' + mark + '.png'} alt={label}
-                  draggable="false" loading="lazy" decoding="async" fetchPriority="low" />
+                <picture>
+                  <WaitForRibbon />
+                  <img className={'masthead-' + mark} src={'/press/' + mark + '.png'} alt={label}
+                    draggable="false" loading="lazy" decoding="async" fetchPriority="low" />
+                </picture>
               </a>
             ))}
           </div>

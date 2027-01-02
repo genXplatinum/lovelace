@@ -304,3 +304,14 @@ test('the About page exposes the Ada Lovelace origin in static content and metad
   assert.ok(about.mentions.some(n => n.name === 'Ada Lovelace'));
   assert.ok(about.mentions.some(n => n.name === 'Ada Lovelace Day'));
 });
+
+test('below-the-fold press and Editions artwork has static no-script fallbacks', () => {
+  const home=html('index.html');
+  assert.equal((home.match(/data-ribbon-placeholder=/g)||[]).length,11);
+  assert.match(home,/media="\(scripting: enabled\)"/);
+  assert.match(home,/\/press\/ribbon-1680\.avif/);
+  const work=html('work/index.html');
+  assert.match(work,/data-assets-pending=""/);
+  assert.match(work,/\/editions\/exhibit\.css/);
+  for (const slug of ['varro','nayira','lehra']) assert.match(work,new RegExp('/editions/'+slug+'/'));
+});
