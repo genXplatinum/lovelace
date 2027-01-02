@@ -160,11 +160,11 @@ writeFileSync(join(DIST_DIR, '404.html'), await renderDocument(NOT_FOUND_SEO));
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
 filmSharing(DIST_DIR, SITE_URL);
 
-// This release materially changes every public page's navigation/footer and schema.
-const lastPublicUpdate = '2026-12-29';
+// Omit lastmod until reliable per-route significant-update dates are tracked.
+// Build dates and static release-wide timestamps are not content modification dates.
 const urls = SEO_ROUTES.filter(page => !page.noindex).map(({ path, socialImage }) => {
   const media = '<image:image><image:loc>' + escapeHtml(socialImage) + '</image:loc></image:image>';
-  return '  <url><loc>' + escapeHtml(canonicalForPath(path)) + '</loc><lastmod>' + lastPublicUpdate + '</lastmod>' + media + '</url>';
+  return '  <url><loc>' + escapeHtml(canonicalForPath(path)) + '</loc>' + media + '</url>';
 });
 writeFileSync(join(DIST_DIR, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +

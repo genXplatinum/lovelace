@@ -137,6 +137,7 @@ const brand = {
   '@type': 'LocalBusiness', ...studio, url: home, name: SITE_NAME, alternateName: 'Lovelace',
   legalName: businessContact.businessName, logo: { '@type': 'ImageObject', url: home + 'logo.png', width: 512, height: 512 },
   image: DEFAULT_SOCIAL_IMAGE, email: businessContact.email, contactPoint: contact, founder, foundingDate: '2024',
+  sameAs: ['https://www.linkedin.com/company/lovelace-design-studio/'],
   address: {
     '@type': 'PostalAddress', streetAddress: address.street, addressLocality: address.city,
     addressRegion: address.region, postalCode: address.postalCode, addressCountry: address.countryCode,

@@ -11,6 +11,7 @@ const html = (path) => readFileSync(join('dist', path), 'utf8');
 
 test('each indexable route has static content, one canonical, and a sitemap entry', () => {
   const sitemap = html('sitemap.xml');
+  assert.doesNotMatch(sitemap, /<lastmod>/, 'omit modification dates until accurately tracked per route');
   const canonicalUrls = new Set(SEO_ROUTES.map(({ path }) => canonicalForPath(path)));
   assert.deepEqual(new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1])), canonicalUrls);
   for (const { path } of SEO_ROUTES) {
@@ -29,6 +30,20 @@ test('each indexable route has static content, one canonical, and a sitemap entr
     }
   }
   assert.match(html('404.html'), /name="robots" content="noindex, nofollow"/);
+});
+
+test('business identity references the verified company page, not the founder profile', () => {
+  const company = 'https://www.linkedin.com/company/lovelace-design-studio/';
+  for (const { path } of SEO_ROUTES) {
+    const page = html(join(path.slice(1), 'index.html'));
+    const data = [...elements(parse(page))].find(n => attr(n,'id') === 'seo-structured-data');
+    const graph = JSON.parse(data.childNodes[0].value)['@graph'];
+    const business = graph.find(n => n['@type'] === 'LocalBusiness');
+    const person = graph.find(n => n['@type'] === 'Person');
+    assert.deepEqual(business.sameAs,[company],path);
+    assert.ok(person.sameAs.includes('https://misterlove.in/'),path);
+    assert.ok(!person.sameAs.includes(company),path);
+  }
 });
 
 test('static documents ship a restricted browser policy before asset tags', () => {
