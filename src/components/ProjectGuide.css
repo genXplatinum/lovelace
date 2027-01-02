@@ -6,4 +6,14 @@
 .project-guide .small{color:var(--muted);margin-top:1em}
 .project-guide p,.project-invitation p{max-width:52ch}
 .project-guide .link,.project-invitation .link{margin-top:1.3em}
+.project-guide .btn { margin-top:1.5em; }
+.project-guide .service-print { display:flex; align-items:center; gap:1em; margin-top:1.35em; width:fit-content; }
+.project-guide .print__frame { width:clamp(88px,9vw,155px); flex:none; }
+.project-guide .print--cohort img { object-position:left; }
+.project-guide .service-print span { padding:0; }
+.project-guide .service-print .icon { flex:none; }
+@media(max-width:480px){
+  .project-guide .service-print { gap:12px; }
+  .project-guide .service-print span { font-size:15px; gap:7px; }
+}
 @media(max-width:760px){.project-guide,.project-invitation{grid-template-columns:1fr;gap:24px}.project-guide label{margin-top:1.2em}}

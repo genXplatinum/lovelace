@@ -10,6 +10,7 @@ import Gallery from '../components/Gallery';
 import Press from '../components/Press';
 import { StoryPreview } from '../components/StoryLine';
 import { services } from '../data/site';
+import { enquiryFor } from '../data/enquiry';
 import './Home.css';
 
 export default function Home() {
@@ -47,7 +48,7 @@ export default function Home() {
       <section className="container section home-services">
         <div className="home-service-heading"><h2>Services</h2>
           <p>Already have a site? Send us the page your customers get stuck on. We can start there.</p>
-          <Link to="/contact/" reloadDocument className="link">Ask for an estimate <Arrow direction="right" /></Link>
+          <Link to={enquiryFor('web-design-mohali','site-review')} reloadDocument className="link">Ask for an estimate <Arrow direction="right" /></Link>
           <a className="link" href="/editions/">Try our three concept sites <Arrow direction="right" /></a></div>
         <div>
           {services.map(service => (

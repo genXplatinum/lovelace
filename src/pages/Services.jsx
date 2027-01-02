@@ -17,8 +17,11 @@ export default function Services() {
     <div className="container services">
       <div className="page-head">
         <h1>Studio services</h1>
-        <div><p>Pick a service to see an example. If you’re deciding where to spend your budget, start with the question your customers keep asking.</p>
-        <a className="link service__details" href="#plan">Find a starting point <Arrow direction="down" /></a></div>
+        <div><p>Explore a service, or tell us what you’d like to do and we’ll show you a project to start with.</p>
+        <div className="service__details">
+          <a className="link" href="#plan">Find a starting point <Arrow direction="down" /></a>
+          <Link className="link" to="/contact/" reloadDocument>Send a brief <Arrow direction="right" /></Link>
+        </div></div>
       </div>
       <div className="service-folio">
         {services.map(({ id, page, title, summary }, i) => (

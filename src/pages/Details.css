@@ -172,6 +172,7 @@
   .note-reading > div { order:-1; }
 }
 .case-next img { width:clamp(78px,11vw,190px); aspect-ratio:1.54; object-fit:cover; border-radius:3px; }
+.case-next img[src$="cohort-card.webp"] { object-position:left; }
 .case-brief aside span { border-top:1px solid var(--line); padding-block:.42em; }
 .about__photos h2 { margin-bottom:.4em; }
 .about__quote figcaption { color:var(--wash); }

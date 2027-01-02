@@ -55,7 +55,7 @@ function Project({ project, priority, list = false, home = false }) {
         )}
       </div>
       <div className="piece__text">
-        <div><Heading>{name}</Heading><span>{discipline}</span></div>
+        <div><Heading>{name}</Heading><span>{project.context || discipline}</span></div>
         <p>{intro}</p>
         <Arrow direction="out" />
       </div>

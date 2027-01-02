@@ -1,6 +1,6 @@
 .services .page-head { align-items:center; margin-bottom:clamp(30px,4vw,80px); }
 .services .page-head p { max-width:44ch; }
-.service__details { margin-top:1em; }
+.service__details { display:flex; flex-wrap:wrap; gap:12px 1.7em; margin-top:1em; }
 .service-folio { position:relative; margin-bottom:clamp(48px,6vw,110px); }
 .service { border-block-start:1px solid var(--line); }
 .service:last-child { border-block-end:1px solid var(--line); }

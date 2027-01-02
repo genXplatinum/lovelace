@@ -5,6 +5,7 @@ import { ProjectArtwork } from './ProjectArtwork';
 // Keep the portfolio, studies and fictional editions clearly distinguished.
 const prints = {
   web: ['tape', 'purani-dhun', 'Purani Dhun', 'The cassette player for Purani Dhun'],
+  cohort: ['cohort', 'digithrive', 'Cohort · Demo data', 'Student records in the Digithrive dashboard'],
   brand: ['kerbolt', 'kerbolt', 'KERBOLT · Identity study', 'Two colour studies for the KERBOLT wordmark'],
   '3d': ['courtyard', 'petvet', 'Petvet Care', 'Mithila illustration for Petvet Care'],
   grow: ['green', 'lehra', 'Lehra · Shop concept', 'Lehra perfume and a sliced fig'],
