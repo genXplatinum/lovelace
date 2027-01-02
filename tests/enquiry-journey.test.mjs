@@ -49,8 +49,16 @@ test('Petvet leads with a website and makes the 3D enquiry a separate choice',()
   assert.notEqual(enquiryContext('?service=web-design-mohali&project=site-review').prompt,commissions['web-design-mohali'].prompt);
 });
 test('each digital project has four distinct screens, both image sizes and an accessible zoom control',()=>{
-  for(const {id,hero,study} of caseStudies){
+  for(const {id,hero,study,videoDemo} of caseStudies){
     const html=page('work/'+id);
+    if(videoDemo){
+      assert.match(html, /<video[^>]+preload="none"/);
+      assert.doesNotMatch(html, /<video[^>]+autoplay/);
+      assert.match(html, /\/projects\/safe-ride-demo\.mp4/);
+      assert.ok(statSync('dist/projects/safe-ride-demo.mp4').size>1000);
+      assert.match(html, /not a measured model accuracy rate/);
+      continue;
+    }
     if(study){
       assert.ok(!html.includes('visit-stage'));
       continue;

@@ -24,7 +24,7 @@ export function ProjectCover({ project, priority, thumb = false, detail = false 
     );
   }
   const sizes = detail ? '(max-width: 1460px) 93vw, 1360px' :
-    thumb ? '155px' : '(max-width: 730px) 90vw, (min-width: 1920px) 890px, 46vw';
+    thumb ? '155px' : project.videoDemo ? '(max-width:730px) 90vw, (max-width:1920px) 62vw, 1138px' : '(max-width: 730px) 90vw, (min-width: 1920px) 890px, 46vw';
   const cover = (
     <ProjectArtwork kind={'cover-' + hero} alt={coverAlt || imageAlt} priority={priority}
       critical={priority && hero === 'tape'}
@@ -93,7 +93,7 @@ export default function Gallery({ home = false }) {
       {digital &&
         <Link className="link clear-selection" to="/work/">Show all work <Arrow /></Link>}
       <div id={home ? undefined : "projects"} className={list ? 'pieces pieces--list' : 'pieces'}>
-        {shipped.map((p, i) => <Project key={p.id} project={p} home={home} priority={i < 2} list={list} />)}
+        {shipped.map(p => <Project key={p.id} project={p} home={home} priority={p.id === 'purani-dhun' || p.id === 'petvet'} list={list} />)}
       </div>
       {!home && !digital && (
         <section className="studies" id="studies">

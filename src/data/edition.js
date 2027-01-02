@@ -1,6 +1,19 @@
 // Lightweight card and navigation metadata shared across the public site.
 export const caseStudies = [
   {
+    id: 'safe-ride',
+    name: 'Safe Ride',
+    discipline: 'Computer vision',
+    context: 'Founder project',
+    hero: 'safe-ride',
+    videoDemo: true,
+    coverAlt: "Safe Ride's helmet compliance dashboard, with privacy-masked traffic footage and tracked motorcycle states",
+    imageAlt: 'The Safe Ride dashboard showing flagged motorcycle tracks and aggregate compliance counts',
+    headline: 'One decision per motorcycle.',
+    intro: 'Computer vision for helmet compliance in two-way traffic.',
+    facts: ['Custom-trained YOLO', 'BoT-SORT tracking', 'Python and OpenCV', 'Dashboard and evidence exports'],
+  },
+  {
     "id": "purani-dhun",
     "name": "Purani Dhun",
     "discipline": "Music archive",

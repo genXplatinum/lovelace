@@ -94,3 +94,15 @@
   .study-preview .piece { grid-template-columns:1fr; gap:20px; }
   .study-preview .piece__text { gap:.5em; }
 }
+
+
+/* A landscape engineering demo leads the selected work without downloading video. */
+.piece--safe-ride .piece__art {background:#0c1212;aspect-ratio:1138/640}
+.piece--safe-ride .piece__art img {object-fit:contain}
+@media(min-width:731px) {
+ .pieces:not(.pieces--list) .piece--safe-ride {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center}
+ .pieces:not(.pieces--list) .piece--safe-ride .piece__text {padding-top:0}
+ .pieces:not(.pieces--list) .piece--safe-ride .piece__text h2,
+ .pieces:not(.pieces--list) .piece--safe-ride .piece__text h3 {font-family:var(--font-display);font-size:clamp(42px,5vw,94px);font-weight:450;letter-spacing:-.045em}
+ .pieces:not(.pieces--list) .piece--safe-ride .piece__text>div {display:grid;gap:.7em}
+}

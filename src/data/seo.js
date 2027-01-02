@@ -20,7 +20,7 @@ export const SEO_ROUTES = [
     'Lovelace is an independent studio in Mohali, Punjab. We design visual identities and build websites, web apps and interactive 3D experiences.',
     'studio', 'Lovelace Design Studio with a chrome knot in place of the letter o.'),
   route('/work', 'Selected work', 'Selected Websites, Apps & Identities | Lovelace',
-    'Explore the sites we built for Purani Dhun, Petvet Care and MisterLove, and the student records app we designed for Digithrive Institute.',
+    'Explore our computer vision project Safe Ride, Purani Dhun, Petvet Care, MisterLove and the Cohort student-management application.',
     'work', 'A Purani Dhun cassette beside an illustrated Petvet Care postcard.', 'CollectionPage'),
   route('/services', 'Design and development services', 'Web Design, Brand Identity & 3D Services | Lovelace',
     'Explore web design, branding, 3D, online shops and launch campaigns from Lovelace. Try a product configurator, a digital lookbook and a shopping guide.',
@@ -63,6 +63,9 @@ SEO_ROUTES.push(route('/privacy', 'Privacy notice', 'Privacy Notice | Lovelace D
   'privacy', 'Privacy notice: how we handle your enquiry.'));
 
 const projectCopy = {
+  'safe-ride': ['Safe Ride | AI Helmet Compliance Monitoring | Lovelace',
+    'See Lovepreet Singh’s Safe Ride computer vision prototype: custom YOLO detection, BoT-SORT tracking and zone-exit classification for helmet compliance review.',
+    'Safe Ride dashboard and anonymised road-traffic detection demo.'],
   'purani-dhun': ['Purani Dhun | Music Archive Website by Lovelace',
     'How we made a collection of Hindi and Punjabi songs playable in a browser, with nine listening rooms and a cassette that turns as you listen.',
     'A Purani Dhun cassette on a teal background.'],

@@ -7,6 +7,7 @@ import Missing from './Missing';
 import { caseEnquiries } from '../data/enquiry';
 import { Invitation } from '../components/ProjectGuide';
 import ProjectWalkthrough from '../components/ProjectWalkthrough';
+import SafeRideDemo from '../components/SafeRideDemo';
 
 function DesktopSpread({ project }) {
   const cohort = project.id === 'digithrive';
@@ -51,7 +52,7 @@ export function CaseStudy() {
             </a>
           )}
         </div>
-        {!p.study ? <ProjectWalkthrough key={id} project={p} /> : <>
+        {p.videoDemo ? <SafeRideDemo project={p} /> : !p.study ? <ProjectWalkthrough key={id} project={p} /> : <>
           <h1 className="case-name">{p.name}</h1>
           <div className="case-intro">
             <p className="lead">{p.headline}</p>
@@ -62,7 +63,7 @@ export function CaseStudy() {
       {p.study && <div className={'case-art content art-' + p.id}>
         <ProjectCover project={p} priority detail />
       </div>}
-      <div className="case-brief content">
+      {!p.videoDemo && <div className="case-brief content">
         <div>
           <h2>{p.study ? 'The question' : isPetvet ? 'The house call' : 'The brief'}</h2>
           <p>{p.brief}</p>
@@ -87,7 +88,7 @@ export function CaseStudy() {
             </a>
           )}
         </aside>
-      </div>
+      </div>}
       {p.palette ? (
         <section className="case-palette content" aria-labelledby="colourways">
           <div className="case-palette-lead">
@@ -102,7 +103,7 @@ export function CaseStudy() {
             ))}
           </div>
         </section>
-      ) : <DesktopSpread project={p} />}
+      ) : p.videoDemo ? null : <DesktopSpread project={p} />}
       {invitation && <div className="content">
         <Invitation id={invitation.service} project={id} question={invitation.question}>{invitation.body}</Invitation>
       </div>}

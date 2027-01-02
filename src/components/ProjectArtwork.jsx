@@ -24,6 +24,11 @@ export function ProjectArtwork({
   critical = false,
   sizes = '(max-width: 620px) 92vw, (max-width: 950px) 46vw, 31vw',
 }) {
+  if (kind === 'cover-safe-ride') {
+    return <img className={'project-art ' + className} src={base + 'cover-safe-ride-small.webp'}
+      srcSet={base + 'cover-safe-ride-compact.webp 420w, ' + base + 'cover-safe-ride-small.webp 750w, ' + base + 'cover-safe-ride.webp 1138w'}
+      sizes={sizes} width="1138" height="640" alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" />;
+  }
   if (kind === 'cover-cohort') {
     return <img className={'project-art ' + className} src={base + 'cohort-card.webp'} width="560" height="294"
       alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" />;

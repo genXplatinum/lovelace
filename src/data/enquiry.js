@@ -76,6 +76,13 @@ export const commissions = {
 };
 
 export const caseEnquiries = {
+  'safe-ride': {
+    service: 'web-application',
+    cta: 'Discuss a computer vision project',
+    question: 'What should your camera footage help you review?',
+    body: 'Tell us what you need to detect, and how a human operator would review flagged events.',
+    prompt: 'What should the system detect, and what information does the reviewer need?',
+  },
   'purani-dhun': {
     service: 'web-design-mohali',
     question: 'How do people search your collection?',

@@ -1,5 +1,9 @@
 // Long-form case copy loaded only on project detail routes.
 export const caseNarratives = {
+  'safe-ride': {
+    brief: 'A helmet can disappear from view for several frames as a motorcycle passes a camera. An isolated prediction is not enough to tell an operator what happened. Lovepreet Singh built Safe Ride to assess two-way traffic over a defined area of the video.',
+    decision: 'The custom-trained YOLO model detects bikes, helmets and riders without helmets. BoT-SORT maintains a unique track ID for each bike. Rather than deciding on the first frame, the system collects votes while the bike is in the detection zone and classifies it when the bike leaves.',
+  },
   "purani-dhun": {
     "brief": "A room might hold a hundred songs. We wanted the player to feel as simple as the cassette deck on a windowsill, even with that many tapes to choose from.",
     "decision": "Choose a room and the light changes. Press play and the tape starts moving. As the spool on the left empties, the one on the right fills up. You can see how much of the song is left without reading the time."
