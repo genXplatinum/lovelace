@@ -293,3 +293,14 @@ test('the Studio gallery keeps all five earlier photos alongside the new work',(
     for(const source of attr(photo,'srcset').split(', ')) assert.ok(statSync('dist'+source.split(' ')[0]).size>1000);
   }
 });
+
+test('the About page exposes the Ada Lovelace origin in static content and metadata', () => {
+  const page = html('about/index.html');
+  assert.match(page, /<title>[^<]*Ada Lovelace[^<]*<\/title>/);
+  assert.match(page, /<meta name="description" content="[^"]*Ada Lovelace[^"]*ISOEH Kolkata/);
+  assert.match(page, /id="why-lovelace"[\s\S]*ISOEH[\s\S]*Ada Lovelace Day/);
+  const data = [...elements(parse(page))].find(n => attr(n,'id') === 'seo-structured-data');
+  const about = JSON.parse(data.childNodes[0].value)['@graph'].find(n => n['@type'] === 'AboutPage');
+  assert.ok(about.mentions.some(n => n.name === 'Ada Lovelace'));
+  assert.ok(about.mentions.some(n => n.name === 'Ada Lovelace Day'));
+});

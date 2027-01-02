@@ -17,6 +17,8 @@
 .about__founder img { aspect-ratio: 4/5; }
 .about__founder h2 { margin: .26em 0 .6em; }
 .about__founder .small { color: var(--muted); }
+.about__origin h3 { margin-top: 1.25em; margin-bottom: .65em; }
+.about__origin a { text-decoration: underline; text-underline-offset: .2em; }
 .about__quote {
   margin: 0 auto var(--section-space);
   text-align: center;

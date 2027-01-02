@@ -25,8 +25,8 @@ export const SEO_ROUTES = [
   route('/services', 'Design and development services', 'Web Design, Brand Identity & 3D Services | Lovelace',
     'Explore web design, branding, 3D, online shops and launch campaigns from Lovelace. Try a product configurator, a digital lookbook and a shopping guide.',
     'services', 'What we make at Lovelace, with the studio’s green chrome sculpture.', 'CollectionPage'),
-  route('/about', 'The studio', 'About Lovelace Design Studio & Founder Lovepreet Singh',
-    'Meet Lovepreet Singh and the team behind Lovelace. We design and build websites in Mohali for clients across India, London and Dubai.',
+  route('/about', 'The studio', 'About Lovelace Design Studio | Ada Lovelace & Lovepreet Singh',
+    'Named for Ada Lovelace, our Mohali design and engineering studio began in October. See how founder Lovepreet Singh was inspired during his ISOEH Kolkata studies.',
     'about', 'Lovepreet Singh reviewing a design in the studio.', 'AboutPage'),
   route('/contact', 'Start a project', 'Contact Lovelace Design Studio | Start a Project',
     'Send a project enquiry to our Mohali studio. Tell us what you would like to make, share a link or ask a question in English, Hindi or Punjabi.',
@@ -174,6 +174,11 @@ export function structuredDataForPath(pathname) {
     }))});
   }
   if (page.path === '/about' || page.path === '/story') current.about = [studio, founder];
+  if (page.path === '/about') current.mentions = [
+    {'@type':'Person', name:'Ada Lovelace', url:'https://www.computerhistory.org/babbage/adalovelace'},
+    {'@type':'Organization', name:'Indian School of Ethical Hacking', url:'https://www.isoeh.com/'},
+    {'@type':'Thing', name:'Ada Lovelace Day', url:'https://findingada.com/'},
+  ];
   if (page.path === '/contact') current.mainEntity = contact;
   if (page.path === '/services') {
     current.mainEntity = itemList(serviceMeta.map(service => ({

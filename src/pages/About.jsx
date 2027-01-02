@@ -29,6 +29,11 @@ export default function About() {
           <p className="small">{founder.role}</p>
           <h2>{founder.name}</h2>
           {founder.bio.map(text => <p key={text}>{text}</p>)}
+          <div className="about__origin" id="why-lovelace">
+            <h3>Why Lovelace</h3>
+            <p>While studying at the Indian School of Ethical Hacking (ISOEH) in Kolkata, Lovepreet was inspired by Ada Lovelace's work on Charles Babbage's Analytical Engine. In 1843, she saw possibilities for computing beyond arithmetic. That idea of engineering as a creative discipline stayed with him and gave the studio its name.</p>
+            <p>The studio began in October, the same month as <a href="https://findingada.com/">Ada Lovelace Day</a>, which celebrates the achievements of women in science, technology, engineering and mathematics.</p>
+          </div>
           <div className="about__reading">
             <Link to="/story/" className="link">Read our story <Arrow direction="right" /></Link>
             <a className="link" href="https://misterlove.in/" target="_blank" rel="noreferrer">misterlove.in <Arrow /></a>
